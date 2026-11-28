@@ -1,0 +1,101 @@
+% !TeX root = ../slides_v2.tex
+% =============================================================================
+% Problema de pesquisa e objetivo — dois slides (6 e 7). Feito em 22/11/2026.
+% Pontos 4, 5 e 6 da lista do Enzo. Os pontos 4 ("em que medida a poda reduz o consumo
+% de energia... e em que medida um esquema de poda...") e 5 (as perguntas A e B) foram
+% juntados num só slide, porque o ponto 4 é o problema de pesquisa que as perguntas
+% desdobram.
+% Fonte: escrita/01_capitulo/introducao.tex (dois aspectos, problema de pesquisa,
+% perguntas e objetivo geral, com a mesma redação do texto em 22/11/2026).
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% P1 — Problema de pesquisa e perguntas. Cada pergunta vem do aspecto da Introdução
+% que a motiva: (A) da forma de avaliação, (B) da distribuição entre as camadas.
+% -----------------------------------------------------------------------------
+\begin{frame}
+\framesubtitle{Introdução · Problema de pesquisa}
+\frametitle{Dois aspectos da poda levam a duas perguntas}
+\vspace{1.5mm}
+\noindent
+\begin{tikzpicture}
+  \node[caixaMetDest, text width=\dimexpr\textwidth-4.6mm\relax,
+        font=\fontsize{8.5}{10.8}\selectfont, anchor=north west] at (0,0)
+    {Em que medida a poda reduz o consumo de energia medido na inferência de um LLM, e em
+     que medida um esquema de poda definido por uma regra explícita reduz a perda de
+     desempenho preditivo decorrente dessa poda?};
+\end{tikzpicture}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\rotuloMet{Aspecto 1: a forma de avaliação}
+{\fontsize{8}{10}\selectfont\color{tintaSec}\raggedright
+Han \textit{et al.} (2015) e Li \textit{et al.} (2017) mediram parâmetros e operações,
+não energia; e pesos anulados não mudam as dimensões das matrizes.\par}
+\vspace{1.5mm}
+\perguntaMet{A}{Em que medida a redução \textit{teórica} de parâmetros se converte em
+redução \textit{real} de tempo de inferência e de consumo de energia, e como essa
+conversão depende da granularidade da poda?}{}
+\end{column}
+\begin{column}{0.48\textwidth}
+\rotuloMet{Aspecto 2: a distribuição entre as camadas}
+{\fontsize{8}{10}\selectfont\color{tintaSec}\raggedright
+Os mesmos trabalhos definiram as taxas por camada de forma empírica, sem descrever uma
+regra.\par}
+\vspace{1.5mm}
+\perguntaMet{B}{Um esquema de poda definido por uma regra explícita melhora o compromisso
+entre compressão e qualidade em relação aos esquemas de poda tradicionais?}{}
+\end{column}
+\end{columns}
+\vfill
+\mensagem{Que a poda comprime modelos já é consolidado (Blalock \textit{et al.}, 2020);
+não é isso que se testa.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% P2 — Objetivo e etapas. Objetivo geral com a redação da Introdução. O fluxo das
+% quatro etapas vem do slide M1 de blocos/metodologia.tex: liga o objetivo às
+% perguntas e situa os slides seguintes (estratégias, sensibilidade, fine-tuning).
+% -----------------------------------------------------------------------------
+\begin{frame}
+\framesubtitle{Introdução · Objetivo}
+\frametitle{Medir a energia da poda e propor uma regra para as taxas}
+\vspace{2mm}
+\rotuloMet{Objetivo geral}
+\begin{minipage}{0.96\textwidth}\raggedright
+{\fontsize{11}{14}\selectfont\bfseries Avaliar a poda de um modelo de linguagem baseado na
+arquitetura \textit{Transformer} como estratégia de redução do consumo de energia na
+inferência e verificar se esquemas de poda alternativos aos tradicionais reduzem a perda
+de desempenho preditivo decorrente dessa poda.\par}
+\end{minipage}
+\vspace{5mm}
+
+\noindent
+\begin{tikzpicture}[every node/.style={minimum height=12.5mm, minimum width=32mm,
+                    text width=28.8mm, anchor=north west}]
+  \node[caixaMet]     (e1) at (0,0)       {{\color{tintaMuda}Etapa 1}\\[0.4mm]
+    \textbf{Modelo base e}\\ \textbf{métricas}};
+  \node[caixaMet]     (e2) at (36.67mm,0) {{\color{tintaMuda}Etapa 2}\\[0.4mm]
+    \textbf{Poda sem otimização}\\ magnitude e norma $L_1$};
+  \node[caixaMetDest] (e3) at (73.33mm,0) {{\color{tintaMuda}Etapa 3}\\[0.4mm]
+    \textbf{Poda com otimização}\\ análise de sensibilidade};
+  \node[caixaMet]     (e4) at (110mm,0)   {{\color{tintaMuda}Etapa 4}\\[0.4mm]
+    \textbf{\textit{Fine-tuning} de}\\ \textbf{recuperação}};
+  \draw[setaMet] (e1.east) -- (e2.west);
+  \draw[setaMet] (e2.east) -- (e3.west);
+  \draw[setaMet] (e3.east) -- (e4.west);
+  \begin{scope}[every node/.style={}]
+  \node[anotMet, text width=32mm] at ([yshift=-1.5mm]e1.south west)
+    {Referência de todas as comparações};
+  \node[anotMet, text width=32mm] at ([yshift=-1.5mm]e2.south west)
+    {Responde à {\color{destaque}\textbf{pergunta A}}; base de comparação da B};
+  \node[anotMet, text width=32mm] at ([yshift=-1.5mm]e3.south west)
+    {Responde à {\color{destaque}\textbf{pergunta B}}};
+  \node[anotMet, text width=32mm] at ([yshift=-1.5mm]e4.south west)
+    {Verifica a {\color{destaque}\textbf{pergunta B}} após o retreinamento};
+  \end{scope}
+\end{tikzpicture}
+\vfill
+\mensagem{Recorte: GPT-2 \textit{small} (124 milhões de parâmetros), base de dados
+WikiText-2 e GPU NVIDIA Tesla T4, na plataforma Kaggle.}
+\end{frame}

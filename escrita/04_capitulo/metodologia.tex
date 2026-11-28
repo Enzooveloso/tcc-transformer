@@ -3,6 +3,17 @@
 % =============================================================
 
 \chapter{Metodologia}\label{chap:metodologia}
+% AJUSTE (28/11/2026) — terminologia de treinamento, a pedido do orientador (reunião do Enzo com
+% ele): "retreinamento" passa a "pós-treinamento" e "treinamento" solto, quando se refere a uma
+% etapa específica, passa a "pré-treinamento" ou "pós-treinamento"; "conjunto/partição de treino"
+% passa a "conjunto de pós-treinamento" ou "partição \textit{train}". Definição na abertura da
+% seção de treinamento da Fundamentação; regra em ESTILO.md, seção 4. Texto anterior: commit
+% 793d289 e as alterações de 25 e 26/11/2026 ainda não commitadas.
+% [Revertido em 28/11/2026, a pedido do Enzo: "partição \textit{train}" volta a "partição de
+% treino" (e a coluna "\textit{Train}" da tabela de bases candidatas, a "Treino"). O orientador
+% pediu para eliminar "treinamento" solto, por não dizer de qual etapa se trata; o nome da
+% partição não tem essa ambiguidade, e a troca foi extrapolação. "Conjunto de pós-treinamento",
+% "pré-treinamento" e "pós-treinamento" ficam.]
 
 % AJUSTE: revisão 30/09 — o orientador propôs organizar Metodologia e Desenvolvimento nas
 % mesmas etapas numeradas, a Metodologia genérica e o Desenvolvimento concreto. As cinco
@@ -27,9 +38,14 @@
 % Fundamentação e quando a frase já nomeia o lugar. Ficam a abertura do capítulo (texto do
 % orientador), as remissões ao Capítulo 5 que substituem um conteúdo não apresentado aqui, as
 % que apontam um resultado e as que antecipam um conceito ainda não definido (o teto).
-Este capítulo apresenta a metodologia adotada neste trabalho. A Seção~\ref{sec:metodologia_modelo} descreve os procedimentos utilizados para selecionar o modelo base, as bases de dados e as métricas empregadas na avaliação dos modelos. A Seção~\ref{sec:metodologia_poda_sem} apresenta as estratégias clássicas de poda aplicadas ao modelo base. A Seção~\ref{sec:metodologia_poda_com} descreve a estratégia de poda otimizada proposta neste trabalho, baseada na definição de taxas de poda variáveis para as diferentes camadas do modelo. Por fim, a Seção~\ref{sec:metodologia_finetuning} apresenta a estratégia de retreinamento dos modelos podados, com o objetivo de avaliar em que medida a degradação de desempenho decorrente da poda pode ser revertida.
+% AJUSTE: 22/11/2026 — a pedido do Enzo, saem também as remissões a seções e capítulos que
+% tinham ficado no corpo do texto ("é apresentada/discutida na Seção X", "(Seção X)"). Os
+% parênteses saem; quando a frase precisa dizer onde está o conteúdo, passa a nomear o capítulo
+% (nos Resultados, no Desenvolvimento, na Metodologia). Fica só a abertura do capítulo.
+% O teto, ainda não definido nesse ponto, fica com "definido mais adiante neste capítulo".
+Este capítulo apresenta a metodologia adotada neste trabalho. A Seção~\ref{sec:metodologia_modelo} descreve os procedimentos utilizados para selecionar o modelo base, as bases de dados e as métricas empregadas na avaliação dos modelos. A Seção~\ref{sec:metodologia_poda_sem} apresenta as estratégias clássicas de poda aplicadas ao modelo base. A Seção~\ref{sec:metodologia_poda_com} descreve a estratégia de poda otimizada proposta neste trabalho, baseada na definição de taxas de poda variáveis para as diferentes camadas do modelo. Por fim, a Seção~\ref{sec:metodologia_finetuning} apresenta a estratégia de pós-treinamento dos modelos podados, com o objetivo de avaliar em que medida a degradação de desempenho decorrente da poda pode ser revertida.
 
-Este capítulo se limita à descrição metodológica das estratégias adotadas, apresentando os procedimentos gerais e os critérios que orientam as decisões. As escolhas específicas de implementação, incluindo o modelo base, as bases de dados, as configurações de poda e os parâmetros de retreinamento, são detalhadas no Capítulo~\ref{chap:desenvolvimento}, que segue a mesma estrutura deste capítulo. Essa divisão tem como finalidade distinguir as decisões metodológicas, que definem os procedimentos e critérios da investigação, das decisões de implementação, que especificam como esses procedimentos são concretizados.
+Este capítulo se limita à descrição metodológica das estratégias adotadas, apresentando os procedimentos gerais e os critérios que orientam as decisões. As escolhas específicas de implementação, incluindo o modelo base, as bases de dados, as configurações de poda e os parâmetros de pós-treinamento, são detalhadas no Capítulo~\ref{chap:desenvolvimento}, que segue a mesma estrutura deste capítulo. Essa divisão tem como finalidade distinguir as decisões metodológicas, que definem os procedimentos e critérios da investigação, das decisões de implementação, que especificam como esses procedimentos são concretizados.
 
 % AJUSTE: 09/11 — revisão do orientador (07/11, no Desenvolvimento): "A pergunta do trabalho
 % precisa estar na metodologia." As duas perguntas, que abriam o Capítulo 5, e o parágrafo da
@@ -94,7 +110,7 @@ Para a seleção do modelo base, foram adotados os seguintes critérios:
 % vermelho e deixou o C1 antigo; a adoção de 31/10 ainda não estava na main. Ficam as versões
 % de 31/10 de C1 e C2. A confirmar com ele se C1 deve voltar ao texto antigo.
     \item \textbf{C1 --- Arquitetura:} ser um \textit{Transformer} exclusivamente
-          decodificador, treinado de forma autorregressiva para predizer o próximo
+          decodificador, pré-treinado de forma autorregressiva para predizer o próximo
           \textit{token}. Esse critério delimita a classe arquitetural de interesse,
           representada por modelos generativos de pesos abertos, como OPT e Llama 2
           \cite{Touvron2023,Zhang2022}. Além disso, essa arquitetura deve ser compatível
@@ -112,7 +128,7 @@ Para a seleção do modelo base, foram adotados os seguintes critérios:
     % aparecia como texto no PDF.
     \item \textbf{C3 --- Viabilidade do \textit{fine-tuning}:} a memória necessária para o
           \textit{fine-tuning} completo do modelo deve ser compatível com a capacidade da
-          GPU disponível. O treinamento com o otimizador Adam em precisão mista exige, como
+          GPU disponível. O pós-treinamento com o otimizador Adam em precisão mista exige, como
           estimativa mínima, 16 bytes por parâmetro para armazenar pesos, gradientes e
           estados do otimizador \cite{Rajbhandari2020}. Além disso, as ativações também
           ocupam memória, o que torna essa estimativa um limite inferior. No ambiente
@@ -185,19 +201,20 @@ considera os seguintes critérios:
           considera que modelos com tokenização por subpalavras são pré-treinados sobre
           texto bruto e, portanto, devem ser avaliados em textos que preservem essas
           características, evitando alterações na distribuição dos dados.
-    \item \textbf{D3 --- Divisão oficial:} possuir partições oficiais de treino, validação e
-          teste. Esse critério permite utilizar a partição de treino no
-          \textit{fine-tuning} e a partição de teste na avaliação, dispensando a criação de
+    \item \textbf{D3 --- Divisão oficial:} possuir partições oficiais de treino, validação
+          e teste. Esse critério permite utilizar a partição de treino como
+          conjunto de pós-treinamento, no \textit{fine-tuning}, e a partição de teste na avaliação, dispensando a criação de
           divisões arbitrárias.
     \item \textbf{D4 --- Ausência de sobreposição com o pré-treinamento:} não conter dados
           utilizados no pré-treinamento do modelo, evitando que a \textit{perplexity}
           reflita, ainda que parcialmente, a memorização dos textos utilizados durante o
-          treinamento.
+          pré-treinamento.
 \end{itemize}
 
 Observa-se que os critérios D1 e D4 dependem tanto da base de dados quanto do modelo, o que
 justifica a seleção conjunta. Em caso de empate na aplicação desses critérios, seleciona-se
-a base de dados com o menor número de \textit{tokens} no conjunto de treino, pois essa
+a base de dados com o menor número de \textit{tokens} na partição de treino, que constitui o conjunto de
+pós-treinamento, pois essa
 quantidade influencia o custo computacional do \textit{fine-tuning}. Um resumo dos
 candidatos é apresentado na Tabela~\ref{tab:candidatos_dataset}.
 
@@ -238,8 +255,8 @@ A adoção da \textit{perplexity}, em vez de métricas de tarefas descendentes, 
 acurácia em uma tarefa de classificação, deve-se ao fato de ser uma métrica intrínseca,
 calculada diretamente sobre a base de dados de avaliação, sem exigir o \textit{fine-tuning}
 do modelo em uma tarefa específica. Esse procedimento evita que a comparação entre as
-configurações dependa de um treinamento adicional. O procedimento de cálculo é descrito no
-Capítulo~\ref{chap:desenvolvimento}.
+configurações dependa de um pós-treinamento adicional. O procedimento de cálculo é descrito no
+Desenvolvimento.
 
 \adicionadomarcelo{\subsubsection{Custo computacional}
 
@@ -257,7 +274,7 @@ seguir:
           pois abrange apenas os tipos de módulo previstos no catálogo da ferramenta.
           Módulos não contemplados exigem regras de contagem próprias, caso contrário, são
           ignorados. O tratamento desses módulos no modelo adotado e as omissões
-          remanescentes são detalhados no Capítulo~\ref{chap:desenvolvimento};
+          remanescentes são detalhados no Desenvolvimento;
     \item \textbf{Tempo de inferência:} tempo decorrido durante o processamento de uma
           entrada representativa, medido empiricamente em condições controladas de
           \textit{hardware}. Para reduzir os efeitos da variabilidade natural da execução,
@@ -391,7 +408,7 @@ do modelo base, respectivamente. O modelo base apresenta $\eta = 1$, enquanto va
 superiores a 1 indicam maior desempenho preditivo por unidade de energia. Por utilizar
 apenas razões, esse indicador mantém a comparação energética em termos relativos.
 Entretanto, quando a diferença de consumo energético está abaixo do limiar de detecção do
-protocolo (Seção~\ref{sec:res_custo}), $\eta$ passa a refletir predominantemente a variação
+protocolo, $\eta$ passa a refletir predominantemente a variação
 da \textit{perplexity} e variações abaixo desse limiar.
 % AJUSTE: 04/11 — a pedido do Enzo, "ruído de medição" passa a "limiar de detecção", com
 % referência à seção que o define. O limiar segue definido nos Resultados, e não aqui, porque
@@ -404,8 +421,8 @@ da \textit{perplexity} e variações abaixo desse limiar.
 S^*_E = \max \left\{ s \;\middle|\; \text{PPL}(s) \leq 1{,}05 \cdot \text{PPL}_0 \right\},
 \end{equation}
 em que $s$ representa a taxa de poda. A comparação utiliza como referência o modelo base no
-mesmo regime: sem retreinamento, considera-se o modelo pré-treinado; após o
-\textit{fine-tuning}, considera-se o modelo base submetido ao mesmo retreinamento. O limite
+mesmo regime: sem pós-treinamento, considera-se o modelo pré-treinado; após o
+\textit{fine-tuning}, considera-se o modelo base submetido ao mesmo pós-treinamento. O limite
 de 5\% não foi ajustado em função dos valores obtidos.
 % AJUSTE: 11/11 — decisão do Enzo: sai "foi definido antes da análise dos resultados". O
 % limite entrou no código em 12/10 (gerar_tabelas.py, LIMIAR_SE) e no texto em 14/10, e os
@@ -416,17 +433,17 @@ de 5\% não foi ajustado em função dos valores obtidos.
 \textbf{Resumo por varredura:} para comparar estratégias e esquemas de poda por um único
 valor, calcula-se a média dos resultados nas taxas de poda consideradas de cada varredura.
 Para a
-\textit{perplexity}, utiliza-se a média geométrica, pois, nas avaliações sem retreinamento,
+\textit{perplexity}, utiliza-se a média geométrica, pois, nas avaliações sem pós-treinamento,
 seus valores variam por ordens de grandeza entre as taxas. Nesse cenário, a média
 aritmética seria fortemente influenciada pelos resultados das maiores taxas de poda,
 enquanto a média geométrica equivale à média da degradação logarítmica, utilizada na
 análise de sensibilidade. Para $\Delta E$, utiliza-se a média aritmética, e $\eta$ é
 calculado a partir das duas médias. São consideradas apenas as taxas até a maior em que
-nenhuma camada atinge o teto do esquema de poda com análise de sensibilidade
-(Seção~\ref{sec:metodologia_poda_com}). Acima desse limite, o esquema deixa de diferenciar
+nenhuma camada atinge o teto do esquema de poda com análise de sensibilidade,
+definido mais adiante neste capítulo. Acima desse limite, o esquema deixa de diferenciar
 as camadas, comprometendo a comparação entre os esquemas de poda. Essas taxas são
 reportadas, mas não entram no cálculo das médias. Esse resumo aplica-se às varreduras sem
-retreinamento, que abrangem todas as taxas de poda. As configurações submetidas ao
+pós-treinamento, que abrangem todas as taxas de poda. As configurações submetidas ao
 \textit{fine-tuning}, avaliadas em um número menor de taxas, são comparadas apenas de forma
 pareada, em cada taxa avaliada.
 
@@ -588,7 +605,7 @@ são reportados separadamente.
 O conjunto podável é o mesmo para todas as estratégias de poda, o que mantém comparáveis as
 suas taxas: uma taxa de 50\%, em qualquer estratégia, incide sobre as mesmas matrizes. A
 identificação dos parâmetros podáveis no modelo selecionado é apresentada no
-Capítulo~\ref{chap:desenvolvimento} (Figura~\ref{fig:parametros_podaveis}).
+Desenvolvimento (Figura~\ref{fig:parametros_podaveis}).
 
 % AJUSTE: 30/10 — pedido do Enzo: a explicação das taxas de poda avaliadas, que estava no
 % Desenvolvimento (subsec:taxas), passa para cá. A faixa de 0% a 90%, a definição de
@@ -652,7 +669,7 @@ Por fim, como estabelecido no início desta seção, cada taxa parte do modelo b
 e não do modelo podado na taxa anterior: a configuração de 30\%, por exemplo, é obtida
 removendo 30\% dos elementos podáveis do modelo base, e não acrescentando 20 pontos
 percentuais à poda da configuração de 10\%. A aplicação dessas taxas às estratégias
-selecionadas é apresentada no Capítulo~\ref{chap:desenvolvimento}.
+selecionadas é apresentada no Desenvolvimento.
 
 % AJUSTE: 30/10 — com as subseções acima, o restante da Etapa 2 (papel das estratégias e
 % critérios P1 a P3) passa a ter título próprio, o mesmo da subseção correspondente do
@@ -698,7 +715,7 @@ três critérios:
           por camada, cuja contribuição se pretende
           medir.
     \item \textbf{P2 --- Aplicação \textit{one-shot}:} a poda é aplicada diretamente ao
-          modelo pré-treinado, sem treinamento durante o processo. Dessa forma, o efeito da
+          modelo pré-treinado, sem pós-treinamento durante o processo. Dessa forma, o efeito da
           remoção de parâmetros é avaliado separadamente daquele decorrente do
           \textit{fine-tuning} de recuperação.
     \item \textbf{P3 --- Cobertura das granularidades:} o conjunto de estratégias contempla
@@ -750,7 +767,7 @@ questões centrais deste trabalho, a pergunta (A).
 % do Desenvolvimento; o destino passa a ser o capítulo, com a tabela entre parênteses.
 A aplicação desses critérios ao conjunto de estratégias candidatas, bem como a apresentação
 das estratégias selecionadas e dos detalhes de sua implementação, são descritas no
-Capítulo~\ref{chap:desenvolvimento} (Tabela~\ref{tab:candidatos_poda}).
+Desenvolvimento (Tabela~\ref{tab:candidatos_poda}).
 
 % -------------------------------------------------------
 % AJUSTE: reescrita da Seção 4.3 — a estratégia otimizada passa a ser declarada
@@ -859,7 +876,7 @@ remoção de parâmetros.
 % Os três critérios garantem que o modelo podado com otimização difira do modelo podado sem
 % otimização em uma única variável: a alocação. 
 Mantidos constantes o modelo, o critério de poda, a taxa de poda e a ausência de
-treinamento, as diferenças de desempenho entre os modelos podem ser atribuídas à distribuição
+pós-treinamento, as diferenças de desempenho entre os modelos podem ser atribuídas à distribuição
 da poda entre as camadas.
 
 % \subsection{Alternativas de Estratégias de Otimização Consideradas e Descartadas}
@@ -955,6 +972,13 @@ avaliada, sem necessidade de realizar novas medições.
 Na Figura~\ref{fig:fluxo_sensibilidade}, a caixa tracejada superior corresponde à fase 1,
 executada uma vez por estratégia de poda; a inferior, à fase 2 e à poda, repetidas para cada
 taxa de poda a partir do mesmo perfil.
+Fora das caixas, estão o modelo base, ponto de partida da fase 1, e a taxa de poda, que entra
+na fase 2 como dado de entrada. Ao final, os modelos podados seguem para a avaliação, em que
+são comparados aos esquemas de poda uniforme e não uniforme.
+% AJUSTE (25/11/2026) — comentário do orientador na Figura 1, estendido por ele a todas as
+% figuras do trabalho ("nenhuma imagem fique isolada"): entram as duas frases acima, que
+% explicam as três caixas da figura que o texto não mencionava (modelo base, taxa de poda e
+% avaliação).
 
 Para uma determinada estratégia e taxa de poda, o procedimento compreende cinco passos.
 
@@ -1044,7 +1068,7 @@ A Tabela~\ref{tab:exemplo_alocacao} ilustra um exemplo numérico dos passos 1 a 
 de sensibilidade em um modelo hipotético de quatro camadas de mesmo tamanho, à taxa de poda
 de 30\%. Os valores são ilustrativos, e não medidos: a tolerância é o inverso da degradação,
 e cada taxa do esquema de poda com análise de sensibilidade é a tolerância multiplicada por
-0,10. A medida de degradação adotada é definida na Seção~\ref{subsec:fase1}.
+0,10. A medida de degradação adotada é definida no Desenvolvimento.
 
 \begin{table}[htb]
 \centering
@@ -1119,7 +1143,7 @@ cada estratégia.
 
 % AJUSTE: 09/11 — revisão do orientador (07/11): o parágrafo que listava o que o
 % Desenvolvimento detalha passa à versão curta que ele escreveu.
-A aplicação dessa estratégia é detalhada na Seção~\ref{sec:estrategia_otimizada}.
+A aplicação dessa estratégia é detalhada no Desenvolvimento.
 
 % -------------------------------------------------------
 % AJUSTE: seção nova — o fine-tuning de recuperação era, até aqui, apenas um
@@ -1136,25 +1160,25 @@ A aplicação dessa estratégia é detalhada na Seção~\ref{sec:estrategia_otim
 % AJUSTE: 09/11 — revisão do orientador (07/11): os dois parágrafos passam às versões que ele
 % escreveu; "a etapa 4" passa a "a Etapa~4", como "Etapas 2 e 3" no início do mesmo parágrafo.
 As Etapas 2 e 3 adotam uma abordagem \textit{one-shot}, na qual a poda é seguida
-imediatamente pela avaliação do modelo, sem retreinamento. Essa escolha metodológica permite
+imediatamente pela avaliação do modelo, sem pós-treinamento. Essa escolha metodológica permite
 mensurar o impacto direto da remoção de parâmetros sobre o desempenho preditivo, sem a
 interferência de eventuais efeitos de recuperação. Essa abordagem, entretanto, difere do
-procedimento convencional das estratégias clássicas de poda, que empregam o retreinamento
+procedimento convencional das estratégias clássicas de poda, que empregam o pós-treinamento
 para permitir que os pesos remanescentes se adaptem e compensem as perdas decorrentes da
 remoção de parâmetros \cite{Han2015,Li2017}. Por sua vez, a
-Etapa~4 incorpora o retreinamento ao escopo experimental, com o objetivo de avaliar a
+Etapa~4 incorpora o pós-treinamento ao escopo experimental, com o objetivo de avaliar a
 capacidade de recuperação do modelo diante da degradação provocada pela poda.
 
-O \textit{fine-tuning} de recuperação consiste em dar continuidade ao treinamento do modelo
-após a poda. Os parâmetros remanescentes são ajustados utilizando a partição de treino da
+O \textit{fine-tuning} de recuperação é um pós-treinamento do modelo podado. Os parâmetros
+remanescentes são ajustados utilizando o conjunto de pós-treinamento da
 base de dados de avaliação, com o mesmo objetivo do pré-treinamento --- a predição do próximo
 \textit{token} --- e um número fixo de passos de otimização, igual para todas as
-configurações submetidas ao retreinamento. Ao final, o modelo é novamente avaliado na
+configurações submetidas ao pós-treinamento. Ao final, o modelo é novamente avaliado na
 partição de teste, utilizando as mesmas métricas. A
 recuperação é quantificada pela comparação da \textit{perplexity} do modelo podado antes e
-depois do retreinamento. Como o retreinamento pode alterar o desempenho do modelo mesmo sem
-poda, o modelo base é submetido ao mesmo retreinamento, e a \textit{perplexity} de cada modelo
-podado retreinado é comparada também à do modelo base retreinado, referência adotada após o
+depois do pós-treinamento. Como o pós-treinamento pode alterar o desempenho do modelo mesmo sem
+poda, o modelo base é submetido ao mesmo pós-treinamento, e a \textit{perplexity} de cada modelo
+podado pós-treinado é comparada também à do modelo base pós-treinado, referência adotada após o
 \textit{fine-tuning}.
 % AJUSTE: 11/11 — acrescentada a frase acima, sobre o modelo base retreinado. O texto dizia
 % que a recuperação é medida só pelo antes e depois do modelo podado, mas a definição de

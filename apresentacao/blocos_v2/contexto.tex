@@ -1,0 +1,38 @@
+% !TeX root = ../slides_v2.tex
+% =============================================================================
+% Problematização — um slide (2). Copiado de blocos/introducao.tex em 22/11/2026
+% (ponto 1 da lista do Enzo: altos custos de treinamento e de inferência).
+% Fonte: escrita/01_capitulo/introducao.tex, dois primeiros parágrafos. Números
+% conferidos nas fontes pelo texto da Introdução em 14/11/2026: Schwartz2020 (resumo),
+% Luccioni2022 (Tabela 1 e Seção 4.4), Patterson2021 (Seção 2).
+% Strubell2019 (CO2 de um automóvel) fica de fora: o trabalho mede energia, e as
+% emissões só foram registradas (decisão do Enzo, 04/11/2026).
+% A mensagem deixa claro que o trabalho atua na inferência, não no treinamento.
+% =============================================================================
+
+\begin{frame}
+\framesubtitle{Introdução · Problematização}
+\frametitle{A energia de um LLM é gasta de novo a cada requisição}
+\vspace{1.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\rotuloMet{Treinamento: um gasto concentrado}
+\numero{300.000\vezes}{foi o aumento da computação utilizada nas pesquisas de
+aprendizado profundo entre 2012 e 2018 (Schwartz \textit{et al.}, 2020).}
+\vspace{3mm}
+\numero{433.196 kWh}{no treinamento final do BLOOM, LLM com 176 bilhões de parâmetros
+(Luccioni, Viguier e Ligozat, 2022).}
+\end{column}
+\begin{column}{0.46\textwidth}
+\rotuloMet{Inferência: um gasto a cada requisição}
+\numero{80\% a 90\%}{da carga de trabalho de aprendizado de máquina corresponde à
+inferência, segundo estimativas de empresas do setor (Patterson \textit{et al.}, 2021).}
+\vspace{3mm}
+\numero{914 kWh}{em cerca de 18 dias de inferência do BLOOM, com 230.768 requisições
+atendidas (Luccioni, Viguier e Ligozat, 2022).}
+\end{column}
+\end{columns}
+\vfill
+\mensagem{Este trabalho trata da redução do consumo de energia na inferência de um modelo
+já treinado, por meio da poda neural.}
+\end{frame}

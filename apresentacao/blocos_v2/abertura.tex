@@ -1,0 +1,51 @@
+% !TeX root = ../slides_v2.tex
+% =============================================================================
+% Abertura — capa (slide 1). Copiada de blocos/abertura.tex em 22/11/2026, sem mudanças.
+% Dados: escrita/00_PreTextual/dados.tex (título do Enzo de 14/11/2026; nome completo
+% pedido em 16/11/2026) e a folha de aprovação de PreTextual.tex (banca).
+% O trabalho não menciona a FAPEMIG, por decisão do Enzo (14/11/2026); a capa também não.
+%
+% O gráfico à direita não é decoração: são as taxas de poda por camada do slide R3
+% (poda estruturada, taxa de poda de 50%, beta = 1,0; sensibilidade.csv), em tom claro,
+% com as duas camadas mais preservadas (0 e 11) em azul. Antecipa o resultado sem números.
+% =============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  % taxas por camada de R3, altura máxima de 34 mm para 100%
+  \begin{scope}[shift={([xshift=-9mm, yshift=22mm]current page.south east)}]
+    \foreach \r [count=\i from 0] in {1.97,83.64,45.77,43.13,36.17,46.81,
+                                      57.10,67.16,64.49,84.56,57.31,11.90}{
+      \pgfmathsetmacro{\x}{-48 + \i*4}
+      \ifnum\i=0 \def\cor{destaque}\else\ifnum\i=11 \def\cor{destaque}\else\def\cor{destaque!22}\fi\fi
+      \fill[\cor] (\x mm, 0) rectangle ++(2.9mm, {\r*0.34 mm});
+    }
+    \draw[eixo, line width=0.6pt] (-49mm,0) -- (0mm,0);
+    \draw[contextoA, dashed, line width=0.6pt] (-49mm,17mm) -- (0mm,17mm);
+    \node[anchor=north east, font=\fontsize{6.5}{8}\selectfont, text=tintaMuda,
+          align=right, inner sep=0pt] at (0mm,-1.8mm)
+      {taxas de poda das 12 camadas definidas pela\\análise de sensibilidade (média: 50\%)};
+  \end{scope}
+\end{tikzpicture}\par
+\vspace*{2mm}
+{\fontsize{7.5}{9.5}\selectfont\color{tintaSec}
+\textbf{Universidade Federal dos Vales do Jequitinhonha e Mucuri}\\
+Faculdade de Ciências Exatas e Tecnológicas · Departamento de Computação\\
+Bacharelado em Sistemas de Informação\par}
+\vspace{7mm}
+{\fontsize{8.5}{10}\selectfont\color{destaque}\textbf{Trabalho de Conclusão de Curso}\par}
+\vspace{2mm}
+\begin{minipage}[t]{0.68\textwidth}\raggedright
+{\fontsize{19}{23}\selectfont\bfseries Poda Guiada por Sensibilidade para Eficiência
+Energética aplicada ao modelo de linguagem GPT-2\par}
+\end{minipage}\par
+\vspace{5mm}
+{\color{destaque}\rule{16mm}{1pt}}\par\vspace{2.5mm}
+{\fontsize{11}{13.5}\selectfont\bfseries Enzo Veloso Santos Costa\par}
+\vspace{0.8mm}
+{\fontsize{8.5}{11}\selectfont\color{tintaSec}Orientador: Prof. Dr. Marcelo Ferreira Rego\par}
+\vfill
+{\fontsize{7.5}{9.5}\selectfont\color{tintaMuda}
+Banca: Profa. Dra. Cinthya Rocha Tameirão · Prof. Dr. Marcus Vinícius Carvalho Guelpeli\\
+Diamantina, 2026\par}
+\vspace{4mm}
+\end{frame}

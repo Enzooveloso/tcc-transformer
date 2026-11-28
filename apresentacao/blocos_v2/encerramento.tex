@@ -1,0 +1,83 @@
+% !TeX root = ../slides_v2.tex
+% =============================================================================
+% Encerramento — dois slides (21 e 22). Copiado de blocos/encerramento.tex em
+% 22/11/2026. Mudança: a mensagem do slide de contribuições passa a se apoiar em números
+% mostrados nos slides (3,3 vezes a 30% sem retreinamento, slide 17; 1,87 vez após o
+% fine-tuning, slide 19), já que o fine-tuning a 10% não é mostrado.
+% Fonte: escrita/07_capitulo/consideracoes.tex (contribuições, no último parágrafo das
+% Conclusões; trabalhos futuros, na mesma ordem das limitações).
+% Os trabalhos futuros escolhidos são os que ampliam o alcance do resultado; cada um
+% decorre de uma limitação, detalhada no material de apoio (material_apoio.tex).
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% Contribuições e trabalhos futuros.
+% -----------------------------------------------------------------------------
+\begin{frame}
+\framesubtitle{Considerações finais}
+\frametitle{Os trabalhos futuros testam o alcance das contribuições}
+\vspace{2.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\rotuloMet{Contribuições}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{8.5}{10.8}\selectfont}
+\begin{itemize}
+  \setlength{\itemsep}{1.6mm}
+  \item A \textbf{regra} que define as taxas de poda por camada a partir do perfil de
+        sensibilidade.
+  \item O \textbf{perfil de sensibilidade} do GPT-2 \textit{small} para as duas
+        estratégias de poda.
+  \item A \textbf{medição do consumo de energia} das duas estratégias sob o mesmo
+        protocolo.
+  \item A \textbf{delimitação da utilidade} da análise de sensibilidade em função do
+        retreinamento.
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\rotuloMet{Trabalhos futuros}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{8.5}{10.8}\selectfont}
+\begin{itemize}
+  \setlength{\itemsep}{1.6mm}
+  \item Repetir com o GPT-2 \textit{medium} e \textit{large} e com o WikiText-103; o
+        código é parametrizável.
+  \item Aplicar o esquema de poda com análise de sensibilidade ao SparseGPT e ao Wanda,
+        que usam dados no critério de poda.
+  \item Medir o perfil na partição de validação e em grupos de camadas podadas em
+        conjunto.
+  \item Retreinar por mais épocas e com mais sementes; avaliar o regime iterativo e a
+        destilação de conhecimento.
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\mensagem{O ganho da análise é maior sem retreinamento (3,3\vezes{} a 30\%) do que após o
+\ft{} (1,87\vezes): ela é indicada quando o retreinamento é indisponível ou limitado.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Encerramento. Mantém à vista, durante a arguição, os dois resultados principais,
+% com a taxa de poda em que cada um vale (INSTRUCOES.md, 3.3).
+% -----------------------------------------------------------------------------
+\begin{frame}[plain]
+\vspace*{0mm}\vfill
+{\fontsize{8.5}{10}\selectfont\color{destaque}\textbf{Trabalho de Conclusão de Curso}\par}
+\vspace{1.5mm}
+{\fontsize{26}{30}\selectfont\bfseries Obrigado\par}
+\vspace{6mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\numero{\menos 59\%}{de energia com a poda estruturada a 90\%, contra nenhuma redução
+detectável com a poda por magnitude.}
+\end{column}
+\begin{column}{0.47\textwidth}
+\numero{4,0\vezes}{menor \ppl{} com a análise de sensibilidade a 20\% (2,5\vezes{} na média
+de 10\% a 50\%), com a mesma energia.}
+\end{column}
+\end{columns}
+\vfill
+{\fontsize{10.5}{13}\selectfont\bfseries Enzo Veloso Santos Costa\par}
+\vspace{0.6mm}
+{\fontsize{8.5}{11}\selectfont\color{tintaSec}Orientador: Prof. Dr. Marcelo Ferreira Rego
+\hfill UFVJM · Bacharelado em Sistemas de Informação\par}
+\vspace{7mm}
+\end{frame}

@@ -3,6 +3,12 @@
 % =============================================================
 
 \chapter{Trabalhos Relacionados}\label{chap:trabalhos_relacionados}
+% AJUSTE (28/11/2026) — terminologia de treinamento, a pedido do orientador (reunião do Enzo com
+% ele): "retreinamento" passa a "pós-treinamento" e "treinamento" solto, quando se refere a uma
+% etapa específica, passa a "pré-treinamento" ou "pós-treinamento"; "conjunto/partição de treino"
+% passa a "conjunto de pós-treinamento" ou "partição \textit{train}". Definição na abertura da
+% seção de treinamento da Fundamentação; regra em ESTILO.md, seção 4. Texto anterior: commit
+% 793d289 e as alterações de 25 e 26/11/2026 ainda não commitadas.
 
 \adicionadomarcelo{Este capítulo apresenta trabalhos da literatura diretamente relacionados ao tema desta pesquisa, com foco em estratégias de poda neural e, em especial, naquelas que visam a redução do consumo energético de modelos de \textit{Deep Learning}. Para cada trabalho, são descritos os objetivos principais, a metodologia adotada e os principais resultados obtidos.}
 
@@ -14,44 +20,68 @@
 % capítulo seção a seção segue o padrão do texto do próprio orientador na Metodologia. Nas
 % resenhas, saem as remissões ao método deste trabalho e as repetidas; ficam as que apontam o
 % resultado que sustenta uma afirmação.
+% AJUSTE: 22/11/2026 — a pedido do Enzo, saem também as remissões a seções e capítulos que
+% tinham ficado no corpo do texto ("é apresentada/discutida na Seção X", "(Seção X)"). Os
+% parênteses saem; quando a frase precisa dizer onde está o conteúdo, passa a nomear o capítulo
+% (nos Resultados, no Desenvolvimento, na Metodologia). Fica só a abertura do capítulo.
 As Seções~\ref{sec:han2015} e~\ref{sec:li2017} apresentam os trabalhos que originaram as duas
 estratégias de poda adotadas, e a Seção~\ref{sec:yang2017}, um trabalho de poda orientada pelo
 consumo de energia. As Seções~\ref{sec:frankle2019} e~\ref{sec:liu2019} apresentam trabalhos que
-investigam o papel dos pesos herdados e do retreinamento na poda, e a
+investigam o papel dos pesos herdados e do pós-treinamento na poda, e a
 Seção~\ref{sec:blalock2020}, uma análise da forma como os métodos de poda são avaliados. Ao
-final de cada resenha, indica-se a relação do trabalho apresentado com este trabalho. Por fim, a
+final de cada seção, indica-se a relação do trabalho apresentado com este trabalho. Por fim, a
 Seção~\ref{sec:sintese_relacionados} sintetiza essas relações.
 
 % AJUSTE: 12/10 — resenhas de Han (2015) e Li (2017), pedidas no \todo do orientador.
 % Ordem cronológica (Han → Li → Yang), que é também a da narrativa: poda por magnitude,
 % poda estruturada como resposta a ela, poda orientada por energia. Números conferidos
 % nos artigos originais (arXiv 1506.02626 e 1608.08710).
-\section{Learning both Weights and Connections for Efficient Neural Networks}\label{sec:han2015}
+% AJUSTE (25/11/2026) — revisão do orientador sobre os Trabalhos Relacionados (comentários
+% escritos, repassados pelo Enzo com o pedido de segui-los com fidelidade; texto anterior no
+% commit 793d289). Comentário sobre os títulos ("olhar se os títulos [...] não têm que estar em
+% itálico"): têm. O Manual de Normalização da UFVJM manda grafar em itálico as expressões
+% estrangeiras (itens 2.1 e 2.5), e os títulos destas seções são os títulos dos artigos, em
+% inglês. Os seis títulos passam a \textit{}, como já estavam os títulos com termos em inglês na
+% Metodologia, no Desenvolvimento e nos Resultados ("\textit{Fine-tuning} de Recuperação").
+\section{\textit{Learning both Weights and Connections for Efficient Neural Networks}}\label{sec:han2015}
 
-\citeonline{Han2015} propõem reduzir o número de parâmetros de redes neurais profundas sem
-perda de acurácia, a fim de diminuir a memória e a energia exigidas na inferência. A
+% AJUSTE (25/11/2026) — comentários do orientador ao 1º e ao 2º parágrafos. (i) "Sem perda de
+% acurácia": a poda não garante a preservação da acurácia; passa a "com perda mínima de
+% acurácia", uma das redações sugeridas, e, nos resultados (3º parágrafo), a "preservando
+% aproximadamente a acurácia original", a outra. (ii) "Removem-se as conexões": na poda não
+% estruturada, os pesos são zerados, e as conexões não são removidas fisicamente; passa à
+% redação dele, e "as conexões remanescentes compensem as removidas" passa a "os pesos
+% remanescentes compensem os zerados". (iii) Pela correção do quadro da síntese (o limiar é
+% proporcional ao desvio-padrão dos pesos, regra que o artigo descreve), o que a sensibilidade
+% orientou passa a ser dito com precisão: o fator do limiar de cada camada (arXiv 1506.02626,
+% Seção 3: "The pruning threshold is chosen as a quality parameter multiplied by the standard
+% deviation of a layer's weights"; Seção 4.5: "We used the sensitivity results to find each
+% layer's threshold"). (iv) No 3º parágrafo, "9$\times$" e "13$\times$" passam a "9 vezes" e
+% "13 vezes" (comentário dele no 3.3, que vale para todo o texto).
+\citeonline{Han2015} propõem reduzir o número de parâmetros de redes neurais profundas com
+perda mínima de acurácia, a fim de diminuir a memória e a energia exigidas na inferência. A
 motivação é energética: segundo os dados apresentados pelos autores, ler um peso de 32 bits
 da memória externa (DRAM) custa 640~pJ, cerca de três ordens de grandeza a mais do que uma
 operação aritmética simples, e uma rede que não cabe na memória interna do processador paga
 esse custo a cada inferência.
 
-O método tem três passos. Primeiro, a rede é treinada normalmente, não para obter os pesos
-finais, mas para identificar quais conexões são importantes. Em seguida, removem-se as
-conexões cujos pesos têm valor absoluto abaixo de um limiar, proporcional ao desvio-padrão
-dos pesos de cada camada, o que torna a rede esparsa. Por fim, a rede é retreinada para que
-as conexões remanescentes compensem as removidas; poda e retreinamento podem ser repetidos
-iterativamente. O retreinamento mostrou-se decisivo: sem ele, a acurácia começa a cair
+O método tem três passos. Primeiro, a rede é pré-treinada normalmente, não para obter os pesos
+finais, mas para identificar quais conexões são importantes. Em seguida, zeram-se os pesos
+associados às conexões cujo valor absoluto está abaixo de um limiar, proporcional ao
+desvio-padrão dos pesos de cada camada, o que torna a rede esparsa. Por fim, a rede é
+pós-treinada para que os pesos remanescentes compensem os zerados; poda e pós-treinamento podem ser repetidos
+iterativamente. O pós-treinamento mostrou-se decisivo: sem ele, a acurácia começa a cair
 quando resta cerca de um terço das conexões; com ele, apenas quando resta um décimo. Os
 autores medem ainda a sensibilidade de cada camada, podando uma de cada vez e observando a
 queda de acurácia. As camadas convolucionais revelaram-se mais sensíveis que as totalmente
 conectadas, e a primeira camada convolucional, que recebe a imagem diretamente, a mais
-sensível de todas. Esse resultado orientou a escolha do limiar de cada camada: na AlexNet,
+sensível de todas. Esse resultado orientou a escolha do fator que define o limiar de cada camada: na AlexNet,
 a primeira camada convolucional reteve 84\% dos pesos, e as duas primeiras totalmente
 conectadas, 9\%.
 
-Na base ImageNet, o método reduziu os parâmetros da AlexNet em 9$\times$, de 61 milhões para
-6,7 milhões, e os da VGG-16 em 13$\times$, de 138 milhões para 10,3 milhões, sem perda de
-acurácia. O consumo de energia, embora motive o trabalho, não é medido: os resultados são
+Na base ImageNet, o método reduziu os parâmetros da AlexNet em nove vezes, de 61 milhões para
+6,7 milhões, e os da VGG-16 em 13 vezes, de 138 milhões para 10,3 milhões, preservando
+aproximadamente a acurácia original. O consumo de energia, embora motive o trabalho, não é medido: os resultados são
 expressos em parâmetros e operações, e os autores direcionam o método a \textit{hardware}
 especializado em redes esparsas, dada a limitação do \textit{hardware} de propósito geral
 na computação esparsa.
@@ -60,14 +90,22 @@ Este trabalho adota o critério de \citeonline{Han2015} como primeira estratégi
 com três diferenças. A poda é aplicada a um
 \textit{Transformer}, e não a redes convolucionais. A energia é medida, o que permitiu
 verificar que, em \textit{hardware} de propósito geral, a poda por magnitude não reduz o
-consumo de forma detectável (Seção~\ref{sec:res_custo}), como antecipavam os próprios
-autores. E a análise de sensibilidade por camada, que em \citeonline{Han2015} orienta os
-limiares sem que uma regra seja descrita, torna-se aqui uma regra explícita de definição
-das taxas por camada, comparada aos esquemas de poda sem análise de sensibilidade sob a mesma taxa
-de poda. Também no GPT-2 a camada mais sensível é a
-primeira (Seção~\ref{subsec:camada_zero}).
+consumo de forma detectável, como antecipavam os próprios
+autores. E a análise de sensibilidade por camada, que, no artigo, orienta a
+escolha do fator que define o limiar de cada camada, sem a descrição de um procedimento que o
+calcule, torna-se aqui a base de um procedimento que calcula as taxas por camada, comparado aos
+esquemas de poda sem análise de sensibilidade sob a mesma taxa de poda.
+% AJUSTE (25/11/2026) — "orienta os limiares sem que uma regra seja descrita, torna-se aqui uma
+% regra explícita" passa à redação acima: o orientador apontou que a regra do limiar (desvio-
+% padrão) é descrita no artigo, e, na Introdução, que "regra explícita" não diferencia a
+% proposta. O que o artigo não descreve é como a sensibilidade se converte no fator de cada
+% camada.
+% AJUSTE (26/11/2026) — citação repetida (ESTILO.md, seção 6; apontado pelo Enzo): a segunda
+% menção a Han2015 no parágrafo ("que em \citeonline{Han2015} orienta") passa a "que, no artigo,
+% orienta", pois a resenha é do próprio artigo.
+Também no GPT-2 a camada mais sensível é a primeira.
 
-\section{Pruning Filters for Efficient ConvNets}\label{sec:li2017}
+\section{\textit{Pruning Filters for Efficient ConvNets}}\label{sec:li2017}
 
 \citeonline{Li2017} partem de uma limitação da poda por magnitude: ela remove sobretudo
 parâmetros das camadas totalmente conectadas, que concentram os parâmetros, mas pouco do
@@ -87,33 +125,48 @@ de multiplicação de matrizes densas. A sensibilidade de cada camada é medida 
 isoladamente e avaliando a acurácia no conjunto de validação; nas camadas sensíveis,
 poda-se uma fração menor de filtros, ou nenhum. Para evitar um hiperparâmetro por camada,
 as camadas de um mesmo estágio da rede recebem a mesma taxa, e todas são podadas de uma só
-vez, seguidas de um único retreinamento.
+vez, seguidas de um único pós-treinamento.
 
 Na base CIFAR-10, o método reduziu os FLOPs da VGG-16 em 34,2\% e seus parâmetros em 64\%,
 e os FLOPs da ResNet-110 em 38,6\%, com erro de teste próximo ao da rede original após o
-retreinamento: 6,60\% contra 6,75\% na VGG-16 e 6,70\% contra 6,47\% na ResNet-110. A
+pós-treinamento: 6,60\% contra 6,75\% na VGG-16 e 6,70\% contra 6,47\% na ResNet-110. A
 redução de FLOPs converteu-se em redução semelhante do tempo de inferência, de 40,7\% na
 VGG-16. Os experimentos mostraram ainda que camadas sensíveis são difíceis de recuperar pelo
-retreinamento e que excluí-las da poda melhora o resultado. O consumo de energia não é
+pós-treinamento e que excluí-las da poda melhora o resultado. O consumo de energia não é
 medido.
 
 Este trabalho adapta o método de \citeonline{Li2017} ao \textit{Transformer} como segunda
 estratégia de poda: as unidades estruturais passam a ser as cabeças de atenção e os
 neurônios do MLP, ordenados pela norma $L_1$. Como
-em \citeonline{Li2017}, a sensibilidade de cada camada é medida podando-a isoladamente; o
-perfil obtido, porém, define as taxas por camada por meio de uma regra explícita, que
-preserva a taxa de poda do modelo e substitui a escolha empírica por estágio. Além disso, o
-custo é medido também em energia, e a poda é avaliada tanto sem retreinamento quanto após
+no artigo, a sensibilidade de cada camada é medida podando-a isoladamente; o
+perfil obtido, porém, define as taxas por camada por meio de um procedimento de cálculo, que
+preserva a taxa de poda do modelo e substitui a escolha empírica por estágio.
+% AJUSTE (25/11/2026) — "regra explícita" passa a "procedimento de cálculo", pelo mesmo motivo
+% da resenha de Han2015 (comentários do orientador sobre o quadro da síntese e, na Introdução,
+% sobre a expressão).
+% AJUSTE (26/11/2026) — citação repetida (ESTILO.md, seção 6; apontado pelo Enzo): "Como em
+% \citeonline{Li2017}" passa a "Como no artigo", pois Li2017 acabou de ser citado no parágrafo.
+Além disso, o
+custo é medido também em energia, e a poda é avaliada tanto sem pós-treinamento quanto após
 o \textit{fine-tuning} de recuperação.
 
-\section{Designing Energy-Efficient Convolutional Neural Networks using Energy-Aware Pruning}\label{sec:yang2017}
+\section{\textit{Designing Energy-Efficient Convolutional Neural Networks using Energy-Aware Pruning}}\label{sec:yang2017}
 
-\modificado{\citeonline{Yang2017} propõem um algoritmo de poda para redes neurais convolucionais (CNNs) cujo foco é minimizar o consumo real de energia, e não apenas o número de parâmetros ou de operações, preservando a acurácia. Os autores consideram especialmente o custo computacional associado a operações de multiplicação e acumulação (MAC) e o custo de acesso à memória em dispositivos periféricos, como \textit{smartphones}.}
+\modificado{\citeonline{Yang2017} propõem um algoritmo de poda para redes neurais convolucionais (CNNs) cujo foco é minimizar o consumo real de energia, e não apenas o número de parâmetros ou de operações, com perda mínima de acurácia. Os autores consideram especialmente o custo computacional associado a operações de multiplicação e acumulação (MAC) e o custo de acesso à memória em dispositivos periféricos, como \textit{smartphones}.}
 
-\modificado{O método proposto aplica poda camada por camada, priorizando aquelas cujo consumo energético estimado é maior. Para isso, os autores desenvolvem um \textit{framework} de estimativa que ordena as camadas pela combinação de custo computacional (número de MACs) e custo de acesso à memória. Em cada camada podada, parte dos pesos é removida; em seguida, alguns pesos são restaurados para minimizar o erro no mapa de características de saída; por fim, os pesos remanescentes são ajustados localmente por meio de uma solução de mínimos quadrados. Após o processamento de todas as camadas, a rede passa por um \textit{fine-tuning} global utilizando \textit{backpropagation}.}
+\modificado{O método proposto aplica poda camada por camada, priorizando aquelas cujo consumo energético estimado é maior. Para isso, os autores desenvolvem um \textit{framework} de estimativa que ordena as camadas pela combinação de custo computacional (número de MACs) e custo de acesso à memória. Em cada camada podada, parte dos pesos é zerada; em seguida, alguns pesos são restaurados para minimizar o erro no mapa de características de saída; por fim, os pesos remanescentes são ajustados localmente por meio de uma solução de mínimos quadrados. Após o processamento de todas as camadas, a rede passa por um \textit{fine-tuning} global utilizando \textit{backpropagation}.}
 
-\modificado{Os autores reportam redução de 3,7$\times$ no consumo de energia da AlexNet e 1,6$\times$ no da GoogLeNet, com perda de acurácia inferior a 1\%. O trabalho também demonstra empiricamente que as camadas convolucionais são as que mais consomem energia, principalmente devido ao volume de acessos à memória, e que a simples redução do número de classes tem impacto limitado na redução do consumo energético, uma vez que as camadas convolucionais não são significativamente afetadas.}
+% AJUSTE (25/11/2026) — comentário do orientador: o símbolo de multiplicação para indicar
+% fatores ("3,7$\times$") passa a "vezes" por extenso, por ser mais formal e usual em textos
+% acadêmicos. Aplicado também à resenha de Han2015 e à linha "Razão máx./mín." da tabela do
+% perfil de sensibilidade nos Resultados (no script codigo/gerar_tabelas.py, que a gera).
+\modificado{Os autores reportam redução de 3,7 vezes no consumo de energia da AlexNet e de 1,6 vezes no da GoogLeNet, com perda de acurácia inferior a 1\%. O trabalho também demonstra empiricamente que as camadas convolucionais são as que mais consomem energia, principalmente devido ao volume de acessos à memória, e que a simples redução do número de classes tem impacto limitado na redução do consumo energético, uma vez que as camadas convolucionais não são significativamente afetadas.}
 
+% AJUSTE (25/11/2026) — pelos comentários do orientador à resenha de Han2015, dois ajustes nos
+% parágrafos acima: "preservando a acurácia" passa a "com perda mínima de acurácia" (a poda não
+% garante a preservação da acurácia; os próprios autores relatam perda inferior a 1%), e "parte
+% dos pesos é removida" passa a "é zerada" (na poda não estruturada, os pesos são zerados). Na
+% resenha de Frankle2019, pelo mesmo motivo, "cada uma removendo uma fração" passa a "zerando".
 % AJUSTE: 14/11 — parágrafo final acrescentado, sem alterar o texto acima, para que a resenha
 % de Yang2017 feche, como as de Han2015 e Li2017, com a relação com este trabalho.
 Este trabalho difere de \citeonline{Yang2017} quanto ao papel do consumo de energia. Em
@@ -136,19 +189,29 @@ Além disso, a poda é aplicada a um \textit{Transformer}, e não a redes convol
 %   este trabalho.
 % - Números conferidos nos artigos originais em 14/11/2026 (arXiv 1803.03635, 1810.05270 e
 %   2003.03033).
-\section{The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks}\label{sec:frankle2019}
+\section{\textit{The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks}}\label{sec:frankle2019}
+% AJUSTE (25/11/2026) — comentário do orientador ao 3º parágrafo: a faixa de 10% a 20% é uma
+% síntese dos resultados, e não um limite garantido para todas as arquiteturas; "em todas as
+% arquiteturas avaliadas" passa a "em diversas arquiteturas avaliadas", como ele sugeriu. Pelos
+% mesmos motivos dos comentários à resenha de Han2015, "sem perda de acurácia" (1º parágrafo)
+% passa a "mantendo a acurácia próxima à original", e os pesos de menor valor absoluto passam a
+% ser "zerados", e não "removidos" (2º parágrafo). No último parágrafo, "o pré-treinamento do
+% modelo está fora do escopo" passa a "treinar o modelo desde a inicialização está fora do
+% escopo", pelo motivo do comentário dele à resenha de Liu2019: treinar a partir da
+% inicialização não equivale necessariamente a repetir o pré-treinamento.
 
 \citeonline{Frankle2019} partem de uma observação sobre o procedimento usual de poda. A poda
-reduz em mais de 90\% o número de parâmetros de redes já treinadas, sem perda de acurácia.
+reduz em mais de 90\% o número de parâmetros de redes já pré-treinadas, mantendo a acurácia próxima à
+original.
 Entretanto, as arquiteturas esparsas resultantes, quando treinadas a partir de pesos
 aleatórios, atingem acurácia inferior à da rede original. O objetivo dos autores é verificar se
 redes densas contêm sub-redes esparsas capazes de ser treinadas isoladamente a partir da
 inicialização.
 
 O método parte da poda por magnitude de \citeonline{Han2015}, com uma modificação. A rede é
-treinada, e os pesos de menor valor absoluto são removidos. Em seguida, os pesos remanescentes
-são restaurados aos valores que tinham na inicialização, antes do treinamento, e a sub-rede
-resultante é treinada novamente. Esse ciclo é repetido em várias rodadas, cada uma removendo
+pré-treinada, e os pesos de menor valor absoluto são zerados. Em seguida, os pesos remanescentes
+são restaurados aos valores que tinham na inicialização, antes do pré-treinamento, e a sub-rede
+resultante é treinada novamente a partir desses valores. Esse ciclo é repetido em várias rodadas, cada uma zerando
 uma fração dos pesos remanescentes, procedimento denominado poda iterativa. Denomina-se
 bilhete premiado (\textit{winning ticket}) a sub-rede que, treinada isoladamente a partir dessa
 inicialização, atinge acurácia de teste comparável à da rede original em um número igual ou
@@ -163,22 +226,22 @@ outras. Na VGG-19, por exemplo, a primeira camada convolucional tem 1.728 parâm
 última, 2,35 milhões.
 
 Os autores encontraram bilhetes premiados com 10\% a 20\% do tamanho das redes originais, ou
-menos, em todas as arquiteturas avaliadas. Acima desse tamanho, essas sub-redes foram treinadas
+menos, em diversas arquiteturas avaliadas. Acima desse tamanho, essas sub-redes foram treinadas desde a inicialização
 em menos iterações e atingiram acurácia de teste superior à da rede original. Na LeNet, por
 exemplo, a acurácia aumentou mais de 0,3 ponto percentual com 13,5\% dos pesos remanescentes.
 Quando reinicializadas aleatoriamente, as mesmas sub-redes exigiram mais iterações e atingiram
 acurácia inferior. Esse resultado indica que a inicialização, e não apenas a estrutura da
 sub-rede, determina o resultado. A poda iterativa encontrou sub-redes menores que a poda
-\textit{one-shot}, ao custo de treinar a rede 15 vezes ou mais. Por essa razão, os autores não
+\textit{one-shot}, ao custo de treinar a rede desde a inicialização 15 vezes ou mais. Por essa razão, os autores não
 avaliaram bases de dados maiores, como a ImageNet. Além disso, na VGG-19 e na ResNet-18, os
 bilhetes premiados só foram encontrados com o aumento gradual da taxa de aprendizado no início
-do treinamento (\textit{warmup}).
+do treinamento desde a inicialização (\textit{warmup}).
 
 Este trabalho não restaura os pesos à inicialização após a poda. A poda é aplicada uma única vez
 ao modelo pré-treinado, e o \textit{fine-tuning} de recuperação parte dos pesos remanescentes.
 Essa diferença decorre do custo. A poda iterativa de
 \citeonline{Frankle2019} exige treinar a rede repetidas vezes a partir da inicialização,
-enquanto o pré-treinamento do modelo está fora do escopo deste trabalho.
+enquanto treinar o modelo desde a inicialização está fora do escopo deste trabalho.
 Por outro lado, os dois trabalhos tratam da
 distribuição da poda entre as camadas. Em \citeonline{Frankle2019}, a poda global, que
 corresponde ao esquema de poda não uniforme deste trabalho, foi preferida porque as camadas das
@@ -188,20 +251,20 @@ Assim, neste trabalho, as camadas
 diferem quanto à sensibilidade à poda, e não quanto ao tamanho, e é essa diferença que o esquema
 de poda com análise de sensibilidade utiliza.
 
-\section{Rethinking the Value of Network Pruning}\label{sec:liu2019}
+\section{\textit{Rethinking the Value of Network Pruning}}\label{sec:liu2019}
 
 \citeonline{Liu2019} reexaminam o procedimento usual de poda, composto por três etapas: o
-treinamento de um modelo grande, a remoção de pesos ou estruturas segundo um critério de poda e
-o \textit{fine-tuning} do modelo podado. Esse procedimento baseia-se em duas premissas. A primeira é que o treinamento de
+pré-treinamento de um modelo grande, a remoção de pesos ou estruturas segundo um critério de poda e
+o \textit{fine-tuning} do modelo podado. Esse procedimento baseia-se em duas premissas. A primeira é que o pré-treinamento de
 um modelo grande é necessário para obter um modelo menor de alta acurácia. A segunda é que os
 pesos preservados pela poda são importantes e devem ser herdados pelo modelo podado. O objetivo
 dos autores é verificar essas duas premissas.
 
 Para isso, os autores compararam duas formas de obter um modelo podado com a mesma arquitetura.
 Na primeira, o modelo podado herda os pesos do modelo grande e passa pelo \textit{fine-tuning}.
-Na segunda, o mesmo modelo é treinado a partir de pesos aleatórios, com duas quantidades de
-treinamento: o mesmo número de épocas do modelo grande ou a mesma quantidade de computação gasta
-no treinamento dele. Foram avaliados seis métodos de poda estruturada, entre eles a poda por
+Na segunda, o mesmo modelo é treinado a partir de pesos aleatórios, com duas durações:
+o mesmo número de épocas do modelo grande ou a mesma quantidade de computação gasta
+no pré-treinamento dele. Foram avaliados seis métodos de poda estruturada, entre eles a poda por
 norma $L_1$ de \citeonline{Li2017}, e a poda por magnitude de \citeonline{Han2015}, nas bases
 CIFAR-10, CIFAR-100 e ImageNet, com as redes VGG, ResNet e DenseNet. Nas bases CIFAR, cada
 experimento foi repetido com cinco sementes, e os autores reportaram a média e o desvio-padrão da
@@ -215,29 +278,43 @@ atingiu acurácia igual ou superior à do modelo obtido por \textit{fine-tuning}
 os autores concluem que, nesses métodos, o valor da poda está na arquitetura resultante, e não
 nos pesos herdados. Na maior parte dos métodos de poda de filtros, essa arquitetura corresponde
 ao número de filtros mantidos em cada camada. Em um experimento na base CIFAR-10, com a mesma
-quantidade de treinamento, as arquiteturas definidas por um algoritmo de poda atingiram a mesma
+quantidade de treinamento desde a inicialização, as arquiteturas definidas por um algoritmo de poda atingiram a mesma
 acurácia que as obtidas pela remoção de uma mesma fração de filtros em todas as camadas com
 cinco vezes menos parâmetros. Na poda por magnitude, o treinamento a partir de pesos aleatórios
 atingiu acurácia comparável à do \textit{fine-tuning} nas bases CIFAR, mas não na ImageNet. Os
 autores ressalvam, por fim, que a poda seguida de \textit{fine-tuning} continua vantajosa quando
-um modelo pré-treinado já está disponível e a quantidade de treinamento disponível é pequena ou
+um modelo pré-treinado já está disponível e a quantidade de pós-treinamento possível é pequena ou
 nula.
 
+% AJUSTE (25/11/2026) — comentário do orientador (indicado por ele no 3.4, mas a frase está
+% aqui): treinar a partir de pesos aleatórios não significa necessariamente repetir o
+% pré-treinamento, o que dependeria também dos dados, do objetivo e do procedimento do
+% pré-treinamento original. Correção na redação dele. Texto anterior: "treinar o modelo podado a
+% partir de pesos aleatórios equivaleria a repetir o pré-treinamento, que está fora do escopo
+% deste trabalho."
 Essa ressalva descreve as condições deste trabalho. O modelo base é o GPT-2 pré-treinado, e
-treinar o modelo podado a partir de pesos aleatórios equivaleria a repetir o pré-treinamento,
-que está fora do escopo deste trabalho. Por essa razão, os modelos podados herdam os
+treinar o modelo podado a partir de pesos aleatórios exigiria realizar um novo treinamento
+desde a inicialização, em vez de aproveitar os conhecimentos incorporados nos pesos do modelo
+pré-treinado, o que está fora do escopo deste trabalho. Por essa razão, os modelos podados herdam os
 pesos do modelo base, e o \textit{fine-tuning} de recuperação é limitado a uma época.
 Além disso, a conclusão de que a arquitetura resultante determina
 o valor da poda estruturada relaciona-se à hipótese deste trabalho.
 Na poda estruturada, o esquema de poda define quantas
 cabeças de atenção e quantos neurônios do MLP permanecem em cada camada, ou seja, a arquitetura
 do modelo podado. Diferentemente de \citeonline{Liu2019}, entretanto, essa arquitetura é
-avaliada com os pesos herdados, sem retreinamento e após o \textit{fine-tuning} de recuperação,
+avaliada com os pesos herdados, sem pós-treinamento e após o \textit{fine-tuning} de recuperação,
 e não após o treinamento completo a partir de pesos aleatórios.
 
-\section{What is the State of Neural Network Pruning?}\label{sec:blalock2020}
+\section{\textit{What is the State of Neural Network Pruning?}}\label{sec:blalock2020}
 
-\citeonline{Blalock2020} realizam uma meta-análise da literatura de poda neural. O objetivo dos
+% AJUSTE (25/11/2026) — comentário do orientador ao 1º parágrafo: "meta-análise" pode ser
+% inadequado, por sugerir uma síntese estatística quantitativa; passa à redação dele. (Os
+% autores usam "meta-analysis" no artigo, mas a sugestão dele descreve melhor o que fizeram.)
+% Pelo mesmo motivo dos comentários à resenha de Han2015, "A poda por magnitude comprime as
+% redes sem perda de acurácia" (3º parágrafo) passa a "com pouca ou nenhuma perda de
+% acurácia", expressão dos próprios autores ("little or no loss of accuracy", Seção 3.1).
+\citeonline{Blalock2020} realizam uma revisão da literatura sobre poda neural e uma avaliação
+experimental de diferentes métodos. O objetivo dos
 autores é verificar quais métodos apresentam o melhor compromisso entre eficiência e acurácia e
 se os métodos publicados podem ser comparados entre si.
 
@@ -253,8 +330,8 @@ O principal resultado é a falta de padronização na literatura. Os 81 artigos 
 bases de dados, 132 arquiteturas e 195 combinações entre elas. A combinação mais frequente, a
 VGG-16 na ImageNet, apareceu em apenas 22 artigos. Além disso, um quarto dos artigos não se
 comparou a nenhum outro método de poda, e metade se comparou a no máximo um. Os autores
-identificaram, entretanto, resultados consistentes. A poda por magnitude comprime as redes sem
-perda de acurácia, e a poda à mesma taxa em todas as camadas tende a apresentar resultado
+identificaram, entretanto, resultados consistentes. A poda por magnitude comprime
+substancialmente as redes com pouca ou nenhuma perda de acurácia, e a poda à mesma taxa em todas as camadas tende a apresentar resultado
 inferior ao das distribuições da poda que diferenciam as camadas. Os autores observam também que
 o número de parâmetros e o de FLOPs são aproximações imprecisas do tempo de inferência, da
 memória ocupada e do consumo de energia. Nos experimentos com o ShrinkBench, a ordenação entre os
@@ -269,16 +346,15 @@ reportar médias e desvios-padrão.
 Este trabalho segue parte dessas recomendações. As estratégias e os esquemas de poda são
 avaliados com o mesmo modelo, na mesma base de dados, pelas mesmas métricas e no mesmo
 \textit{hardware}. As métricas são reportadas também para o
-modelo base e para o modelo base retreinado, e cada varredura avalia dez taxas de poda. Além
+modelo base e para o modelo base pós-treinado, e cada varredura avalia dez taxas de poda. Além
 disso, o custo é medido em energia durante a execução, e não apenas estimado pelo número de
 parâmetros e de FLOPs. Outras recomendações não são atendidas. O trabalho utiliza um único par
 de modelo e base de dados, e o \textit{fine-tuning} de recuperação foi executado com uma única
 semente, sem estimativa de variância. Nas varreduras
 \textit{one-shot}, por sua vez, a avaliação é determinística, e a repetição não alteraria os
-resultados (Seção~\ref{sec:ambiente}). Por fim, a variação da ordenação entre métodos observada
+resultados. Por fim, a variação da ordenação entre métodos observada
 pelos autores também ocorreu neste trabalho. O esquema de poda uniforme superou o não uniforme
-entre 30\% e 70\% na poda por magnitude, e o inverso ocorreu na poda estruturada
-(Seção~\ref{sec:res_estruturada}).
+entre 30\% e 70\% na poda por magnitude, e o inverso ocorreu na poda estruturada.
 
 % AJUSTE: 14/11 — seção de síntese acrescentada para fechar o capítulo posicionando este
 % trabalho em relação aos anteriores (critério do ROADMAP para o capítulo). Cada célula da
@@ -287,12 +363,22 @@ entre 30\% e 70\% na poda por magnitude, e o inverso ocorreu na poda estruturada
 
 Esta seção sintetiza os trabalhos apresentados e posiciona este trabalho em relação a eles. O
 Quadro~\ref{tab:trabalhos_relacionados} compara os trabalhos quanto à arquitetura avaliada, à
-granularidade da poda, à forma de distribuir a poda entre as camadas, ao retreinamento após a
+granularidade da poda, à forma de distribuir a poda entre as camadas, ao pós-treinamento após a
 poda e ao consumo de energia. Na linha de \citeonline{Blalock2020}, as colunas referem-se aos
 experimentos realizados com o ShrinkBench.
 
 % AJUSTE (16/11/2026): de Tabela para Quadro (manual, item 2.6: conteúdo textual é quadro;
 % tabela é para dado numérico). As citações no texto mudaram junto, com o artigo (o Quadro).
+% AJUSTE (25/11/2026) — comentário do orientador à coluna "Distribuição entre camadas", na
+% linha de Han2015: "sem regra descrita" estava incorreto, porque o próprio texto da resenha diz
+% que o limiar é proporcional ao desvio-padrão dos pesos de cada camada. A célula passa a dizer
+% isso, com a sensibilidade definindo o fator. Na linha deste trabalho, "Regra explícita a
+% partir do perfil de sensibilidade" passa a "Taxas calculadas a partir do perfil de
+% sensibilidade", e o segundo parágrafo depois do quadro acompanha as duas mudanças. Textos
+% anteriores: "Limiar por camada, escolhido a partir da sensibilidade, sem regra descrita";
+% "\citeonline{Han2015} e \citeonline{Li2017} mediram a sensibilidade das camadas, mas não
+% descreveram uma regra para convertê-la em taxas."; "as taxas são definidas por uma regra
+% explícita a partir do perfil de sensibilidade".
 \begin{quadro}[htb]
 \centering
 \caption{Comparação entre os trabalhos relacionados e este trabalho.}
@@ -301,15 +387,15 @@ experimentos realizados com o ShrinkBench.
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.0cm}}
 \hline
-\textbf{Trabalho} & \textbf{Arquitetura} & \textbf{Granularidade} & \textbf{Distribuição entre camadas} & \textbf{Retreinamento} & \textbf{Energia} \\
+\textbf{Trabalho} & \textbf{Arquitetura} & \textbf{Granularidade} & \textbf{Distribuição entre camadas} & \textbf{Pós-treinamento} & \textbf{Energia} \\
 \hline
-\citeonline{Han2015} & Convolucional (AlexNet, VGG-16) & Não estruturada & Limiar por camada, escolhido a partir da sensibilidade, sem regra descrita & Iterativo, após cada poda & Não medida \\
+\citeonline{Han2015} & Convolucional (AlexNet, VGG-16) & Não estruturada & Limiar por camada, proporcional ao desvio-padrão dos pesos, com fator escolhido a partir da sensibilidade & Iterativo, após cada poda & Não medida \\
 \citeonline{Li2017} & Convolucional (VGG-16, ResNet) & Estruturada (filtros) & Taxa por estágio, escolhida a partir da sensibilidade & Único, após a poda & Não medida \\
 \citeonline{Yang2017} & Convolucional (AlexNet, GoogLeNet) & Não estruturada & Ordem das camadas definida pelo consumo estimado & Ajuste local por camada e \textit{fine-tuning} global & Estimada por modelo de custo \\
 \citeonline{Frankle2019} & Totalmente conectada e convolucional & Não estruturada & Mesma taxa em todas as camadas ou poda global & Novo treinamento a partir da inicialização & Não medida \\
 \citeonline{Liu2019} & Convolucional (VGG, ResNet, DenseNet) & Estruturada e não estruturada & Predefinida ou resultante do algoritmo & \textit{Fine-tuning} comparado ao treinamento a partir de pesos aleatórios & Não medida \\
 \citeonline{Blalock2020} & Convolucional (ResNet, VGG) & Não estruturada & Global ou por camada & \textit{Fine-tuning} & Não medida \\
-Este trabalho & \textit{Transformer} (GPT-2 \textit{small}) & Não estruturada e estruturada (cabeças e neurônios) & Regra explícita a partir do perfil de sensibilidade & Sem retreinamento e \textit{fine-tuning} de recuperação & Medida durante a execução \\
+Este trabalho & \textit{Transformer} (GPT-2 \textit{small}) & Não estruturada e estruturada (cabeças e neurônios) & Taxas calculadas a partir do perfil de sensibilidade & Sem pós-treinamento e \textit{fine-tuning} de recuperação & Medida durante a execução \\
 \hline
 \end{tabular}
 \fonte{Elaboração própria.}
@@ -323,11 +409,12 @@ Neste trabalho, a energia é medida durante a execução dos modelos podados, em
 propósito geral.
 
 O segundo aspecto é a definição das taxas de poda por camada. \citeonline{Han2015} e
-\citeonline{Li2017} mediram a sensibilidade das camadas, mas não descreveram uma regra para
-convertê-la em taxas. Além disso, \citeonline{Frankle2019}, \citeonline{Liu2019} e
+\citeonline{Li2017} mediram a sensibilidade das camadas e a utilizaram para escolher o limiar ou
+a taxa de cada camada, mas não descreveram um procedimento que calcule esses valores a partir da
+sensibilidade. Além disso, \citeonline{Frankle2019}, \citeonline{Liu2019} e
 \citeonline{Blalock2020} mostraram que a distribuição da poda entre as camadas afeta o
-resultado. Neste trabalho, as taxas são definidas por uma regra explícita a partir do perfil de
-sensibilidade e comparadas, para a mesma taxa de poda, aos esquemas de poda uniforme e não
+resultado. Neste trabalho, as taxas são calculadas a partir do perfil de sensibilidade, por um
+procedimento descrito na Metodologia, e comparadas, para a mesma taxa de poda, aos esquemas de poda uniforme e não
 uniforme. Essa comparação é feita nas condições apontadas por \citeonline{Liu2019} para um
-modelo pré-treinado: os pesos são herdados do modelo base, e a quantidade de retreinamento é
+modelo pré-treinado: os pesos são herdados do modelo base, e a quantidade de pós-treinamento é
 limitada. O capítulo seguinte apresenta a metodologia adotada para essa comparação.

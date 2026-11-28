@@ -1,4 +1,10 @@
 \chapter{Resultados}\label{chap:resultados}
+% AJUSTE (28/11/2026) — terminologia de treinamento, a pedido do orientador (reunião do Enzo com
+% ele): "retreinamento" passa a "pós-treinamento" e "treinamento" solto, quando se refere a uma
+% etapa específica, passa a "pré-treinamento" ou "pós-treinamento"; "conjunto/partição de treino"
+% passa a "conjunto de pós-treinamento" ou "partição \textit{train}". Definição na abertura da
+% seção de treinamento da Fundamentação; regra em ESTILO.md, seção 4. Texto anterior: commit
+% 793d289 e as alterações de 25 e 26/11/2026 ainda não commitadas.
 
 % AJUSTE: 12/10 — pedido do orientador: o capítulo passa a ser organizado por tipo de
 % métrica (custo, qualidade, compromisso entre os dois), e cada tabela compara uma única
@@ -80,6 +86,11 @@
 % a ser citada pelo autor e a lista de subseções da Seção sec:res_qualidade perde os números.
 % Ficam a abertura do capítulo e as remissões que adiam um conteúdo (analisado/mostra na
 % Seção...).
+% AJUSTE: 22/11/2026 — a pedido do Enzo, saem também as remissões a seções e capítulos que
+% tinham ficado no corpo do texto ("é apresentada/discutida na Seção X", "(Seção X)"). Os
+% parênteses saem; quando a frase precisa dizer onde está o conteúdo, passa a nomear o capítulo
+% (nos Resultados, no Desenvolvimento, na Metodologia). Fica só a abertura do capítulo.
+% Dentro deste capítulo, a remissão vira "mais adiante neste capítulo" ou "ao final desta seção".
 Este capítulo apresenta os resultados dos experimentos descritos no capítulo anterior,
 organizados por tipo de métrica, de modo que cada tabela
 compare uma única grandeza. A Seção~\ref{sec:res_protocolo} apresenta os valores medidos para o
@@ -114,11 +125,12 @@ documentação.
 Duas condições orientam a leitura das tabelas apresentadas a seguir.
 
 A primeira é o regime de avaliação. Com exceção do \textit{fine-tuning} de recuperação,
-todos os resultados foram obtidos em regime \textit{one-shot}, isto é, sem retreinamento após
+todos os resultados foram obtidos em regime \textit{one-shot}, isto é, sem pós-treinamento após
 a poda. Por essa razão, as \textit{perplexities} reportadas
-não são comparáveis às de trabalhos que retreinam o modelo após a poda. Elas também não devem
+não são comparáveis às de trabalhos que submetem o modelo a um pós-treinamento após a
+poda. Elas também não devem
 ser lidas como proposta de uso dos modelos podados, mas como medida do dano que cada
-estratégia, com cada esquema de poda, causa por si só. A Seção~\ref{sec:res_finetune} mostra
+estratégia, com cada esquema de poda, causa por si só. A análise do \textit{fine-tuning} de recuperação, mais adiante neste capítulo, mostra
 que esse dano é parcialmente reversível.
 % AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 1.2): "substancialmente piores que as da
 % literatura" não tinha fonte; nenhuma obra citada traz perplexity comparável.
@@ -256,7 +268,7 @@ e podem variar mesmo quando a arquitetura é a mesma.
 Nas varreduras da poda por magnitude, $\Delta E$ cresceu lentamente com a taxa de poda, até
 cerca de 9\% na taxa de 90\%. O tempo de inferência também diminuiu: 5,4\% entre os extremos,
 de 53,96 para 51,04~ms no esquema de poda uniforme. Essas reduções foram menores que a
-variação do próprio modelo base entre sessões (Seção~\ref{sec:res_protocolo}). Além disso,
+variação do próprio modelo base entre sessões. Além disso,
 elas não se acumularam de uma varredura para a seguinte: a varredura não uniforme terminou
 com 1,429~Wh, a 90\%, e a varredura uniforme, executada em seguida, registrou 1,572~Wh a 0\%.
 
@@ -326,9 +338,15 @@ A Tabela~\ref{tab:perfil_sensibilidade} apresenta os perfis das duas taxas-sonda
 Gráfico~\ref{fig:perfil_sensibilidade} representa o de 50\%, do qual derivam os
 esquemas de poda. Na tabela, cada valor corresponde à degradação $\Delta_{\ell}$
 (Equação~\ref{eq:delta_perfil}) da camada indicada. Entre parênteses, consta o posto da camada
-na ordenação de sensibilidade, em que 1 indica a mais sensível. No gráfico, as escalas verticais
+na ordenação de sensibilidade, em que 1 indica a mais sensível. No gráfico, cada painel
+corresponde a uma estratégia de poda. Em cada um, o eixo horizontal indica a camada, de 0 a 11,
+e a altura de cada barra, a degradação $\Delta_{\ell}$ causada pela poda isolada dessa camada,
+de modo que as barras mais altas correspondem às camadas mais sensíveis. As escalas verticais
 diferem entre os dois painéis. Além disso, na poda estruturada, a barra da camada 0 excede o
-eixo e está truncada.
+eixo e está truncada, e o seu valor, 4,01, aparece acima dela.
+% AJUSTE (25/11/2026) — comentário do orientador na Figura 1, estendido por ele a todas as
+% figuras do trabalho: o parágrafo passa a dizer o que representam os painéis, os eixos e as
+% barras do gráfico, e o valor da barra truncada.
 
 \begin{table}[htb]
 \centering
@@ -442,7 +460,7 @@ camadas intermediárias foi tolerada. Os autores interpretam a camada 0 como uma
 camada de \textit{embedding} e atribuem às camadas iniciais a integração do contexto local às
 representações dos \textit{tokens}. Segundo essa interpretação, sem a camada 0, as camadas
 seguintes passam a operar sobre representações fora da distribuição para a qual foram
-treinadas. Como o perfil mede a degradação, e não o seu
+pré-treinadas. Como o perfil mede a degradação, e não o seu
 mecanismo, essa hipótese não foi testada neste trabalho.
 
 Na poda estruturada, a segunda camada mais sensível foi a camada 11, imediatamente anterior à
@@ -578,8 +596,9 @@ camada está entre as que recebem as maiores taxas de poda: 84\% à taxa de poda
 (Tabela~\ref{tab:alocacao_50}). Com o perfil de 30\%, estaria entre as que recebem as menores.
 Portanto, na poda estruturada, a verificação confirma a posição das duas camadas mais
 sensíveis, mas não a ordenação completa. O esquema de poda derivado do perfil de 30\% não foi
-avaliado, de modo que os resultados da Seção~\ref{sec:res_qualidade} referem-se ao perfil de
-50\%. Segundo a análise da Seção~\ref{subsec:ablacao_beta}, o fator determinante nessa
+avaliado, de modo que os resultados de desempenho preditivo referem-se ao perfil de
+50\%. Segundo a análise do efeito do parâmetro de intensidade $\beta$, apresentada mais
+adiante, o fator determinante nessa
 estratégia é a preservação da camada 0, cuja posição foi a mesma nos dois perfis.
 % AJUSTE: 04/11 — a pedido do Enzo: "pequenas variações de medição" sai. A perplexity é
 % determinística (ver subsec:controle_beta_zero); não há ruído de medição nela.
@@ -605,9 +624,9 @@ das camadas por sensibilidade, e não como uma estimativa da degradação de um 
 camadas podadas.
 
 A terceira é que todas as medições do perfil foram realizadas em regime \textit{one-shot}.
-Camadas sensíveis nesse regime poderiam ser recuperadas pelo retreinamento, o que alteraria o
+Camadas sensíveis nesse regime poderiam ser recuperadas pelo pós-treinamento, o que alteraria o
 esquema de poda mais adequado. A adoção do regime \textit{one-shot} é coerente com o objetivo
-de avaliar o efeito da poda separadamente daquele do retreinamento (critério P2),
+de avaliar o efeito da poda separadamente daquele do pós-treinamento (critério P2),
 mas restringe a generalidade das
 conclusões.
 
@@ -619,8 +638,13 @@ de poda.
 
 \section{Desempenho Preditivo}\label{sec:res_qualidade}
 
-Esta seção responde à pergunta (B): se o esquema de poda com análise de sensibilidade melhora o
-compromisso entre compressão e qualidade em relação aos esquemas de poda sem essa análise. As
+% AJUSTE (25/11/2026) — a pergunta (B) mudou na Introdução (revisão do orientador); a retomada
+% acompanha a nova redação. Texto anterior: "se o esquema de poda com análise de sensibilidade
+% melhora o compromisso entre compressão e qualidade em relação aos esquemas de poda sem essa
+% análise."
+Esta seção responde à pergunta (B): se o esquema de poda com análise de sensibilidade reduz a
+perda de desempenho preditivo, para uma mesma taxa de poda, em relação aos esquemas de poda
+sem essa análise. As
 Tabelas~\ref{tab:comp_magnitude} e~\ref{tab:comp_estruturada} apresentam a \textit{perplexity}
 dos quatro esquemas de poda em cada taxa de poda. O esquema de poda com análise de
 sensibilidade foi avaliado com as duas intensidades, $\beta = 1{,}0$ e $\beta = 0{,}5$, sobre o
@@ -634,13 +658,13 @@ analisam-se os casos em que a \textit{perplexity} diminuiu com o aumento da taxa
 % título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
 % legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
 A Tabela~\ref{tab:comp_magnitude} apresenta a \textit{perplexity} dos quatro esquemas de poda
-na poda por magnitude, sem retreinamento. O menor valor de cada taxa está em negrito. No
+na poda por magnitude, sem pós-treinamento. O menor valor de cada taxa está em negrito. No
 esquema de poda não uniforme, a \textit{perplexity} diminuiu de 70\% a 90\%, comportamento
-analisado na Seção~\ref{subsec:reducao_ppl}.
+analisado ao final desta seção.
 
 \begin{table}[htb]
 \centering
-\caption{\textit{Perplexity} da poda por magnitude, sem retreinamento, nos quatro esquemas de
+\caption{\textit{Perplexity} da poda por magnitude, sem pós-treinamento, nos quatro esquemas de
 poda.}
 \label{tab:comp_magnitude}
 \small
@@ -693,13 +717,13 @@ entre elas também não tem consequência prática.
 % título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
 % legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
 A Tabela~\ref{tab:comp_estruturada} apresenta a \textit{perplexity} dos quatro esquemas de poda
-na poda estruturada, sem retreinamento. O menor valor de cada taxa está em negrito. Nos quatro
+na poda estruturada, sem pós-treinamento. O menor valor de cada taxa está em negrito. Nos quatro
 esquemas de poda, a \textit{perplexity} diminuiu entre algumas taxas de poda consecutivas,
 comportamento analisado adiante.
 
 \begin{table}[htb]
 \centering
-\caption{\textit{Perplexity} da poda estruturada, sem retreinamento, nos quatro esquemas de
+\caption{\textit{Perplexity} da poda estruturada, sem pós-treinamento, nos quatro esquemas de
 poda.}
 \label{tab:comp_estruturada}
 \small
@@ -711,8 +735,8 @@ Na poda estruturada, a redução de custo foi acompanhada de elevada perda de de
 preditivo em regime \textit{one-shot}. Com 10\% das estruturas removidas, a \textit{perplexity}
 do esquema de poda não uniforme passou de 25,17 para 356,20, enquanto a da poda por magnitude,
 à mesma taxa, foi de 25,40. Nenhuma taxa de poda ficou dentro do limite de 5\% na poda
-estruturada sem retreinamento. Esse resultado é coerente com o método original de
-\citeonline{Li2017}, em que a poda por norma $L_1$ é seguida de retreinamento.
+estruturada sem pós-treinamento. Esse resultado é coerente com o método original de
+\citeonline{Li2017}, em que a poda por norma $L_1$ é seguida de pós-treinamento.
 
 Entre os esquemas de poda sem análise de sensibilidade, o resultado foi inverso ao da poda por
 magnitude: o esquema de poda não uniforme apresentou os menores valores em todas as taxas, com
@@ -986,7 +1010,7 @@ A diferença entre 80\% e 90\%, por sua vez, não se explica pela camada 0, que 
 camadas parcialmente removidas. No \textit{Transformer}, a saída de cada camada é somada à
 representação que ela recebe \cite{Vaswani2017}. Dessa forma, uma camada quase inteiramente
 removida acrescenta pouco a essa soma, enquanto uma camada parcialmente removida continua a
-alterar a representação, a partir de entradas diferentes daquelas para as quais foi treinada. A
+alterar a representação, a partir de entradas diferentes daquelas para as quais foi pré-treinada. A
 80\%, as camadas 2 a 5 e a camada 11 estavam nessa condição. A 90\%, apenas a camada 0 estava.
 Essa hipótese é coerente com a tolerância à remoção de camadas intermediárias inteiras observada por
 \citeonline{Lad2025}. Sua verificação exigiria medir as distribuições de probabilidade
@@ -1005,7 +1029,7 @@ resumo por varredura.
 Esta seção apresenta os resultados da Etapa~4, em que as sete configurações definidas no
 Desenvolvimento foram submetidas ao \textit{fine-tuning} de recuperação,
 com os parâmetros da Tabela~\ref{tab:finetune_protocolo}. A \textit{perplexity} de cada
-configuração foi medida antes e depois do retreinamento (Tabela~\ref{tab:finetune}).
+configuração foi medida antes e depois do pós-treinamento (Tabela~\ref{tab:finetune}).
 Diferentemente das varreduras, esse experimento foi executado integralmente em uma única
 sessão, de modo que suas medições de tempo e energia são diretamente comparáveis entre si.
 % AJUSTE: 03/10 — "orçamento" fica reservado ao orçamento de poda (definido na
@@ -1018,7 +1042,7 @@ Na Tabela~\ref{tab:finetune}, as configurações sem análise de sensibilidade u
 de poda uniforme, na poda por magnitude, e o não uniforme, na poda estruturada. As
 configurações com análise de sensibilidade utilizam $\beta = 1{,}0$. A coluna Pós-FT apresenta
 a \textit{perplexity} após o \textit{fine-tuning}, e a coluna Razão expressa esse valor como
-múltiplo da \textit{perplexity} do modelo base retreinado, e não do modelo base original.
+múltiplo da \textit{perplexity} do modelo base pós-treinado, e não do modelo base original.
 
 \begin{table}[htb]
 \centering
@@ -1032,19 +1056,19 @@ recuperação.}
 
 % AJUSTE: 04/11 — decisão do Enzo: "controle denso" passa a "modelo base retreinado" em todo o
 % texto (ESTILO, 4), e "expoente" de beta passa a "parâmetro de intensidade".
-\subsection{Efeito do Retreinamento sobre o Modelo Base}\label{subsec:controle_denso}
+\subsection{Efeito do Pós-Treinamento sobre o Modelo Base}\label{subsec:controle_denso}
 
-O primeiro resultado refere-se ao modelo base, sem poda. Submetido ao mesmo retreinamento, o
+O primeiro resultado refere-se ao modelo base, sem poda. Submetido ao mesmo pós-treinamento, o
 modelo base teve sua \textit{perplexity} reduzida de 25,17 para 18,68, uma redução de 26\%
 obtida sem a remoção de nenhum parâmetro. Esse resultado é compatível com a adaptação de
 domínio descrita no Desenvolvimento.
 % AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 1.1): "atribuíveis exclusivamente" sai; a causa
 % única não foi testada.
 
-Esse resultado confirma a necessidade do modelo base retreinado como referência. Sem ele, a
+Esse resultado confirma a necessidade do modelo base pós-treinado como referência. Sem ele, a
 poda por magnitude a 30\% pareceria ter superado o modelo base original, com
 \textit{perplexity} de 20,54 contra 25,17, o que sugeriria que a poda melhora o modelo. Em
-relação ao modelo base retreinado (18,68), entretanto, a mesma configuração ficou 10\% acima.
+relação ao modelo base pós-treinado (18,68), entretanto, a mesma configuração ficou 10\% acima.
 Por essa razão, as colunas de razão da Tabela~\ref{tab:finetune} adotam essa referência.
 
 \subsection{Recuperação por Configuração}\label{subsec:recuperacao}
@@ -1052,51 +1076,51 @@ Por essa razão, as colunas de razão da Tabela~\ref{tab:finetune} adotam essa r
 % AJUSTE: 04/11 — a pedido do Enzo: "inversamente proporcional" sai. Razão entre as
 % perplexities antes e depois, em ordem crescente de partida (finetune.csv): 1,8; 4,8; 14,1;
 % 15,6; 12,9; 23,0. Não é proporcional nem cresce sempre.
-O retreinamento recuperou parte da degradação em todas as configurações, e a recuperação tendeu
-a ser maior quanto maior era a \textit{perplexity} antes do retreinamento, embora essa relação
+O pós-treinamento recuperou parte da degradação em todas as configurações, e a recuperação tendeu
+a ser maior quanto maior era a \textit{perplexity} antes do pós-treinamento, embora essa relação
 não tenha sido estrita. A \textit{perplexity} ficou 1,8 vez menor na poda por magnitude a 30\%
 e 23,0 vezes menor na poda estruturada a 30\%. Nessa última configuração, com esquema de poda
 não uniforme, a \textit{perplexity} passou de 2.413,52 para 104,78. Na poda por magnitude a
-50\%, passou de 473,28 para 30,27, isto é, 1,62 vez o valor do modelo base retreinado.
+50\%, passou de 473,28 para 30,27, isto é, 1,62 vez o valor do modelo base pós-treinado.
 
 Esse resultado condiciona a leitura das seções anteriores. A \textit{perplexity} em regime
 \textit{one-shot} mede a degradação imediata causada pela poda, mas superestima a degradação
-que permanece após o retreinamento, pois parte dela foi revertida por uma época de
-retreinamento. A recuperação, entretanto, não foi completa: nenhuma configuração ficou dentro
-de 5\% do modelo base retreinado, e a mais próxima, a poda por magnitude a 30\%, ficou 10\%
+que permanece após o pós-treinamento, pois parte dela foi revertida por uma época de
+pós-treinamento. A recuperação, entretanto, não foi completa: nenhuma configuração ficou dentro
+de 5\% do modelo base pós-treinado, e a mais próxima, a poda por magnitude a 30\%, ficou 10\%
 acima dele.
 % AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 1.2): saem "patamares utilizáveis" e "a região
 % praticável [...] estende-se consideravelmente", sem critério e em conflito com sec:res_tradeoff.
 
-A relação entre as duas granularidades também se manteve após o retreinamento. A poda por
+A relação entre as duas granularidades também se manteve após o pós-treinamento. A poda por
 magnitude a 30\% atingiu a menor \textit{perplexity} entre as configurações podadas, 20,54.
 Entretanto, essa estratégia não apresentou
 redução de memória nem redução detectável de tempo e energia. A poda estruturada a 30\%, com
 esquema de poda não uniforme, registrou 40,82~ms por janela e 1,285~Wh por avaliação completa,
-contra 50,21~ms e 1,588~Wh do modelo base retreinado, uma redução de aproximadamente 19\% nas
+contra 50,21~ms e 1,588~Wh do modelo base pós-treinado, uma redução de aproximadamente 19\% nas
 duas grandezas.
 
 \subsection{Efeito do \textit{Fine-tuning} sobre a Vantagem da Análise de
 Sensibilidade}\label{subsec:ft_corroi}
 
-Esta subseção compara, nas duas taxas de poda da poda estruturada submetidas ao retreinamento,
+Esta subseção compara, nas duas taxas de poda da poda estruturada submetidas ao pós-treinamento,
 o esquema de poda não uniforme e o esquema de poda com análise de sensibilidade, antes e depois
-do retreinamento (Tabela~\ref{tab:finetune}). O resultado refere-se diretamente à contribuição
+do pós-treinamento (Tabela~\ref{tab:finetune}). O resultado refere-se diretamente à contribuição
 central do trabalho.
 
 A 10\%, a vantagem do esquema de poda com análise de sensibilidade desapareceu. Em regime
 \textit{one-shot}, esse esquema registrou \textit{perplexity} de 124,29, contra 356,20 do
-esquema de poda não uniforme, uma vantagem de 2,87 vezes. Após o retreinamento, a relação se
+esquema de poda não uniforme, uma vantagem de 2,87 vezes. Após o pós-treinamento, a relação se
 inverteu: 25,96 contra 25,33, com ligeira vantagem do esquema de poda não uniforme. A 30\%, a
 vantagem se manteve, mas foi reduzida quase à metade: o fator de 3,33 do regime
 \textit{one-shot} (724,53 contra 2.413,52) passou a 1,87 (56,08 contra 104,78).
 
 Uma interpretação compatível com esses resultados é que o esquema de poda com análise de
-sensibilidade reduz a degradação imediata causada pela poda, e o retreinamento recupera
+sensibilidade reduz a degradação imediata causada pela poda, e o pós-treinamento recupera
 justamente esse tipo de degradação. Segundo essa interpretação, quanto maior a quantidade de
-retreinamento, menor a vantagem de uma melhor distribuição da poda entre as camadas, e o perfil
-de sensibilidade é mais útil quanto menor for a quantidade de retreinamento disponível. Após
-uma época de retreinamento, a vantagem foi maior a 30\% que a 10\%. Entretanto, duas taxas de
+pós-treinamento, menor a vantagem de uma melhor distribuição da poda entre as camadas, e o perfil
+de sensibilidade é mais útil quanto menor for a quantidade de pós-treinamento disponível. Após
+uma época de pós-treinamento, a vantagem foi maior a 30\% que a 10\%. Entretanto, duas taxas de
 poda, avaliadas com uma única semente, não permitem estabelecer uma tendência.
 % AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 3): "a vantagem tende a crescer com a severidade
 % da poda" e "em taxas de poda elevadas/baixas" generalizavam duas taxas; sem retreinamento, a
@@ -1106,14 +1130,14 @@ Esse resultado não invalida a contribuição, mas delimita o seu alcance. A 30\
 poda com análise de sensibilidade manteve \textit{perplexity} aproximadamente duas vezes menor,
 com o mesmo custo computacional: 40,28~ms e 1,307~Wh, contra 40,82~ms e 1,285~Wh do esquema de
 poda não uniforme, valores equivalentes dentro da variação de medição. A 10\%, com
-retreinamento, o esquema de poda sem análise de sensibilidade foi suficiente.
+pós-treinamento, o esquema de poda sem análise de sensibilidade foi suficiente.
 
 \subsection{Verificações de Integridade e Custo}\label{subsec:ft_verificacoes}
 
-Esta subseção apresenta duas verificações do procedimento de retreinamento e o seu custo
+Esta subseção apresenta duas verificações do procedimento de pós-treinamento e o seu custo
 energético. A primeira verificação refere-se à preservação da esparsidade.
 A esparsidade das configurações de poda por magnitude, medida
-ao final do treinamento, permaneceu em 30,0000\% e 50,0000\%. Esse resultado confirma que a
+ao final do pós-treinamento, permaneceu em 30,0000\% e 50,0000\%. Esse resultado confirma que a
 máscara binária foi reaplicada corretamente após cada passo do otimizador. A segunda refere-se
 à esparsidade real das configurações de poda estruturada. Nas configurações com análise de
 sensibilidade, ela ficou ligeiramente abaixo da obtida com o esquema de poda não uniforme:
@@ -1121,19 +1145,19 @@ sensibilidade, ela ficou ligeiramente abaixo da obtida com o esquema de poda nã
 decorre da remoção discreta das estruturas e favorece marginalmente o esquema de poda com
 análise de sensibilidade.
 
-Quanto ao custo, o retreinamento do modelo base consumiu 7,33~Wh, contra 1,59~Wh de uma
+Quanto ao custo, o pós-treinamento do modelo base consumiu 7,33~Wh, contra 1,59~Wh de uma
 avaliação completa do mesmo modelo, ou seja, aproximadamente 4,6 vezes. Esse custo, entretanto,
 ocorre uma única vez, enquanto a economia por inferência da poda estruturada se acumula a cada
 uso. A poda estruturada a 30\%, com esquema de poda não uniforme, economizou 0,303~Wh por
 avaliação completa do conjunto de teste (1,285 contra 1,588~Wh). Assim, o custo de seu próprio
-retreinamento, de 6,34~Wh, é compensado em aproximadamente 21 avaliações completas. A economia
+pós-treinamento, de 6,34~Wh, é compensado em aproximadamente 21 avaliações completas. A economia
 é expressa por avaliação completa, e não por janela, porque o consumo foi medido durante toda a
 avaliação de uma configuração, e o número de janelas de
 cada avaliação não foi registrado.
 % AJUSTE: 04/11 — a pedido do Enzo: eram "24 avaliações", calculadas com os 7,33 Wh do modelo
 % base; o retreinamento dessa configuração gastou 6,34 Wh (finetune_estruturada_s30).
 
-A principal limitação desta etapa é a quantidade de retreinamento, de uma única época. Com
+A principal limitação desta etapa é a quantidade de pós-treinamento, de uma única época. Com
 esses resultados, não é possível afirmar se a redução da vantagem do esquema de poda com
 análise de sensibilidade se estabiliza no valor observado a 30\% ou se prossegue, com mais
 épocas, até desaparecer também nessa taxa. Essa é a verificação mais imediata que este trabalho
@@ -1144,10 +1168,10 @@ deixa em aberto.
 As seções anteriores trataram o custo e o desempenho preditivo separadamente. Esta seção
 combina as duas dimensões por meio dos indicadores definidos na
 Metodologia, apresentados na Tabela~\ref{tab:tradeoff}, em que PPL
-corresponde à \textit{perplexity}. Sem retreinamento, cada linha corresponde ao resumo de uma
+corresponde à \textit{perplexity}. Sem pós-treinamento, cada linha corresponde ao resumo de uma
 varredura nas taxas de 10\% a 50\%, e o limite de 5\% do ponto de eficiência corresponde a uma
 \textit{perplexity} de 26,43. Após o \textit{fine-tuning}, cada linha corresponde a uma
-configuração, a referência é o modelo base retreinado, e o limite de 5\% corresponde a 19,62.
+configuração, a referência é o modelo base pós-treinado, e o limite de 5\% corresponde a 19,62.
 % AJUSTE: 09/11 — regra das legendas do orientador (07/11, "Deixar na tabela apenas um
 % título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
 % legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
@@ -1161,15 +1185,15 @@ configuração, a referência é o modelo base retreinado, e o limite de 5\% cor
 \fonte{Elaboração própria.}
 \end{table}
 
-O primeiro resultado é que nenhuma varredura e nenhuma configuração retreinada superou o modelo
+O primeiro resultado é que nenhuma varredura e nenhuma configuração pós-treinada superou o modelo
 base em eficiência relativa. O indicador $\eta$ ficou abaixo de 1 em todas as linhas da tabela,
-com e sem retreinamento, porque a \textit{perplexity} cresceu mais depressa do que a energia
-diminuiu. Na poda estruturada sem retreinamento, a varredura de melhor resultado, com análise
+com e sem pós-treinamento, porque a \textit{perplexity} cresceu mais depressa do que a energia
+diminuiu. Na poda estruturada sem pós-treinamento, a varredura de melhor resultado, com análise
 de sensibilidade e $\beta = 1{,}0$, economizou em média 18,0\% de energia, com
 \textit{perplexity} 25 vezes maior que a do modelo base, e seu $\eta$ foi de 0,049. Após o
 \textit{fine-tuning}, o maior $\eta$ da poda estruturada foi o do esquema de poda não uniforme
 a 10\% (0,773). Essa configuração economizou 4,6\% de energia, valor abaixo do limiar de
-detecção, com \textit{perplexity} 36\% acima da do modelo base retreinado. Na poda por
+detecção, com \textit{perplexity} 36\% acima da do modelo base pós-treinado. Na poda por
 magnitude, os valores de $\eta$ foram mais altos, mas não em razão de maior eficiência: como
 $\Delta E$ ficou abaixo do limiar de detecção, $\eta$ refletiu
 apenas a \textit{perplexity} e variações abaixo desse limiar.
@@ -1186,12 +1210,12 @@ análise de sensibilidade não teve custo adicional de energia. Após o \textit{
 vantagem em $\eta$ se manteve a 30\% (0,405 contra 0,220) e desapareceu a 10\% (0,744 contra
 0,773), acompanhando a \textit{perplexity}.
 
-O ponto de eficiência foi o indicador mais restritivo. Sem retreinamento, apenas a poda por
+O ponto de eficiência foi o indicador mais restritivo. Sem pós-treinamento, apenas a poda por
 magnitude apresentou $S^*_E$, de 10\% em todos os esquemas de poda. A 20\%, mesmo a melhor
 configuração (26,57, com $\beta = 0{,}5$) excedeu o limite de 26,43. Na poda estruturada,
 nenhuma taxa ficou dentro do limite: a menor \textit{perplexity}, 124,29, foi quase cinco vezes
 a do modelo base. Após o \textit{fine-tuning}, nenhuma
-configuração ficou dentro de 5\% do modelo base retreinado, e a mais próxima, a poda por
+configuração ficou dentro de 5\% do modelo base pós-treinado, e a mais próxima, a poda por
 magnitude a 30\%, ficou 10\% acima (20,54 contra 18,68). Portanto, com o limite de 5\%, mantido
 sem ajuste em função dos valores obtidos, o trabalho não identificou uma taxa de poda
 estruturada que preserve o desempenho preditivo. O que o trabalho identificou foi quanto desse
@@ -1225,24 +1249,24 @@ de 1,9 a 40\% e de forma marginal a 50\%. Na média geométrica dessa faixa, o f
 sem diferença de energia distinguível da variação de medição. Três limites delimitam essa
 conclusão: o esquema de poda deixa de diferenciar as camadas em taxas de poda a partir de 60\%;
 o perfil de sensibilidade precisa ser medido separadamente para cada estratégia de poda; e a
-vantagem diminui com o retreinamento.
+vantagem diminui com o pós-treinamento.
 
 Os indicadores combinados delimitam esse resultado. Nenhuma varredura e nenhuma configuração
-retreinada superou o modelo base em eficiência relativa, e nenhuma configuração de poda
+pós-treinada superou o modelo base em eficiência relativa, e nenhuma configuração de poda
 estruturada ficou dentro de 5\% da \textit{perplexity} do modelo base, com ou sem
-retreinamento. Portanto, a análise de sensibilidade não produziu uma taxa de poda estruturada
+pós-treinamento. Portanto, a análise de sensibilidade não produziu uma taxa de poda estruturada
 sem perda de desempenho preditivo. Ela reduziu essa perda nas taxas de 10\% a 50\%, o que
 tornou o esquema de poda com análise de sensibilidade o de maior eficiência relativa em cada
 estratégia.
 
-O retreinamento é o limite que mais condiciona a contribuição. O \textit{fine-tuning} de
+O pós-treinamento é o limite que mais condiciona a contribuição. O \textit{fine-tuning} de
 recuperação reduziu a vantagem do esquema de poda com análise de
-sensibilidade: a 10\%, a vantagem desapareceu após uma época de retreinamento, e, a 30\%,
+sensibilidade: a 10\%, a vantagem desapareceu após uma época de pós-treinamento, e, a 30\%,
 reduziu-se de um fator de 3,33 para 1,87. Portanto, a utilidade da análise de sensibilidade
-depende da taxa de poda e da quantidade de retreinamento. Sem retreinamento, a vantagem foi
+depende da taxa de poda e da quantidade de pós-treinamento. Sem pós-treinamento, a vantagem foi
 máxima entre 20\% e 30\% e marginal a 50\%. Após uma época, manteve-se a 30\% e desapareceu a
-10\%. Assim, a análise é útil, sobretudo, quando o retreinamento é caro ou indisponível. Por
-fim, a leitura desses resultados depende do modelo base retreinado: o retreinamento do modelo
+10\%. Assim, a análise é útil, sobretudo, quando o pós-treinamento é caro ou indisponível. Por
+fim, a leitura desses resultados depende do modelo base pós-treinado: o pós-treinamento do modelo
 sem poda reduziu a \textit{perplexity} de 25,17 para 18,68, e é em relação a esse valor, e não
 ao do modelo base original, que a recuperação deve ser avaliada.
 % AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 3): "cujo valor cresce com a severidade da

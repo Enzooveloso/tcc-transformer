@@ -1,0 +1,71 @@
+% !TeX root = ../slides_v2.tex
+% =============================================================================
+% Fine-tuning — um slide (13). Feito em 22/11/2026.
+% Ponto 9 da lista do Enzo: o fine-tuning e como ele atua em todo o TCC. O slide
+% compara o pipeline clássico de poda (Fundamentação, Figura fig:poda_magnitude,
+% adaptada de Han2015), em que o retreinamento faz parte da poda, com o deste
+% trabalho, em que a poda é one-shot e o fine-tuning é uma etapa posterior, de
+% recuperação. Os resultados do fine-tuning ficam no slide 19.
+% O fine-tuning a 10% (em que a vantagem da análise desaparece) fica de fora, por
+% decisão do Enzo (22/11/2026); por isso, as configurações aparecem sem as taxas.
+% Fonte: Metodologia (sec:metodologia_finetuning) e Desenvolvimento (sec:finetuning,
+% Tabela tab:finetune_protocolo).
+% =============================================================================
+
+\begin{frame}
+\framesubtitle{\textit{Fine-tuning} de recuperação · Papel no trabalho}
+\frametitle{O \ft{} mede quanto da degradação é recuperável}
+\vspace{1.5mm}
+\noindent
+\begin{tikzpicture}[x=1mm, y=1mm,
+  etapa/.style={caixaMet, minimum width=27mm, text width=23.8mm, minimum height=10mm,
+    anchor=north west},
+  etapaDest/.style={caixaMetDest, minimum width=27mm, text width=23.8mm,
+    minimum height=10mm, anchor=north west},
+  rotLinha/.style={font=\fontsize{8}{9.6}\selectfont\bfseries, inner sep=0pt,
+    anchor=north west, align=left, text width=21mm},
+]
+  % pipeline clássico
+  \node[rotLinha, text=contextoA] at (0,-1) {Pipeline\\clássico};
+  \node[anotMet, text width=21mm] at (0,-8.2) {Han \textit{et al.} (2015)};
+  \node[etapa] (t1) at (24,0) {\textbf{Treinar}\\ modelo denso};
+  \node[etapa] (t2) at (54,0) {\textbf{Podar}\\ pesos de menor $|w|$};
+  \node[etapa] (t3) at (84,0) {\textbf{\textit{Fine-tuning}}\\ dos pesos restantes};
+  \draw[setaMet] (t1.east) -- (t2.west);
+  \draw[setaMet] (t2.east) -- (t3.west);
+  \node[anotMet, text width=29mm] at (114,-1)
+    {O retreinamento faz parte da própria poda.};
+
+  % este trabalho
+  \node[rotLinha, text=destaque] at (0,-17) {Neste\\trabalho};
+  \node[etapa] (n1) at (24,-16) {\textbf{Modelo base}\\ GPT-2 pré-treinado};
+  \node[etapaDest] (n2) at (54,-16) {\textbf{Poda \textit{one-shot}}\\ sem retreinamento};
+  \node[etapa] (n3) at (84,-16) {\textbf{Avaliação}\\ perguntas A e B};
+  \node[etapaDest] (n4) at (114,-16) {\textbf{\textit{Fine-tuning}}\\ de recuperação};
+  \draw[setaMet] (n1.east) -- (n2.west);
+  \draw[setaMet] (n2.east) -- (n3.west);
+  \draw[setaMet] (n3.east) -- (n4.west);
+  \node[anotMet, text width=28mm] at ([yshift=-1.5mm]n2.south west)
+    {Isola o efeito do esquema de poda.};
+  \node[anotMet, text width=28mm] at ([yshift=-1.5mm]n4.south west)
+    {Verifica se a vantagem resiste ao retreinamento.};
+\end{tikzpicture}
+\vspace{2mm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.31\textwidth}
+\numerotexto{1 época}{297 passos do AdamW, com o mesmo protocolo em todas as
+configurações.}
+\end{column}
+\begin{column}{0.31\textwidth}
+\numerotexto{Referência: 18,68}{O modelo base retreinado (25,17 antes): o GPT-2 não foi
+pré-treinado na Wikipédia.}
+\end{column}
+\begin{column}{0.31\textwidth}
+\numerotexto{Mesma estrutura}{Ajusta só os pesos restantes; na poda por magnitude, uma
+máscara mantém os zeros.}
+\end{column}
+\end{columns}
+\vfill
+\mensagem{A energia cai pela estrutura removida na poda; o \ft{} atua na qualidade.}
+\end{frame}

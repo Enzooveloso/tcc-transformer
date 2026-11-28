@@ -8,6 +8,17 @@
 % =============================================================
 
 \chapter{Desenvolvimento}\label{chap:desenvolvimento}
+% AJUSTE (28/11/2026) — terminologia de treinamento, a pedido do orientador (reunião do Enzo com
+% ele): "retreinamento" passa a "pós-treinamento" e "treinamento" solto, quando se refere a uma
+% etapa específica, passa a "pré-treinamento" ou "pós-treinamento"; "conjunto/partição de treino"
+% passa a "conjunto de pós-treinamento" ou "partição \textit{train}". Definição na abertura da
+% seção de treinamento da Fundamentação; regra em ESTILO.md, seção 4. Texto anterior: commit
+% 793d289 e as alterações de 25 e 26/11/2026 ainda não commitadas.
+% [Revertido em 28/11/2026, a pedido do Enzo: "partição \textit{train}" volta a "partição de
+% treino" (e a coluna "\textit{Train}" da tabela de bases candidatas, a "Treino"). O orientador
+% pediu para eliminar "treinamento" solto, por não dizer de qual etapa se trata; o nome da
+% partição não tem essa ambiguidade, e a troca foi extrapolação. "Conjunto de pós-treinamento",
+% "pré-treinamento" e "pós-treinamento" ficam.]
 
 % AJUSTE: revisão 30/09 — sai a frase de abertura que retomava o capítulo anterior; a
 % referência aos critérios passa para a frase seguinte, que ficaria sem antecedente.
@@ -48,6 +59,10 @@
 % quando repetidas e quando remetem à Fundamentação; as resenhas passam a ser citadas pelo
 % autor. Ficam a abertura do capítulo, as remissões que adiam um conteúdo (é discutida/
 % apresentada na Seção...) e as que apontam o resultado que sustenta uma afirmação.
+% AJUSTE: 22/11/2026 — a pedido do Enzo, saem também as remissões a seções e capítulos que
+% tinham ficado no corpo do texto ("é apresentada/discutida na Seção X", "(Seção X)"). Os
+% parênteses saem; quando a frase precisa dizer onde está o conteúdo, passa a nomear o capítulo
+% (nos Resultados, no Desenvolvimento, na Metodologia). Fica só a abertura do capítulo.
 Este capítulo descreve a implementação do experimento e as decisões técnicas decorrentes da
 aplicação da metodologia, com o objetivo de responder às perguntas (A) e (B). O capítulo
 organiza-se segundo as quatro etapas metodológicas: escolha do modelo base e da base de dados
@@ -152,7 +167,7 @@ As quatro variantes do GPT-2 atendem a C5 porque \citeonline{Radford2019} public
 Tabela 3 do artigo original, a \textit{perplexity} de cada uma no WikiText-2: 29,41
 (\textit{small}), 22,76 (\textit{medium}), 19,93 (\textit{large}) e 18,34 (XL). A relação
 entre o valor publicado para o \textit{small} e o medido neste trabalho, obtidos por
-protocolos distintos, é discutida na Seção~\ref{sec:res_protocolo}.
+protocolos distintos, é discutida nos Resultados.
 
 Seis candidatos não atendem a todos os critérios. O BERT-base é apenas codificador,
 pré-treinado com modelagem de linguagem mascarada sobre textos que incluem a Wikipédia em
@@ -163,7 +178,7 @@ Hugging Face depende de aprovação manual (verificado em 28 set. 2026), nem a C
 6,74 bilhões de parâmetros exigiriam 107,8 GB para o \textit{fine-tuning} completo; atende,
 porém, a C5, com \textit{perplexity} de 5,12 no WikiText-2 reportada por
 \citeonline{Sun2024}. O GPT-2 XL não atende apenas a C3: um modelo de 1,5 bilhão de
-parâmetros exige, no mínimo, 24 GB para o treinamento em precisão mista com Adam
+parâmetros exige, no mínimo, 24 GB para o pós-treinamento em precisão mista com Adam
 \cite{Rajbhandari2020}. O DistilGPT2 não atende a C4, por ser obtido por destilação de
 conhecimento supervisionada pelo GPT-2 de 124M \cite{Sanh2019}.
 
@@ -191,7 +206,7 @@ A diferença entre eles é relevante para o custo do experimento: o \textit{medi
 20 da poda por magnitude, 60 da poda estruturada, 48 do perfil de sensibilidade nas duas
 taxas-sonda, 60 do esquema de poda com análise de sensibilidade e 7 de \textit{fine-tuning}
 de recuperação. Uma época de \textit{fine-tuning} do GPT-2 \textit{small} sobre o conjunto de
-treino do WikiText-2 (2.428.416 \textit{tokens} na tokenização do GPT-2) levou cerca de 4,6 minutos no ambiente
+pós-treinamento do WikiText-2 (2.428.416 \textit{tokens} na tokenização do GPT-2) levou cerca de 4,6 minutos no ambiente
 adotado, e os sete \textit{fine-tunings} da campanha somaram cerca de 31 minutos. Supondo
 custo proporcional ao número de parâmetros, coerente com a contagem de FLOPs do modelo
 (cerca de duas operações por parâmetro por \textit{token}), o mesmo conjunto levaria cerca de
@@ -292,20 +307,20 @@ de pré-treinamento do GPT-2 \cite{Gokaslan2019}. The Pile atende a D1, pois
 por dispor de partições oficiais; não atende a D4 porque inclui o OpenWebText2, construído
 pelo mesmo método do WebText \cite{Gao2020}. Em sentido oposto, os autores do GPT-2 removeram
 do WebText os documentos da Wikipédia para evitar sobreposição com conjuntos de avaliação; a
-sobreposição de 8-gramas medida por eles entre o treino do WebText e os conjuntos de teste é
+sobreposição de 8-gramas medida por eles entre o WebText, conjunto de pré-treinamento do GPT-2, e os conjuntos de teste é
 de 1,63\% no WikiText-2, 2,42\% no WikiText-103 e 0,88\% no Penn Treebank (Tabela 6 de
 \citeonline{Radford2019}).
 
 Restam dois candidatos que atendem a todos os critérios: o WikiText-2 e o WikiText-103, que
 compartilham os mesmos conjuntos de validação e teste, com 217.646 e 245.569 \textit{tokens} de palavra,
-respectivamente \cite{Merity2017}, e diferem apenas no conjunto de treino, cerca de 49 vezes
+respectivamente \cite{Merity2017}, e diferem apenas na partição de treino, cerca de 49 vezes
 maior no WikiText-103. A avaliação de \textit{perplexity} é, portanto, idêntica nos dois, e
 a diferença está no custo do \textit{fine-tuning}: pelo tempo de uma época medido na
 seleção do modelo, uma época sobre o WikiText-103 levaria cerca de 3,8 horas por
 \textit{fine-tuning}, e os sete \textit{fine-tunings} da campanha passariam de cerca de 31
-minutos para cerca de 25 horas (estimativa proporcional ao número de \textit{tokens} de
-treino). Pela regra de desempate, adotou-se o de menor
-conjunto de treino, o WikiText-2.
+minutos para cerca de 25 horas (estimativa proporcional ao número de \textit{tokens} da
+partição de treino). Pela regra de desempate, adotou-se o de menor
+partição de treino, o WikiText-2.
 
 O WikiText-2 é uma base de dados de língua inglesa extraída de artigos verificados da
 Wikipédia. Diferentemente de bases de dados construídas a partir de frases isoladas, ele
@@ -337,17 +352,18 @@ pré-treinados.
 Adotou-se a divisão oficial da base de dados. O \textbf{conjunto de teste} foi utilizado em todas as
 medições de perplexity reportadas, tanto do modelo base quanto de todas as configurações
 comprimidas, e também nas medições do perfil de sensibilidade. O
-\textbf{conjunto de treinamento} foi utilizado exclusivamente na etapa de
+\textbf{conjunto de pós-treinamento}, que corresponde à partição de treino, foi utilizado
+exclusivamente na etapa de
 \textit{fine-tuning} de recuperação. O \textbf{conjunto de
 validação} não foi utilizado nos experimentos reportados: a implementação o emprega apenas
-para acompanhar, opcionalmente, a evolução do treinamento ao longo dos passos, recurso que não
+para acompanhar, opcionalmente, a evolução do pós-treinamento ao longo dos passos, recurso que não
 foi acionado nas execuções deste trabalho.
 
 Essa separação estrita importa: como as varreduras \textit{one-shot} não realizaram
-treinamento algum, elas não tiveram contato com o conjunto de treinamento, e a perplexity de
+pós-treinamento algum, elas não tiveram contato com o conjunto de pós-treinamento, e a perplexity de
 teste é uma medida limpa do dano causado pela poda. A ressalva cabe ao esquema de poda com
 análise de sensibilidade, cujas taxas por camada derivam de medições feitas nessa mesma
-partição (Seção~\ref{sec:limitacoes}).
+partição.
 % AJUSTE: 11/11 — decisão do Enzo: o texto passa a declarar que o perfil de sensibilidade foi
 % medido na partição de teste (sensitivity.py usa o mesmo input_ids da avaliação; o código não
 % oferece outra partição). Entram a menção acima, uma frase na Fase 1 (subsec:fase1) e um item
@@ -373,7 +389,10 @@ dimensões definidas na Metodologia. As subseções seguintes, uma por
 dimensão, descrevem a implementação e os parâmetros adotados; ao final, as métricas são
 reunidas em uma tabela de síntese.
 
-\subsubsection{Perplexity}\label{subsec:metrica_perplexity}
+% AJUSTE (25/11/2026) — título em itálico: o manual da UFVJM manda grafar em itálico as
+% expressões estrangeiras (itens 2.1 e 2.5), como já se fazia no texto (comentário do orientador
+% sobre os títulos dos Trabalhos Relacionados).
+\subsubsection{\textit{Perplexity}}\label{subsec:metrica_perplexity}
 
 % AJUSTE: 21/10 — o "compromisso usual na literatura" ganha referência
 % (HuggingFacePerplexity usa a mesma janela de 1.024 com passo de 512 no GPT-2).
@@ -586,10 +605,13 @@ estruturada por norma $L_1$ atendem aos critérios estabelecidos: cada uma atend
 P2, e as duas, juntas, atendem a P3, pois a primeira opera sobre pesos individuais e a
 segunda, sobre unidades arquiteturais inteiras. Os artigos que as propuseram são também os
 mais citados entre as seis candidatas (Tabela~\ref{tab:candidatos_poda}), diferença que
-reflete em parte a antiguidade dos trabalhos, e a meta-análise de \citeonline{Blalock2020},
+reflete em parte a antiguidade dos trabalhos, e a revisão de \citeonline{Blalock2020},
 que reuniu os resultados de 81 trabalhos de poda, aponta como um dos resultados consistentes
-da área que a poda pela magnitude dos pesos comprime substancialmente as redes sem reduzir a
-acurácia.
+da área que a poda pela magnitude dos pesos comprime substancialmente as redes com pouca ou
+nenhuma redução da acurácia.
+% AJUSTE (25/11/2026) — pelos comentários do orientador à resenha de Blalock2020 nos Trabalhos
+% Relacionados: "meta-análise" passa a "revisão", e "sem reduzir a acurácia" passa a "com pouca
+% ou nenhuma redução da acurácia" (a poda não garante a preservação da acurácia).
 
 % AJUSTE: 30/10 — reunião com o orientador: transição para as subseções seguintes.
 A seguir, cada uma das estratégias selecionadas é detalhada em uma subseção própria; depois
@@ -902,8 +924,8 @@ resultado não é um modelo esparso, mas uma arquitetura menor e densa.
 A implementação admite três alvos: apenas cabeças, apenas neurônios do MLP, ou ambos
 simultaneamente. Os resultados deste trabalho empregam os dois alvos
 simultâneos, com a mesma taxa aplicada a cada tipo de estrutura; os alvos isolados
-aparecem apenas na comparação entre cabeças e neurônios da
-Seção~\ref{sec:res_estruturada}. Uma salvaguarda impede que qualquer camada fique sem
+aparecem apenas na comparação entre cabeças e neurônios apresentada
+nos Resultados. Uma salvaguarda impede que qualquer camada fique sem
 nenhuma cabeça ou sem nenhum neurônio: sem ela, a poda deixaria de remover estruturas e
 passaria a remover subcamadas inteiras --- a atenção ou o MLP de uma camada ---,
 granularidade mais grossa que a adotada e fora do escopo deste trabalho.
@@ -1052,8 +1074,8 @@ um entre os de menor valor absoluto, de modo que as 12 cabeças e os 3.072 neur�
 continuam em operação, cada um com parte de seus pesos. A poda estruturada remove 6 das 12
 cabeças e 1.536 dos 3.072 neurônios, cada um com todos os seus pesos, e mantém intactos os
 demais. A degradação medida reflete, portanto, propriedades diferentes da camada em cada
-estratégia, e o perfil de cada estratégia orientou apenas o seu próprio esquema de poda; a
-Seção~\ref{subsec:perfis_divergem} mostra que os dois perfis de fato divergem.
+estratégia, e o perfil de cada estratégia orientou apenas o seu próprio esquema de poda; os
+Resultados mostram que os dois perfis de fato divergem.
 
 % AJUSTE: 24/10 — o motivo original da escolha das taxas-sonda (50% e 30%) não estava
 % registrado em nenhum lugar (texto, código, notas). As condições que hoje as justificam foram
@@ -1065,7 +1087,7 @@ pontos percentuais abaixo de 50\%, distância suficiente para que a coincidênci
 ordenações seja informativa, e acima das taxas baixas, como 10\%, em que as degradações
 ficariam pequenas e próximas entre si. A segunda medição serviu apenas como verificação:
 todas as taxas de poda por camada reportadas derivam do perfil de 50\%. O resultado da
-comparação é apresentado na Seção~\ref{subsec:robustez_sonda}.
+comparação é apresentado nos Resultados.
 
 % AJUSTE: 12/11 — observação do Enzo: a correlação de postos de Spearman era utilizada nos
 % Resultados (subsec:perfis_divergem e subsec:robustez_sonda) sem definição nem referência em
@@ -1186,21 +1208,20 @@ tolerância entre duas camadas: uma camada que quase não degrada o modelo teria
 muito alta e concentraria praticamente toda a poda. O segundo é que o perfil é uma medição
 aproximada. Obtido com cada camada podada isoladamente, a uma única taxa-sonda, ele é mais
 confiável quanto à ordem das camadas do que quanto à proporção exata entre elas, pois a
-degradação de camadas podadas em conjunto supera a soma de suas degradações individuais
-(Seção~\ref{subsec:limitacoes_perfil}). Valores de $\beta$ entre 0 e 1 preservam a ordem
+degradação de camadas podadas em conjunto supera a soma de suas degradações individuais. Valores de $\beta$ entre 0 e 1 preservam a ordem
 medida e atenuam a proporção. Avaliaram-se $\beta = 1$ e $\beta = 0{,}5$ sobre o mesmo
 perfil, sem repetir a fase 1, a de maior custo. O valor 0,5 é o ponto intermediário entre
 os dois extremos em escala multiplicativa: com ele, a razão entre as taxas extremas é a
 média geométrica entre a do esquema de poda uniforme, igual a 1, e a do perfil seguido
 integralmente; na poda estruturada, 6,5 está para 1 assim como 42,9 está para 6,5. A
-comparação entre as duas intensidades é apresentada na Seção~\ref{subsec:ablacao_beta}.
+comparação entre as duas intensidades é apresentada nos Resultados.
 
 O valor $\beta = 0$ também foi avaliado, mas como verificação da implementação, e não como
 esquema de poda candidato: com ele, a regra deve reproduzir a varredura uniforme da Etapa~2.
 Na poda estruturada, a reprodução deve ser exata. Na poda por magnitude, não: a regra usa um
 único limiar para as quatro matrizes de cada camada, enquanto a varredura uniforme usa um
 limiar para cada matriz, e as duas removem a mesma fração de cada camada, mas não exatamente
-os mesmos pesos. A verificação é apresentada na Seção~\ref{subsec:controle_beta_zero}.
+os mesmos pesos. A verificação é apresentada nos Resultados.
 
 Por fim, se a poda de uma camada na fase 1 não aumentasse a \textit{perplexity} --- o que
 pode ocorrer, pois há casos em que remover cabeças de atenção a \textit{melhora}
@@ -1227,22 +1248,23 @@ acionada: a menor degradação foi de 0,0346, mais de 300 vezes esse valor míni
 % "alocação" passam a "esquema de poda" nesta seção, como no restante do texto.
 
 As Etapas 2 e 3 operaram em regime \textit{one-shot}, isto é, podaram e avaliaram sem
-retreinamento, de modo a isolar o dano causado pela poda. Esse regime, porém, não
+pós-treinamento, de modo a isolar o dano causado pela poda. Esse regime, porém, não
 corresponde ao procedimento da literatura: tanto o método de \citeonline{Han2015}
-quanto o de \citeonline{Li2017} retreinam o modelo após podá-lo. Na quarta etapa, esse retreinamento
+quanto o de \citeonline{Li2017} submetem o modelo a um pós-treinamento após podá-lo. Na quarta
+etapa, esse pós-treinamento
 foi incorporado ao experimento: sete configurações foram submetidas ao \textit{fine-tuning}
 de recuperação, e a \textit{perplexity} de cada uma foi medida antes e depois do
-retreinamento, o que indica quanto da degradação é recuperável. As subseções a seguir
-apresentam as configurações retreinadas, o procedimento aplicado a cada uma, os cuidados
-que condicionam a validade da medição e os parâmetros do treinamento.
+pós-treinamento, o que indica quanto da degradação é recuperável. As subseções a seguir
+apresentam as configurações pós-treinadas, o procedimento aplicado a cada uma, os cuidados
+que condicionam a validade da medição e os parâmetros do pós-treinamento.
 
-\subsection{Configurações Retreinadas}\label{subsec:ft_configuracoes}
+\subsection{Configurações Pós-Treinadas}\label{subsec:ft_configuracoes}
 
-O retreinamento foi aplicado às seguintes configurações das Etapas 2 e 3:
+O pós-treinamento foi aplicado às seguintes configurações das Etapas 2 e 3:
 
 \begin{itemize}
     % AJUSTE: 04/11 — decisão do Enzo: "controle denso" passa a "modelo base retreinado".
-    \item \textbf{Modelo base retreinado:} o modelo base, sem poda, cuja função é
+    \item \textbf{Modelo base pós-treinado:} o modelo base, sem poda, cuja função é
           descrita adiante;
     \item \textbf{Poda não estruturada --- poda por magnitude}, com esquema de poda uniforme, a
           30\% e a 50\% de esparsidade;
@@ -1262,26 +1284,26 @@ O retreinamento foi aplicado às seguintes configurações das Etapas 2 e 3:
 % a razão da estruturada (única que reduz custo) ganha o porquê da magnitude não reduzir
 % (pesos zerados, não removidos, Seção 5.3.3).
 As configurações da lista foram escolhidas a partir dos resultados das Etapas 2 e 3 em
-regime \textit{one-shot}, apresentados no Capítulo~\ref{chap:resultados}. A escolha
+regime \textit{one-shot}, apresentados nos Resultados. A escolha
 respondeu a três perguntas.
 
 A primeira é qual dos dois esquemas de poda sem análise de sensibilidade, uniforme ou não uniforme,
-retreinar em cada estratégia. Escolheu-se, em cada uma, o de menor \textit{perplexity} nas
+submeter ao pós-treinamento em cada estratégia. Escolheu-se, em cada uma, o de menor \textit{perplexity} nas
 taxas de poda em que a escolha faz diferença. Na poda por magnitude, foi o uniforme, que
 supera o não uniforme entre 30\% e 70\%. Fora dessa faixa, a escolha pouco importa: até 20\%, os
 dois quase não degradam o modelo, e a partir de 80\% ambos já o destroem.
 Na poda estruturada, foi o não uniforme, que supera o uniforme
 em todas as taxas, exceto 20\%.
 
-A segunda é em qual estratégia retreinar também o esquema de poda com análise de sensibilidade.
+A segunda é em qual estratégia submeter ao pós-treinamento também o esquema de poda com análise de sensibilidade.
 Escolheu-se apenas a poda estruturada, por ter sido a única a reduzir o tempo de inferência
 e o consumo de energia. Na poda por magnitude, os pesos são
 zerados, mas não removidos, e o custo não cai. Usou-se
 o parâmetro de intensidade $\beta = 1$, o de melhor desempenho na poda estruturada.
 
-A terceira é em quais taxas de poda retreinar. Na poda estruturada, escolheram-se 10\% e
+A terceira é em quais taxas de poda realizar o pós-treinamento. Na poda estruturada, escolheram-se 10\% e
 30\%. São as mesmas taxas nos dois esquemas de poda, não uniforme e com análise de sensibilidade, o que
-permite compará-los também depois do retreinamento, e ambas estão na faixa de 10\% a 50\%
+permite compará-los também depois do pós-treinamento, e ambas estão na faixa de 10\% a 50\%
 em que, em regime \textit{one-shot}, o esquema de poda com análise de sensibilidade obteve
 \textit{perplexity} menor que o não uniforme. Na poda por
 magnitude, escolheram-se duas taxas com danos de intensidades diferentes: 30\%, a primeira
@@ -1289,7 +1311,7 @@ taxa acima das de até 20\%, em que o acréscimo de \textit{perplexity} é de at
 % AJUSTE: 04/11 — a pedido do Enzo: sai "região utilizável", sem critério e em conflito com o
 % limite de 5%, que a 20% já é excedido (sec:res_magnitude).
 50\%, em que a degradação já é severa, com
-\textit{perplexity} de 473,28. Com isso, o retreinamento é
+\textit{perplexity} de 473,28. Com isso, o pós-treinamento é
 observado tanto sobre um dano moderado quanto sobre um dano severo.
 
 \subsection{Procedimento}\label{subsec:ft_procedimento}
@@ -1299,7 +1321,7 @@ Cada configuração passou pelo mesmo procedimento, implementado no módulo
 
 \begin{alineas}
     \item o modelo base foi recarregado a partir dos pesos pré-treinados e podado
-          pelas mesmas funções das Etapas 2 e 3, de modo que o modelo retreinado fosse
+          pelas mesmas funções das Etapas 2 e 3, de modo que o modelo pós-treinado fosse
           idêntico ao avaliado em regime \textit{one-shot};
     \item mediu-se a \textit{perplexity} do modelo podado, ponto de partida da
           recuperação; nas sete configurações, o valor obtido reproduziu, em todos os
@@ -1308,12 +1330,12 @@ Cada configuração passou pelo mesmo procedimento, implementado no módulo
     % ganha uma definição curta, e o funcionamento fica na Seção ft_validade.
     \item na poda não estruturada, registrou-se a \textbf{máscara binária} do modelo
           podado, que marca com 1 os pesos que permaneceram e com 0 os que foram anulados,
-          para mantê-los em zero durante o retreinamento;
-    \item o modelo foi retreinado sobre a partição de treino do WikiText-2, com os
+          para mantê-los em zero durante o pós-treinamento;
+    \item o modelo foi pós-treinado sobre a partição de treino do WikiText-2, com os
           parâmetros da Tabela~\ref{tab:finetune_protocolo};
-    \item o modelo retreinado foi avaliado na partição de teste por todas as métricas da
+    \item o modelo pós-treinado foi avaliado na partição de teste por todas as métricas da
           Etapa 1 (Quadro~\ref{tab:metricas}), pelo mesmo procedimento aplicado aos
-          modelos não retreinados.
+          modelos não pós-treinados.
 \end{alineas}
 
 % AJUSTE: 24/10 (3) — pedido do Enzo: o porquê de retreinar todos os parâmetros. Conferido
@@ -1322,7 +1344,7 @@ Cada configuração passou pelo mesmo procedimento, implementado no módulo
 % pesos compartilhados entre lm_head e wte e papel da normalização: parametros_podaveis.
 % AJUSTE: 30/10 — a subseção parametros_podaveis foi para a Metodologia
 % (subsec:metodologia_podaveis); a referência acompanha.
-O retreinamento atualizou todos os parâmetros do modelo podado --- inclusive
+O pós-treinamento atualizou todos os parâmetros do modelo podado --- inclusive
 \textit{embeddings}, vieses e parâmetros de normalização ---, e não apenas as matrizes
 podáveis, já que o efeito da poda não fica
 restrito às matrizes de onde os elementos foram removidos. As camadas do GPT-2 são
@@ -1334,7 +1356,7 @@ foram pré-treinados. Recuperar o modelo exige, portanto, não só reajustar os 
 restaram nas matrizes podadas, mas também readaptar esses componentes às novas entradas.
 Os parâmetros de normalização, por exemplo, controlam a escala de cada dimensão da entrada
 da atenção e do MLP e podem reajustá-la às representações alteradas; restringir o
-retreinamento às matrizes podáveis os manteria fixos nos valores do pré-treinamento,
+pós-treinamento às matrizes podáveis os manteria fixos nos valores do pré-treinamento,
 calibrados para o modelo sem poda. Do mesmo modo, a cabeça de linguagem, que no GPT-2
 compartilha os pesos com o \textit{embedding} de \textit{token}, precisa readaptar-se às
 representações que recebe da última camada, o que só é possível se esse
@@ -1344,11 +1366,11 @@ pesos anulados foram mantidos em zero por uma máscara.
 
 O modelo avaliado é o obtido ao final
 do último passo do otimizador: a partição de validação não foi utilizada, e não houve
-parada antecipada nem seleção do melhor ponto do treinamento. Com isso, a quantidade de
-retreinamento é idêntica em todas as configurações, condição para que suas
-\textit{perplexities} pós-retreinamento sejam comparáveis entre si.
+parada antecipada nem seleção do melhor ponto do pós-treinamento. Com isso, a quantidade de
+pós-treinamento é idêntica em todas as configurações, condição para que suas
+\textit{perplexities} obtidas após o pós-treinamento sejam comparáveis entre si.
 
-\subsection{Modelo Base Retreinado e Preservação da Esparsidade}\label{subsec:ft_validade}
+\subsection{Modelo Base Pós-Treinado e Preservação da Esparsidade}\label{subsec:ft_validade}
 
 Duas decisões de implementação merecem registro por afetarem a validade dos resultados.
 
@@ -1357,19 +1379,19 @@ Duas decisões de implementação merecem registro por afetarem a validade dos r
 % justificativa da base de dados), (ii) a definição, com referência (Gururangan2020, que
 % mostra o ganho de continuar o treinamento sobre textos do domínio), e (iii) o caso
 % concreto: os artigos da Wikipédia do WikiText-2.
-A primeira é o \textbf{modelo base retreinado}. O GPT-2 não foi pré-treinado no WikiText-2, e sim
+A primeira é o \textbf{modelo base pós-treinado}. O GPT-2 não foi pré-treinado no WikiText-2, e sim
 no WebText, composto por páginas da web obtidas de \textit{links} publicados no Reddit e do
 qual os documentos da Wikipédia foram removidos.
 Por isso, o simples \textit{fine-tuning} do modelo base no WikiText-2 já reduz a
 \textit{perplexity} por \textbf{adaptação de domínio}, sem poda alguma envolvida. A
-adaptação de domínio é o ganho de desempenho que um modelo pré-treinado obtém quando seu
-treinamento continua sobre textos do domínio em que ele será aplicado
+adaptação de domínio é o ganho de desempenho que um modelo pré-treinado obtém quando passa por um
+pós-treinamento sobre textos do domínio em que ele será aplicado
 \cite{Gururangan2020}. Aqui, esse domínio são os artigos da Wikipédia, com vocabulário,
-estilo e estrutura próprios: retreinado sobre eles, o modelo aprende essas regularidades e
+estilo e estrutura próprios: pós-treinado sobre eles, o modelo aprende essas regularidades e
 passa a prever melhor o conjunto de teste, formado pelo mesmo tipo de texto. Sem essa linha
 de controle, seria
 impossível separar a recuperação do dano da poda da mera adaptação à base de dados. O modelo
-base foi, portanto, retreinado pelo mesmo número de passos e avaliado junto às demais
+base foi, portanto, pós-treinado pelo mesmo número de passos e avaliado junto às demais
 configurações.
 
 % AJUSTE: 26/10 — pedido do Enzo: o parágrafo da preservação da esparsidade ficou mais
@@ -1389,31 +1411,31 @@ podados não são removidos, e sim zerados: continuam ocupando suas posições n
 Para o otimizador, um peso zerado é um parâmetro
 como outro qualquer. Seu gradiente, que indica em que direção alterar o peso para reduzir a
 perda, em geral não é nulo, e o otimizador o alteraria já no primeiro passo. Ao final do
-retreinamento, os pesos anulados teriam voltado a valores diferentes de zero, o modelo
+pós-treinamento, os pesos anulados teriam voltado a valores diferentes de zero, o modelo
 estaria novamente denso, e o resultado deixaria de medir a recuperação de um modelo podado.
 
 Para evitar isso, usou-se uma \textbf{máscara binária fixa}, como em
 \citeonline{Han2015}. A máscara é uma matriz do mesmo tamanho de cada matriz de pesos
 podável, com valor 1 nas posições dos pesos que permaneceram após a poda e 0 nas posições
 dos pesos anulados. Ela é capturada uma única vez, logo após a poda, e não muda durante o
-treinamento, razão pela qual é chamada de fixa. Depois de cada passo do otimizador, cada
+pós-treinamento, razão pela qual é chamada de fixa. Depois de cada passo do otimizador, cada
 matriz de pesos é multiplicada, elemento a elemento, por sua máscara: os pesos nas posições
 de valor 1 conservam o valor que o otimizador acabou de lhes atribuir, e os pesos nas
 posições de valor 0 voltam a zero. Por exemplo, com valores ilustrativos, em uma linha de
 quatro pesos com máscara $(1;\ 0;\ 1;\ 0)$, se um passo do otimizador levar os pesos a
 $(0{,}80;\ 0{,}02;\ -0{,}30;\ 0{,}01)$, a multiplicação os devolve a
 $(0{,}80;\ 0;\ -0{,}30;\ 0)$. Assim, os pesos que permaneceram são
-retreinados normalmente, enquanto os podados ficam em zero do início ao fim do
-treinamento. Como a máscara age sobre os próprios pesos, depois de cada passo, esse
+pós-treinados normalmente, enquanto os podados ficam em zero do início ao fim do
+pós-treinamento. Como a máscara age sobre os próprios pesos, depois de cada passo, esse
 resultado não depende da forma como o otimizador calcula a atualização.
 
-A esparsidade medida ao final do treinamento foi registrada como verificação de
+A esparsidade medida ao final do pós-treinamento foi registrada como verificação de
 integridade e coincidiu, nas duas configurações de magnitude, com a medida logo após a
-poda (Seção~\ref{subsec:ft_verificacoes}). Na poda estruturada não houve máscara, pois as
+poda. Na poda estruturada não houve máscara, pois as
 estruturas já haviam sido fisicamente removidas: as matrizes ficaram menores, e não restou
 nenhuma posição zerada a preservar.
 
-\subsection{Parâmetros do Treinamento}\label{subsec:ft_protocolo}
+\subsection{Parâmetros do Pós-Treinamento}\label{subsec:ft_protocolo}
 
 % AJUSTE: 26/10 — pedido do Enzo: explicar por que a divisão do treino difere da usada na
 % avaliação e por que o treino não podia usar as janelas da avaliação. O parágrafo vira
@@ -1423,7 +1445,7 @@ nenhuma posição zerada a preservar.
 % (iii) o objetivo do treino e as duas formas de usar as janelas, ambas desvantajosas;
 % (iv) por que a diferença não afeta a comparação. O motivo de o bloco ter 512 tokens, e
 % não 1.024, não está registrado (texto, código ou notas) e não foi acrescentado.
-Para o treinamento, as linhas da partição de treino do WikiText-2 foram concatenadas em
+Para o pós-treinamento, as linhas da partição de treino do WikiText-2 foram concatenadas em
 um único texto, tokenizado e dividido em blocos contíguos e disjuntos de 512
 \textit{tokens}, isto é, sem sobreposição entre blocos; o resto final, menor que um bloco,
 foi descartado. Resultaram 4.743 blocos, ou 2.428.416 \textit{tokens}. É o procedimento
@@ -1443,24 +1465,24 @@ apenas como contexto, sem contabilizá-los na perda, de modo que, a partir da se
 janela, cada \textit{token} avaliado dispõe de pelo menos 512 \textit{tokens} anteriores
 e entra no cálculo uma única vez.
 
-No treinamento, o objetivo é ajustar os pesos a partir do texto, usando cada
+No pós-treinamento, o objetivo é ajustar os pesos a partir do texto, usando cada
 \textit{token} como alvo de previsão uma vez por época. Previsões com pouco contexto não
 prejudicam esse objetivo, pois também são exemplos legítimos da tarefa de prever o próximo
 \textit{token}, e os blocos disjuntos o atingem sem desperdício: cada \textit{token} é alvo
 exatamente uma vez, e cada passagem do modelo aproveita todas as previsões que produz.
-Usar no treinamento as janelas da avaliação levaria a uma de duas situações, ambas
+Usar no pós-treinamento as janelas da avaliação levaria a uma de duas situações, ambas
 desvantajosas. Se todos os \textit{tokens} de cada janela contassem na perda, cada
 \textit{token} seria usado duas vezes por época, já que cada janela repete metade da
 anterior: a época equivaleria a duas passagens pelo texto, com cerca do dobro do custo, e janelas
 consecutivas seriam amostras parcialmente repetidas, e não independentes. Se apenas os
 \textit{tokens} novos contassem, como na avaliação, metade de cada janela serviria só de
-contexto: o modelo processaria dois \textit{tokens} para cada \textit{token} de treino, o
-que dobraria, aproximadamente, o tempo e o consumo de energia do retreinamento sem
-acrescentar nenhum \textit{token} de treino.
+contexto: o modelo processaria dois \textit{tokens} para cada \textit{token} do conjunto de pós-treinamento, o
+que dobraria, aproximadamente, o tempo e o consumo de energia do pós-treinamento sem
+acrescentar nenhum \textit{token} novo desse conjunto.
 
 A diferença entre as duas divisões não afeta a comparação entre os modelos: o
-treinamento usa apenas a partição de treino, e todas as \textit{perplexities}, antes e
-depois do retreinamento, foram medidas na partição de teste pelo mesmo procedimento de
+pós-treinamento usa apenas a partição de treino, e todas as \textit{perplexities}, antes e
+depois do pós-treinamento, foram medidas na partição de teste pelo mesmo procedimento de
 janelas deslizantes. A Tabela~\ref{tab:finetune_protocolo} reúne os parâmetros adotados,
 idênticos nas sete configurações.
 
@@ -1473,7 +1495,7 @@ idênticos nas sete configurações.
 \hline
 \textbf{Parâmetro} & \textbf{Valor} \\
 \hline
-Blocos de treino (512 \textit{tokens} cada) & 4.743 \\
+Blocos de pós-treinamento (512 \textit{tokens} cada) & 4.743 \\
 Blocos por lote & 4 \\
 Lotes acumulados por passo do otimizador & 4 \\
 Lote efetivo por passo & 16 blocos (8.192 \textit{tokens}) \\
@@ -1495,7 +1517,7 @@ Os gradientes de quatro lotes consecutivos, de quatro blocos cada, foram acumula
 de cada passo do otimizador, o que equivale a um lote efetivo de 16 blocos; a perda de
 cada lote foi dividida por quatro, de modo que o gradiente acumulado correspondesse à
 média dos lotes, e não à soma. O número de passos foi calculado para corresponder a uma
-época, isto é, a uma passagem pelo conjunto de treino: os 4.743 blocos, divididos em lotes efetivos de 16,
+época, isto é, a uma passagem pelo conjunto de pós-treinamento: os 4.743 blocos, divididos em lotes efetivos de 16,
 resultam em 297 passos, com arredondamento para cima.
 
 O otimizador AdamW \cite{Loshchilov2019} aplica o decaimento de pesos separadamente da
@@ -1509,9 +1531,9 @@ pré-treinados --- taxa de $2 \times 10^{-5}$ a $5 \times 10^{-5}$ e lotes de 16
 exemplos ---; o decaimento de pesos de 0,01 e o aquecimento seguido de decaimento linear
 são os adotados por esses autores no pré-treinamento do BERT. Nenhum desses valores foi
 ajustado para este experimento. A quantidade de
-retreinamento, uma época, fica abaixo das duas a quatro épocas recomendadas pelos mesmos
-autores; o que essa limitação impede de concluir é discutido na
-Seção~\ref{subsec:ft_verificacoes}.
+pós-treinamento, uma época, fica abaixo das duas a quatro épocas recomendadas pelos mesmos
+autores; o que essa limitação impede de concluir é discutido nos
+Resultados.
 
 A passagem direta e a retropropagação executaram em \textbf{precisão mista}
 \cite{Micikevicius2018}: as operações foram realizadas em meia precisão (FP16), com os
@@ -1522,14 +1544,14 @@ cálculo especializadas da GPU Tesla T4, que alcança 65 TFLOPS em precisão mis
 pressuposta na estimativa de memória do critério C3.
 Ela introduz, porém, uma fonte adicional
 de variação numérica que não existe nas etapas \textit{one-shot}, todas executadas em
-precisão simples. O consumo de energia do treinamento foi medido pela biblioteca
+precisão simples. O consumo de energia do pós-treinamento foi medido pela biblioteca
 CodeCarbon separadamente do consumo da avaliação: trata-se de um custo pago uma única vez,
 que precisa ser amortizado contra a economia por inferência para que o balanço energético
 do trabalho feche corretamente.
 
 Diferentemente de todas as etapas anteriores, esta é estocástica --- a ordem dos lotes e o
 \textit{dropout} introduzem variabilidade --- e, portanto, é a única em que a semente
-aleatória efetivamente altera o resultado. Cada configuração foi retreinada uma única vez,
+aleatória efetivamente altera o resultado. Cada configuração foi pós-treinada uma única vez,
 com a semente 42, reiniciada antes de cada configuração. A ordem dos lotes, sorteada por um
 gerador próprio iniciado com essa semente, foi a mesma nas sete configurações, de modo que
 as diferenças entre elas não decorrem da ordem em que os dados foram apresentados. A
@@ -1556,7 +1578,7 @@ ausência de repetições com sementes distintas é discutida entre as limitaç�
 % AJUSTE: 09/11 — citação só na primeira menção (orientador, 07/11): Paszke2019 já é citado na
 % Seção sec:modelo, e Wolf2020, no critério C6 da Metodologia.
 A implementação foi feita em Python, com a biblioteca PyTorch para
-construção, manipulação e treinamento dos modelos. O PyTorch foi escolhido por seu sistema
+construção, manipulação e pós-treinamento dos modelos. O PyTorch foi escolhido por seu sistema
 de diferenciação automática, que constrói dinamicamente o grafo computacional e calcula os
 gradientes da retropropagação durante o \textit{fine-tuning}, e por seu suporte nativo à
 aceleração em GPU.
@@ -1709,7 +1731,7 @@ de avaliação, o que garante que todas as configurações sejam medidas da mesm
 
   % --- fine-tuning (ramo à direita) ---
   \node[etapa] (ft) at (3.0,-6.15) {\textbf{\textit{Fine-tuning} de recuperação}\\
-        \scriptsize sete configurações, com modelo base\\ \scriptsize retreinado e máscara binária};
+        \scriptsize sete configurações, com modelo base\\ \scriptsize pós-treinado e máscara binária};
   \draw[-{Stealth}] (pod.east) -| (ft.north);
 
   % --- avaliação ---
@@ -1727,11 +1749,23 @@ de avaliação, o que garante que todas as configurações sejam medidas da mesm
 \fonte{Elaboração própria.}
 \end{figure}
 
+% AJUSTE (25/11/2026) — comentário do orientador na Figura 1, estendido por ele a todas as
+% figuras do trabalho: entra o parágrafo abaixo, que explica a parte superior da figura (de onde
+% parte o modelo base e quais são os três ramos de poda) e a caixa da avaliação comum; o
+% parágrafo seguinte já explicava a linha tracejada e o fine-tuning.
+Na Figura~\ref{fig:pipeline_experimental}, o modelo pré-treinado e a base de dados de
+avaliação, no topo, definem o modelo base, cuja \textit{perplexity} serve de referência para
+as demais configurações. Dele partem três ramos: a poda por magnitude e a poda estruturada,
+cada uma com os esquemas de poda uniforme e não uniforme, e o esquema de poda com análise de
+sensibilidade, aplicado às duas estratégias. Os modelos podados resultantes seguem para a
+avaliação comum, que mede as grandezas indicadas na caixa correspondente, e os resultados
+dessa avaliação compõem as tabelas e os gráficos apresentados nos Resultados.
+
 Como indica a linha tracejada da figura, todos os modelos podados foram avaliados em regime
-\textit{one-shot}, isto é, logo após a poda, sem retreinamento; apenas sete
+\textit{one-shot}, isto é, logo após a poda, sem pós-treinamento; apenas sete
 configurações passaram também pelo
 \textit{fine-tuning} antes de uma nova avaliação. Essa bifurcação é o que permite separar,
-nos resultados, o dano causado pela poda daquilo que o retreinamento consegue recuperar.
+nos resultados, o dano causado pela poda daquilo que o pós-treinamento consegue recuperar.
 
 \section{Ambiente de Execução e Reprodutibilidade}\label{sec:ambiente}
 
@@ -1758,7 +1792,7 @@ rápidos, sem alteração de código.
 Quanto à reprodutibilidade, dois aspectos merecem registro.
 
 O primeiro é que as varreduras \textit{one-shot} são \textbf{determinísticas}. Não há
-treinamento, o modelo opera em modo de avaliação, o conjunto de teste é fixo e os critérios
+pós-treinamento, o modelo opera em modo de avaliação, o conjunto de teste é fixo e os critérios
 de poda são ordenações determinísticas sobre pesos fixos. Verificou-se que execuções
 independentes, em sessões distintas, reproduzem a \textit{perplexity} em todos os dígitos
 registrados: as sete configurações do \textit{fine-tuning}, podadas novamente em outra
@@ -1805,7 +1839,7 @@ Base de dados
 & WikiText-103, Penn Treebank, OpenWebText, The Pile
 & \textbf{WikiText-2}
 & Atende aos critérios D1 a D4; entre os que
-  atendem, tem o menor conjunto de treino (Tabela~\ref{tab:candidatos_dataset}). \\
+  atendem, tem a menor partição de treino (Tabela~\ref{tab:candidatos_dataset}). \\
 
 Modelo
 & GPT-2 \textit{medium}/\textit{large}/XL, DistilGPT2, OPT-125M, Pythia-160M, BERT, Llama 2
@@ -1822,9 +1856,9 @@ Estratégias de poda
   terceira com a mesma profundidade. \\
 
 Regime de poda
-& Iterativo (podar e retreinar em ciclos)
+& Iterativo (poda e pós-treinamento em ciclos)
 & \textbf{\textit{One-shot} primeiro}
-& Isola o efeito da poda do efeito do retreinamento; o \textit{fine-tuning} entra depois,
+& Isola o efeito da poda do efeito do pós-treinamento; o \textit{fine-tuning} entra depois,
   como etapa separada e mensurável. \\
 
 Estratégia otimizada
@@ -1836,7 +1870,7 @@ Estratégia otimizada
 % sec:metodologia_poda_com): altera apenas a distribuição da poda entre as camadas, objeto da
 % hipótese do trabalho."
 & Altera apenas a distribuição da poda entre as camadas, objeto da hipótese do trabalho;
-  as alternativas exigem treinamento durante a poda,
+  as alternativas exigem pós-treinamento durante a poda,
   um segundo modelo ou outra forma de compressão. \\
 
 Métrica principal
@@ -1880,7 +1914,7 @@ resultados:
     % sai, e "mesmo ambiente" vira "mesma sessão", como na Seção sec:ambiente.
     \item \textbf{Duas estratégias de poda.} As estratégias foram escolhidas pelos
           critérios P1 a P3, que excluem as que
-          estimam a importância com dados ou ao longo do treinamento, como o SparseGPT e o
+          estimam a importância com dados ou ao longo de um pós-treinamento, como o SparseGPT e o
           Wanda, referências recentes da poda de LLMs. As conclusões referem-se, portanto,
           a critérios de poda calculados apenas a partir dos pesos, e não se avaliou
           o esquema de poda com análise de sensibilidade aplicado a essas estratégias.
@@ -1916,7 +1950,7 @@ resultados:
           são avaliados. O esquema de poda com análise de
           sensibilidade utiliza, assim, doze valores por estratégia obtidos dessa partição,
           informação de que os esquemas de poda uniforme e não uniforme não dispõem; também
-          o parâmetro de intensidade e as configurações retreinadas foram escolhidos a
+          o parâmetro de intensidade e as configurações pós-treinadas foram escolhidos a
           partir de resultados medidos nela.
           Parte da vantagem observada pode, por isso,
           refletir ajuste a essa partição, e este trabalho não mediu quanto: levantar o
@@ -1943,12 +1977,12 @@ resultados:
 
     \item \textbf{Semente única no \textit{fine-tuning}.} Esta é a única etapa estocástica
           do experimento, e todas as configurações foram executadas com uma única semente.
-          As \textit{perplexities} pós-retreinamento não vêm, portanto, acompanhadas de
-          estimativa de variância, e diferenças pequenas entre configurações retreinadas
+          As \textit{perplexities} obtidas após o pós-treinamento não vêm, portanto, acompanhadas de
+          estimativa de variância, e diferenças pequenas entre configurações pós-treinadas
           devem ser lidas com a cautela correspondente. A comparação principal da etapa
           --- esquema de poda com análise de sensibilidade contra esquema de poda não uniforme --- é afetada
           por essa limitação justamente na taxa de poda de 10\%, em que os dois praticamente
-          empatam após o retreinamento: \textit{perplexity} de 25,96 com análise de
+          empatam após o pós-treinamento: \textit{perplexity} de 25,96 com análise de
           sensibilidade e de 25,33 no esquema de poda não uniforme.
 
     % AJUSTE: 04/11 — item removido a pedido do Enzo: nenhum resultado usa as emissões

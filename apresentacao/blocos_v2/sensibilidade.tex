@@ -1,0 +1,119 @@
+% !TeX root = ../slides_v2.tex
+% =============================================================================
+% Análise de sensibilidade por camada — dois slides (11 e 12). Feito em 22/11/2026.
+% Ponto 8 da lista do Enzo: a técnica, em mais detalhe, por ser o núcleo do TCC.
+% S1 traz a definição e as duas fases (Figura fig:fluxo_sensibilidade da Metodologia,
+% redesenhada); S2 traz a regra passo a passo, com o exemplo numérico da Metodologia
+% (Tabela tab:exemplo_alocacao), e os parâmetros adotados.
+% O perfil medido e as taxas resultantes ficam nos Resultados (slides 15 e 16).
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% S1 — Definição e fases. Fonte: Fundamentação, subseção "Sensibilidade e a
+% Distribuição da Poda entre Camadas" (definição; magnitude como propriedade dos pesos,
+% sensibilidade como medida do comportamento); Metodologia, "Técnica Adotada" e Figura
+% fig:fluxo_sensibilidade (fase 1 uma vez por estratégia; fase 2 a cada taxa de poda).
+% -----------------------------------------------------------------------------
+\begin{frame}
+\framesubtitle{Análise de sensibilidade por camada · A técnica}
+\frametitle{A sensibilidade mede o dano de podar uma camada sozinha}
+\vspace{1mm}
+{\fontsize{8.5}{10.8}\selectfont\raggedright
+A \textbf{sensibilidade de uma camada} é a degradação da \ppl{} quando ela, e somente ela,
+é podada. Diferente de $|w|$, propriedade dos pesos apenas correlacionada com a
+importância, a sensibilidade é medida no comportamento do modelo.\par}
+\vspace{4.5mm}
+\noindent
+\begin{tikzpicture}[x=1mm, y=1mm,
+  passo/.style={caixaMet, minimum width=38mm, text width=34.8mm, minimum height=10mm,
+    anchor=north west},
+  passoDest/.style={caixaMetDest, minimum width=38mm, text width=34.8mm,
+    minimum height=10mm, anchor=north west},
+  fase/.style={draw=eixo, dashed, line width=0.6pt, rounded corners=2pt, inner sep=1.8mm},
+  rotFase/.style={font=\fontsize{7.5}{9}\selectfont\bfseries, text=tintaSec,
+    inner sep=0pt},
+]
+  % fase 1
+  \node[passo] (base) at (0,0) {\textbf{Modelo base}\\ GPT-2 \textit{small} sem poda};
+  \node[passo] (f1) at (50,0) {\textbf{Podar uma camada por vez}\\ à taxa-sonda; medir a
+    \ppl};
+  \node[passoDest] (per) at (100,0) {\textbf{Perfil de sensibilidade}\\ uma degradação
+    por camada};
+  \draw[setaMet] (base.east) -- (f1.west);
+  \draw[setaMet] (f1.east) -- (per.west);
+  \node[fase, fit=(f1)(per)] (caixa1) {};
+  \node[rotFase, anchor=south west] at ([yshift=1.2mm]caixa1.north west)
+    {Fase 1: uma vez por estratégia de poda (12 podas de uma camada)};
+
+  % fase 2, da direita para a esquerda
+  \node[passo] (f2) at (100,-20) {\textbf{Converter em taxas}\\ tolerância \vezes{} fator
+    comum};
+  \node[passoDest] (tax) at (50,-20) {\textbf{Taxas por camada}\\ média igual à taxa de
+    poda};
+  \node[passo] (pod) at (0,-20) {\textbf{Podar cada camada}\\ $|w|$ ou $L_1$ escolhe o
+    que sai};
+  \draw[setaMetDest] (per.south) -- (f2.north);
+  \draw[setaMet] (f2.west) -- (tax.east);
+  \draw[setaMet] (tax.west) -- (pod.east);
+  \node[fase, fit=(pod)(tax)(f2)] (caixa2) {};
+  \node[rotFase, anchor=north west] at ([yshift=-1.2mm]caixa2.south west)
+    {Fase 2: a cada taxa de poda, a partir do mesmo perfil, sem novas medições};
+\end{tikzpicture}
+\vfill
+\mensagem{A análise define quanto podar em cada camada; a estratégia, quais elementos
+saem.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% S2 — A regra, passo a passo. Copiado do slide M6 de blocos/metodologia.tex e
+% ajustado em 22/11/2026: o título liga a técnica à "regra explícita" da pergunta (B).
+% Fonte: passos da Metodologia (sec:metodologia_poda_com), exemplo da Tabela
+% tab:exemplo_alocacao, e valores adotados no Desenvolvimento (taxa-sonda de 50%,
+% verificação a 30%, teto de 95%, beta = 1,0, 0,5 e 0). Teto não atingido até 50%:
+% Resultados, seção 6.4.
+% -----------------------------------------------------------------------------
+\begin{frame}
+\framesubtitle{Análise de sensibilidade por camada · A regra explícita}
+\frametitle{A regra: taxa de cada camada proporcional à tolerância}
+\vspace{0.5mm}
+{\fontsize{8}{9.8}\selectfont
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4mm}
+                 >{\raggedright\arraybackslash}p{88mm}
+                 *{4}{>{\centering\arraybackslash}p{8.5mm}}@{}}
+ & & \multicolumn{4}{c}{\color{tintaSec}Exemplo a 30\%, por camada} \\
+ &  & \excluido{0} & \excluido{1} & \excluido{2} & \excluido{3} \\
+\midrule
+\passoMet{1} & \textbf{Medir a degradação} (fase 1, uma vez por
+  estratégia): podar só a camada $\ell$, à taxa-sonda de 50\%, e medir
+  $\Delta_\ell = \ln(\text{PPL}_\ell / \text{PPL}_{\text{base}})$
+  & 0,50 & 0,20 & 1,00 & 0,25 \\
+\passoMet{2} & \textbf{Converter em tolerância}: o inverso da
+  degradação & 2 & 5 & 1 & 4 \\
+\passoMet{3} & \textbf{Escalar} (fase 2, a cada taxa de poda): multiplicar
+  por um fator comum, de modo que a média seja a taxa de poda; teto de 95\% por camada
+  & \escolhido{20\%} & \escolhido{50\%} & \escolhido{10\%} & \escolhido{40\%} \\
+\passoMet{4} & \textbf{Podar}: em cada camada, o critério de poda da
+  estratégia escolhe quais elementos saem
+  & \multicolumn{4}{c}{\color{tintaSec}$|w|$ ou norma $L_1$} \\
+\bottomrule
+\end{tabular}}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.485\textwidth}
+{\fontsize{8}{10}\selectfont\raggedright
+\textbf{Parâmetro de intensidade $\beta$}: as taxas seguem as tolerâncias elevadas a
+$\beta$. Com \bet{1,0}, na proporção exata; com \bet{0,5}, atenuadas; com \bet{0}, todas
+as camadas recebem a mesma taxa (verificação).\par}
+\end{column}
+\begin{column}{0.485\textwidth}
+{\fontsize{8}{10}\selectfont\raggedright
+\textbf{Taxa-sonda}: 50\%, repetida a 30\% para verificar a ordenação das camadas. Até
+50\% de taxa de poda, nenhuma camada atinge o teto; por isso, os resumos usam as taxas
+de 10\% a 50\%.\par}
+\end{column}
+\end{columns}
+\vfill
+\mensagem{Como a média das taxas é a taxa de poda, o esquema remove a mesma quantidade de
+parâmetros que os esquemas tradicionais.}
+\end{frame}

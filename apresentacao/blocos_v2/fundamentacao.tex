@@ -1,0 +1,249 @@
+% !TeX root = ../slides_v2.tex
+% =============================================================================
+% Fundamentação — três slides (3 a 5). Feito em 22/11/2026.
+% Pontos 2 e 3 da lista do Enzo: a poda e suas granularidades; a distribuição da poda
+% entre as camadas. O slide do GPT-2 (4) foi acréscimo aceito pelo Enzo: sem ele,
+% "camada", "cabeça de atenção" e "neurônio" ficam abstratos nos slides seguintes.
+% As matrizes de cada método ficam para os slides 8 a 10 (estrategias.tex); aqui a
+% poda é mostrada no nível do conceito, sobre uma rede pequena.
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% F1 — Poda e granularidades. Fonte: Introdução (definição de poda, com a redação
+% "remover os parâmetros que menos contribuem para a saída do modelo"); Fundamentação,
+% "Técnicas de Compressão" e "Tipos de Poda"; Figura fig:poda_ilustracao (adaptada de
+% Han2015), redesenhada com as cores dos slides e com um terceiro painel para a poda
+% estruturada.
+% Rede ilustrativa: a espessura da conexão representa |w|. O neurônio 3 da camada
+% oculta tem a menor soma de |w| (uma conexão forte e quatro fracas): a poda
+% estruturada o remove inteiro, inclusive a conexão forte, e mantém as fracas dos
+% outros neurônios; a não estruturada remove as conexões fracas de toda a rede.
+% -----------------------------------------------------------------------------
+% Conexões i/j (entrada -> oculta) e j/k (oculta -> saída). Fora do frame, porque a
+% macro tem argumentos (#1 dentro de um frame quebra a compilação).
+\def\abFortes{1/1,1/4,2/1,2/3,2/4,3/2,3/4}
+\def\abFracas{1/2,1/3,2/2,3/1,3/3}
+\def\bcFortes{1/1,1/2,2/1,4/2}
+\def\bcFracas{2/2,3/1,3/2,4/1}
+% \redeNeural{deslocamento x em mm}{0: densa; 1: não estruturada; 2: estruturada}
+\newcommand{\redeNeural}[2]{%
+  \begin{scope}[shift={(#1,0)}]
+    \foreach \i in {1,2,3} \coordinate (a\i) at (0,{-\i*5});
+    \foreach \j in {1,2,3,4} \coordinate (b\j) at (14,{-\j*5+2.5});
+    \foreach \k in {1,2} \coordinate (c\k) at (28,{-\k*5-2.5});
+    \foreach \i/\j in \abFortes {\ifnum#2=2\relax\ifnum\j=3\relax\else
+      \draw[forte] (a\i) -- (b\j);\fi\else\draw[forte] (a\i) -- (b\j);\fi}
+    \foreach \j/\k in \bcFortes {\ifnum#2=2\relax\ifnum\j=3\relax\else
+      \draw[forte] (b\j) -- (c\k);\fi\else\draw[forte] (b\j) -- (c\k);\fi}
+    \ifnum#2=1\relax\else
+      \foreach \i/\j in \abFracas {\ifnum#2=2\relax\ifnum\j=3\relax\else
+        \draw[fraca] (a\i) -- (b\j);\fi\else\draw[fraca] (a\i) -- (b\j);\fi}
+      \foreach \j/\k in \bcFracas {\ifnum#2=2\relax\ifnum\j=3\relax\else
+        \draw[fraca] (b\j) -- (c\k);\fi\else\draw[fraca] (b\j) -- (c\k);\fi}
+    \fi
+    \foreach \i in {1,2,3} \node[neu] at (a\i) {};
+    \foreach \j in {1,2,4} \node[neu] at (b\j) {};
+    \ifnum#2=2\relax\node[neuFora] at (b3) {};\else\node[neu] at (b3) {};\fi
+    \foreach \k in {1,2} \node[neu] at (c\k) {};
+  \end{scope}}
+
+\begin{frame}
+\framesubtitle{Fundamentação · Compressão de modelos por poda}
+\frametitle{A poda remove os parâmetros que menos contribuem}
+\vspace{1mm}
+{\fontsize{8.5}{10.8}\selectfont\raggedright
+Entre as técnicas de compressão (quantização, destilação de conhecimento e poda), a poda
+remove parâmetros de um modelo já treinado. A \textbf{granularidade} define o que sai.\par}
+\vspace{3mm}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  neu/.style={circle, draw=tintaSec, line width=0.6pt, fill=white, minimum size=3.6mm,
+    inner sep=0pt},
+  neuFora/.style={circle, draw=destaque, dashed, line width=0.8pt, fill=white,
+    minimum size=3.6mm, inner sep=0pt},
+  forte/.style={tintaSec, line width=1.1pt},
+  fraca/.style={tintaMuda, line width=0.3pt},
+  tit/.style={font=\fontsize{8.5}{10}\selectfont\bfseries, inner sep=0pt,
+    anchor=north west},
+  desc/.style={font=\fontsize{7.5}{9.2}\selectfont, text=tintaSec, inner sep=0pt,
+    anchor=north west, align=left},
+]
+  \redeNeural{6}{0}
+  \redeNeural{58}{1}
+  \redeNeural{108}{2}
+  % separador entre a rede original e as duas formas de poda
+  \draw[grade, line width=0.6pt] (46,1) -- (46,-32);
+  % legendas dos painéis
+  \node[tit] at (0,-22) {Rede densa};
+  \node[desc] at (0,-26) {a espessura de cada conexão\\representa o valor absoluto
+    $|w|$};
+  \node[tit, text=contextoA] at (52,-22) {Poda não estruturada};
+  \node[desc] at (52,-26) {granularidade fina: anula pesos\\individuais; os neurônios
+    ficam};
+  \node[tit, text=destaque] at (102,-22) {Poda estruturada};
+  \node[desc] at (102,-26) {granularidade grossa: remove o\\neurônio inteiro, com suas
+    conexões};
+\end{tikzpicture}
+\vspace{1mm}
+\nota{Rede ilustrativa, adaptada de Han \textit{et al.} (2015).}
+\vfill
+\mensagem{Na poda não estruturada, a rede conserva a forma; na estruturada, ela fica
+menor.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% F2 — O GPT-2 e suas estruturas podáveis. Copiado de blocos/fundamentacao.tex (F2)
+% e ajustado em 22/11/2026: a mensagem passa a dizer onde estão os parâmetros podáveis
+% (68,3%, o que explica, no slide de energia, que a 90% de taxa de poda saiam 61% dos
+% parâmetros). Fonte: Fundamentação (camadas 0 a 11); Desenvolvimento, "Poda por
+% Magnitude" e "Poda por Norma L1" (48 matrizes, 68,3% de 124.439.808; cada cabeça e
+% cada neurônio é uma fatia de duas matrizes).
+% A nota de avaliação é o mínimo para ler os resultados (perplexity, energia).
+% -----------------------------------------------------------------------------
+\begin{frame}
+\framesubtitle{Fundamentação · O modelo GPT-2}
+\frametitle{No GPT-2, a poda atua dentro das 12 camadas}
+\vspace{1.5mm}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  cam/.style={rectangle, rounded corners=1pt, draw=destaque, line width=0.7pt,
+    fill=destaque!7, minimum width=6.5mm, minimum height=8mm, inner sep=0pt,
+    font=\fontsize{7.5}{9}\selectfont\bfseries, text=destaque},
+  fixo/.style={rectangle, rounded corners=1.5pt, draw=eixo, dashed, line width=0.6pt,
+    minimum height=8mm, inner sep=0.8mm, align=center,
+    font=\fontsize{7}{8.2}\selectfont, text=tintaSec},
+  cabeca/.style={rectangle, rounded corners=0.6pt, fill=destaque!45, minimum width=3.4mm,
+    minimum height=3.4mm, inner sep=0pt},
+  cabecaFora/.style={rectangle, rounded corners=0.6pt, draw=destaque, dashed,
+    line width=0.6pt, fill=white, minimum width=3.4mm, minimum height=3.4mm, inner sep=0pt},
+  neuronio/.style={circle, fill=destaque!45, minimum size=2.8mm, inner sep=0pt},
+  neuronioFora/.style={circle, draw=destaque, dashed, line width=0.6pt, fill=white,
+    minimum size=2.8mm, inner sep=0pt},
+  rotg/.style={font=\fontsize{8}{9.6}\selectfont\bfseries, text=tinta, inner sep=0pt},
+]
+  % fluxo do modelo: embeddings -> 12 camadas -> cabeça de linguagem
+  \node[fixo, minimum width=23mm, anchor=west] (emb) at (0,0)
+    {\textit{Embeddings} de\\\textit{token} e posição};
+  \foreach \i in {0,...,11} \node[cam] (c\i) at ({30.5+\i*7.7},0) {\i};
+  \node[fixo, minimum width=19.5mm, anchor=east] (lm) at (142,0)
+    {Cabeça de\\linguagem};
+  \draw[setaMet] (emb.east) -- (c0.west);
+  \draw[setaMet] (c11.east) -- (lm.west);
+  \node[anotMet, anchor=south, align=center] at (72.85,5.6)
+    {12 camadas (blocos \textit{Transformer}), numeradas de 0 a 11 na ordem em que processam a entrada};
+  \node[anotMet, anchor=north, text=tintaMuda, align=center] at (emb.south) {\rule{0pt}{2.6mm}não podável};
+  \node[anotMet, anchor=north, text=tintaMuda, align=center] at (lm.south) {\rule{0pt}{2.6mm}não podável};
+
+  % ampliação de uma camada
+  \draw[eixo, line width=0.5pt] (c5.south west) -- (30,-12);
+  \draw[eixo, line width=0.5pt] (c5.south east) -- (114,-12);
+  \draw[eixo, line width=0.7pt, rounded corners=2pt, fill=white] (8,-12) rectangle (134,-32);
+  \node[anchor=west, fill=white, inner xsep=1.2mm, inner ysep=0pt,
+        font=\fontsize{7.5}{9}\selectfont\bfseries, text=destaque] at (11,-12) {camada $\ell$};
+
+  % atenção multi-cabeça
+  \node[rotg, anchor=north west] at (12,-15.5) {Atenção multi-cabeça};
+  \foreach \i in {0,...,11}{
+    \ifnum\i=3 \node[cabecaFora] at ({13.7+\i*4.5},-22.2) {};
+    \else\ifnum\i=8 \node[cabecaFora] at ({13.7+\i*4.5},-22.2) {};
+    \else \node[cabeca] at ({13.7+\i*4.5},-22.2) {};\fi\fi}
+  \node[anotMet, text width=56mm] at (12,-25.5)
+    {\textbf{12 cabeças}: cada \textit{token} consulta os demais \textit{tokens} da
+     sequência.};
+
+  % MLP
+  \node[rotg, anchor=north west] at (76,-15.5) {MLP (perceptron multicamadas)};
+  \node[font=\fontsize{7}{8}\selectfont, text=tintaSec, anchor=west, inner sep=0pt] (in) at (76,-22.2) {768};
+  \foreach \i in {0,...,10}{
+    \ifnum\i=2 \node[neuronioFora] at ({88+\i*3.55},-22.2) {};
+    \else\ifnum\i=6 \node[neuronioFora] at ({88+\i*3.55},-22.2) {};
+    \else\ifnum\i=7 \node[neuronioFora] at ({88+\i*3.55},-22.2) {};
+    \else \node[neuronio] at ({88+\i*3.55},-22.2) {};\fi\fi\fi}
+  \node[font=\fontsize{7}{8}\selectfont, text=tintaSec, anchor=east, inner sep=0pt] (out) at (131,-22.2) {768};
+  \draw[setaMet, line width=0.6pt] ([xshift=0.8mm]in.east) -- (85.6,-22.2);
+  \draw[setaMet, line width=0.6pt] (126.2,-22.2) -- ([xshift=-0.8mm]out.west);
+  \node[anotMet, text width=55mm] at (76,-25.5)
+    {\textbf{3.072 neurônios}: refinam a representação de cada \textit{token}
+     isoladamente.};
+\end{tikzpicture}
+\vspace{0.5mm}
+\nota{GPT-2 \textit{small} (Radford \textit{et al.}, 2019), 124 milhões de parâmetros;
+tracejado: estruturas removidas inteiras. Avaliação: \ppl{} no WikiText-2 (quanto menor,
+melhor; modelo base: 25,17); energia medida pela CodeCarbon na GPU Tesla T4.}
+\vfill
+\mensagem{Podáveis: as projeções da atenção e do MLP das 12 camadas, 68,3\% dos
+parâmetros.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% F3 — Distribuição da poda entre as camadas. Fonte: Introdução (segundo aspecto:
+% "A fração dos parâmetros podáveis a remover do modelo é denominada taxa de poda...
+% as camadas podem diferir quanto à tolerância"); Fundamentação, subseção
+% "Sensibilidade e a Distribuição da Poda entre Camadas", Figura
+% fig:alocacao_sensibilidade (elaboração própria; mesmas seis taxas ilustrativas, de
+% média 30%); Metodologia, esquemas de poda (nomes iguais às legendas dos resultados).
+% Os dois primeiros esquemas são os "tradicionais" da pergunta (B).
+% -----------------------------------------------------------------------------
+\begin{frame}
+\framesubtitle{Fundamentação · Distribuição da poda entre as camadas}
+\frametitle{A mesma taxa de poda admite esquemas de poda diferentes}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  barra/.style={fill=contextoB, draw=none},
+  barraDest/.style={fill=destaque, draw=none},
+  rot/.style={font=\fontsize{7}{8.4}\selectfont, text=tintaSec, inner sep=0pt},
+  titg/.style={font=\fontsize{8}{9.6}\selectfont\bfseries, inner sep=0pt,
+    anchor=north west},
+]
+  % escala: 100% = 40 mm
+  % esquema uniforme
+  \foreach \i in {0,...,5} \fill[barra] ({1+\i*5},0) rectangle ++(3.4,12);
+  \draw[eixo, line width=0.6pt] (0,0) -- (31,0);
+  \draw[contextoA, dashed, line width=0.6pt] (0,12) -- (31,12);
+  \node[rot, anchor=north] at (15.5,-1.5) {camadas};
+  \node[titg] at (0,-6) {Uniforme};
+  \node[rot, anchor=north west, align=left] at (0,-10) {a mesma taxa\\em todas as camadas};
+
+  % esquema com análise de sensibilidade (taxas da Figura fig:alocacao_sensibilidade)
+  \begin{scope}[shift={(38,0)}]
+    \foreach \r [count=\i from 0] in {5,50,28,26,34,37}
+      \fill[barraDest] ({1+\i*5},0) rectangle ++(3.4,{\r*0.4});
+    \draw[eixo, line width=0.6pt] (0,0) -- (31,0);
+    \draw[contextoA, dashed, line width=0.6pt] (0,12) -- (31,12);
+    \node[rot, anchor=west] at (31.5,12) {30\%};
+    \draw[setaMet, tinta, line width=0.6pt] (2.7,-3.6) -- (2.7,-0.6);
+    \node[rot, anchor=west, text=tinta] at (4.2,-2.4) {camada sensível, poupada};
+    \node[titg, text=destaque, align=left] at (0,-6) {Com análise de\\sensibilidade};
+    \node[rot, anchor=north west, align=left] at (0,-14) {taxa de cada camada\\conforme
+      sua tolerância};
+  \end{scope}
+\end{tikzpicture}
+\vspace{2mm}
+\nota{Seis camadas de mesmo tamanho, taxa de poda de 30\% (tracejado); nos dois
+esquemas, a média das taxas por camada é 30\%.}
+\end{column}
+\begin{column}{0.47\textwidth}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{8.5}{10.4}\selectfont}
+\rotuloMet{Conceitos}
+\begin{itemize}
+  \setlength{\itemsep}{0.6mm}
+  \item \textbf{Taxa de poda}: a fração dos parâmetros podáveis removida do modelo.
+  \item \textbf{Esquema de poda}: quanto remover de cada camada; as camadas diferem quanto
+        à \textbf{tolerância} à remoção.
+\end{itemize}
+\vspace{2mm}
+\rotuloMet{Esquemas de poda comparados}
+\begin{itemize}
+  \setlength{\itemsep}{0.6mm}
+  \item \textbf{Uniforme} (tradicional): a mesma taxa em todas as camadas.
+  \item \textbf{Não uniforme} (tradicional): uma única ordenação de todo o modelo define
+        as taxas.
+  \item \textbf{Com análise de sensibilidade} (proposto): a degradação medida ao podar
+        cada camada define a sua taxa.
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\mensagem{Na mesma taxa de poda, o desempenho depende da distribuição entre as
+camadas.}
+\end{frame}

@@ -176,8 +176,10 @@ for camada in range(12):
     linhas.append(f"{camada} & " + " & ".join(f"{br(c[camada], 3)} ({p[camada]})"
                                               for c, p in zip(colunas, pcol)) + r" \\")
 # Normalização (item 2.7): espaço, e não traço, antes da linha-resumo do corpo.
+# Revisão do orientador (25/11/2026): fatores escritos com "vezes" por extenso, e não com o
+# símbolo de multiplicação (antes: "6,1$\\times$").
 linhas += [r"\addlinespace", r"\textbf{Razão máx./mín.} & "
-           + " & ".join(f"{br(max(c) / min(c), 1)}$\\times$" for c in colunas) + r" \\",
+           + " & ".join(f"{br(max(c) / min(c), 1)} vezes" for c in colunas) + r" \\",
            r"\hline", r"\end{tabular}"]
 escrever("perfil", linhas)
 
@@ -248,7 +250,7 @@ linhas = [r"\begin{tabular}{l r r r c}", r"\hline",
           # sem retreinamento são médias de varreduras, daí o cabeçalho com os dois termos.
           r"\textbf{Varredura ou configuração} & \textbf{PPL} & $\boldsymbol{\Delta E}$ \textbf{(\%)}"
           r" & $\boldsymbol{\eta}$ & $\boldsymbol{S^*_E}$ \\", r"\hline",
-          r"\multicolumn{5}{l}{\textbf{Sem retreinamento} (médias de 10\% a 50\%)} \\",
+          r"\multicolumn{5}{l}{\textbf{Sem pós-treinamento} (médias de 10\% a 50\%)} \\",
           rf"Modelo base & {br(PPL0)} & 0,0 & 1,000 & --- \\"]
 for estrategia, nome in (("mag", "Poda por magnitude"), ("est", "Poda estruturada")):
     linhas.append(SUB.format(nome))
@@ -261,7 +263,7 @@ for estrategia, nome in (("mag", "Poda por magnitude"), ("est", "Poda estruturad
                       rf" & {ponto_eficiencia(s)} \\")
 # Normalização (item 2.7): espaço, e não traço, entre os dois blocos do corpo.
 linhas += [r"\addlinespace", r"\multicolumn{5}{l}{\textbf{Após o \textit{fine-tuning} de recuperação}} \\",
-           rf"Modelo base retreinado & {br(PPL0_FT)} & 0,0 & 1,000 & --- \\"]
+           rf"Modelo base pós-treinado & {br(PPL0_FT)} & 0,0 & 1,000 & --- \\"]
 CONFIGS_FT = [("Poda por magnitude", "magnitude", "uniforme", 30),
               ("Poda por magnitude", "magnitude", "uniforme", 50),
               ("Poda estruturada", "estruturada", "global", 10),

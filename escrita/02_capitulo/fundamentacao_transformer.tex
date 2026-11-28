@@ -5,18 +5,42 @@
 % idealmente ANTES da seção "Consumo Energético em Redes Neurais".
 % =====================================================================
 
-\section{Arquitetura Transformer}\label{sec:transformer}
+% AJUSTE (25/11/2026) — "Transformer" em itálico também nos títulos desta seção, pelo manual da
+% UFVJM (itens 2.1 e 2.5), como no corpo do texto.
+\section{Arquitetura \textit{Transformer}}\label{sec:transformer}
+% AJUSTE (28/11/2026) — terminologia de treinamento, a pedido do orientador (reunião do Enzo com
+% ele): "retreinamento" passa a "pós-treinamento" e "treinamento" solto, quando se refere a uma
+% etapa específica, passa a "pré-treinamento" ou "pós-treinamento"; "conjunto/partição de treino"
+% passa a "conjunto de pós-treinamento" ou "partição \textit{train}". Definição na abertura da
+% seção de treinamento da Fundamentação; regra em ESTILO.md, seção 4. Texto anterior: commit
+% 793d289 e as alterações de 25 e 26/11/2026 ainda não commitadas.
 
 A arquitetura \textit{Transformer}, proposta por \citeonline{Vaswani2017} no trabalho
 \textit{Attention is All You Need}, marcou uma mudança profunda na forma como modelos
-de aprendizado profundo processam sequências de texto. Antes dessa proposta, o campo
-era dominado por arquiteturas que processavam a sequência elemento por elemento, palavra
-por palavra. O \textit{Transformer} rompeu com essa abordagem ao introduzir um mecanismo
-capaz de considerar toda a sequência de uma só vez. Esta seção apresenta, de forma
+de aprendizado profundo processam sequências de texto. Nesses modelos, o texto é
+representado como uma sequência de \textit{tokens}, unidades que podem corresponder a uma
+palavra, a parte de uma palavra ou a outro símbolo, como um sinal de pontuação
+\cite{Jurafsky2025}. Para simplificar, nos exemplos desta seção, cada \textit{token}
+corresponde a uma palavra. Antes da proposta do \textit{Transformer}, o campo era dominado por
+arquiteturas que processavam a sequência elemento por elemento, um \textit{token} por vez. O
+\textit{Transformer} rompeu com essa abordagem ao introduzir um mecanismo capaz de processar
+todos os \textit{tokens} da sequência em paralelo. Esta seção apresenta, de forma
 progressiva, os conceitos necessários para compreender a arquitetura utilizada neste
 trabalho: as limitações das abordagens anteriores, o mecanismo de atenção, a operação
-de autoatenção e sua versão multi-cabeça, a estrutura de cada bloco da rede e,
-finalmente, o modelo GPT-2 \cite{Radford2019}, que é o objeto central dos experimentos de poda.
+de autoatenção e sua versão multi-cabeça, a estrutura de cada bloco da rede, os modelos de
+linguagem e o modelo GPT-2 \cite{Radford2019}, que é o objeto central dos experimentos de poda,
+e, finalmente, a organização desse modelo em camadas, blocos e componentes.
+% AJUSTE (25/11/2026) — comentário do orientador ao 1º parágrafo do 2.3.4, que vale para toda a
+% explicação da arquitetura: associar "palavra" a "token" e padronizar o texto em "token",
+% porque os LLMs processam tokens, que podem ser uma palavra, parte de uma palavra ou outro
+% símbolo. A definição de token, que estava na subseção dos modelos de linguagem, vem para cá,
+% onde o termo passa a ser usado, com a ressalva sugerida por ele de que, nos exemplos, cada
+% token corresponde a uma palavra (Jurafsky2025, Cap. 1). Daqui em diante, "palavra" fica só
+% nos exemplos. Entra também a nova subseção da organização do modelo (comentário dele ao fim
+% da Seção 2.3). Texto anterior: "Antes dessa proposta, o campo era dominado por arquiteturas
+% que processavam a sequência elemento por elemento, palavra por palavra. O
+% \textit{Transformer} rompeu com essa abordagem ao introduzir um mecanismo capaz de considerar
+% toda a sequência de uma só vez." 
 % AJUSTE: 20/11/2026 — o GPT-2 saiu da Introdução (o orientador pediu que ela não antecipe o
 % modelo), e esta passa a ser a primeira menção: a citação de Radford2019 vem para cá
 % (ESTILO.md, seção 6).
@@ -26,23 +50,23 @@ finalmente, o modelo GPT-2 \cite{Radford2019}, que é o objeto central dos exper
 % processamento paralelo do Transformer (todas as palavras conectadas entre si
 % simultaneamente). Elaboração própria.
 
-\subsection{O Problema que o Transformer Resolve}\label{subsec:limitacoes_rnn}
+\subsection{O Problema que o \textit{Transformer} Resolve}\label{subsec:limitacoes_rnn}
 
 Toda arquitetura nasce como resposta a uma limitação da anterior, e o \textit{Transformer}
 não é exceção. Compreender qual era essa limitação é o que transforma o mecanismo de
 atenção em uma solução, e não em uma escolha arbitrária.
 
 Até 2017, o processamento de texto era dominado pelas redes neurais recorrentes
-(\textit{Recurrent Neural Networks}, RNNs). Elas leem a frase palavra por palavra, na
-ordem em que aparece, carregando consigo um resumo do que já foi lido: a cada nova
-palavra, esse resumo é atualizado. É, em essência, o modo como uma pessoa lê um texto em
+(\textit{Recurrent Neural Networks}, RNNs). Elas leem a sequência \textit{token} por
+\textit{token}, na ordem em que aparecem, carregando consigo um resumo do que já foi lido: a
+cada novo \textit{token}, esse resumo é atualizado. É, em essência, o modo como uma pessoa lê um texto em
 voz alta, guardando na memória o que veio antes. Dessa mecânica decorrem os dois
 problemas que motivaram o \textit{Transformer}.
 
 O primeiro é o esquecimento. Considere o trecho ``A Inglaterra é minha terra
 natal. Passei toda a minha vida lá. Mudei-me para a Espanha há dois dias. Eu falo apenas
-uma língua, que é o \_\_\_''. Preencher a lacuna com ``inglês'' exige recuperar uma
-palavra que apareceu muito antes. Como o resumo é reescrito a cada passo, a informação
+uma língua, que é o \_\_\_''. Preencher a lacuna com ``inglês'' exige recuperar um
+\textit{token} que apareceu muito antes. Como o resumo é reescrito a cada passo, a informação
 antiga vai se diluindo, e a influência de ``Inglaterra'' chega enfraquecida ao final.
 Tecnicamente, o fenômeno se manifesta durante o treinamento como gradiente desaparecente
 (\textit{vanishing gradient}): os gradientes são multiplicados repetidamente pelas
@@ -53,9 +77,9 @@ dependências de longo alcance. Arquiteturas posteriores, como as redes LSTM
 regulam o que deve ser mantido ou descartado \cite{Hochreiter1997}, mas não resolveram o
 segundo problema.
 
-O segundo é a lentidão, como cada
-palavra só pode ser processada depois da anterior, a leitura é obrigatoriamente
-sequencial: não há como dividir o trabalho entre vários processadores. Isso desperdiça
+O segundo é a lentidão. Como cada
+\textit{token} só pode ser processado depois do anterior, a leitura é obrigatoriamente
+sequencial, e não há como dividir o trabalho entre vários processadores. Isso desperdiça
 justamente a principal característica das unidades de processamento gráfico (GPUs)
 modernas, que é executar milhares de operações ao mesmo tempo. 
 % A analogia é a de um
@@ -70,6 +94,12 @@ atenção.
 % "Inglaterra" e a lacuna final. Elaboração própria.
 
 \subsection{Mecanismo de Atenção}\label{subsec:atencao}
+% AJUSTE (25/11/2026) — comentário do orientador ao último parágrafo: "todas as posições de uma
+% sequência se comunicam diretamente em uma única operação" não vale para Transformers
+% autorregressivos, como o GPT-2, por causa da máscara causal. Entra a correção dele ("cada
+% posição pode acessar diretamente as posições anteriores e a própria posição, em uma operação
+% de atenção") e uma frase que nomeia a máscara causal (Jurafsky2025, Cap. 7; Vaswani2017,
+% Seção 3.1). "Palavras intermediárias" passa a "tokens intermediários".
 
 O passo seguinte dessa evolução foi o mecanismo de atenção (\textit{attention
 mechanism}), introduzido por \citeonline{Bahdanau2015} no contexto da tradução automática.
@@ -90,23 +120,41 @@ proporcionais a essa relevância.
 
 A inovação central de \citeonline{Vaswani2017}, em 2017, foi construir uma arquitetura
 inteira baseada exclusivamente nesse mecanismo, dispensando por completo a recorrência.
-Com isso, todas as posições de uma sequência se comunicam diretamente em uma única
-operação, sem precisar ``passar'' por palavras intermediárias. Isso resolve as duas
+Com isso, cada posição pode acessar diretamente as posições anteriores e a própria posição,
+em uma operação de atenção, sem precisar ``passar'' pelos \textit{tokens} intermediários.
+Essa restrição às posições anteriores, imposta por uma máscara causal, é a dos modelos
+autorregressivos, como o GPT-2, que geram o texto da esquerda para a direita, um
+\textit{token} por vez, e por isso não podem consultar os \textit{tokens} seguintes
+\cite{Jurafsky2025}. Ao dispensar a recorrência, a arquitetura resolve as duas
 limitações das RNNs de uma só vez: as dependências de longo alcance tornam-se tão fáceis
 de capturar quanto as de curto alcance, e o cálculo passa a ser paralelizável, tornando
 as arquiteturas baseadas em RNN e LSTM obsoletas para muitas tarefas modernas.
 
 \subsection{Autoatenção e Atenção Multi-Cabeça}\label{subsec:autoatencao}
+% AJUSTE (25/11/2026) — comentário do orientador ao 1º parágrafo: os pesos de atenção não são
+% determinados pela função gramatical das palavras, e nada garante que o sujeito receba o maior
+% peso, porque os valores dependem das representações aprendidas, da camada, da cabeça e do
+% contexto. O exemplo passa a ser apresentado como possibilidade ilustrativa, com a ressalva ao
+% final, como ele sugeriu. Pela padronização em "token" (comentário ao 2.3.4), "cada palavra
+% pergunta a si mesma: quais outras palavras desta frase são relevantes" passa a "cada token
+% verifica quais tokens da própria sequência são relevantes", e "relação entre as palavras",
+% no parágrafo da atenção multi-cabeça, passa a "relação entre os tokens". Texto anterior do
+% exemplo: "A palavra ``gato'' recebe peso alto, pois é o sujeito do verbo; palavras como
+% ``telhado'' ou ``no'' recebem pesos baixos, pois são menos relevantes para determinar quem
+% dormiu."
 
 A variante do mecanismo de atenção utilizada no \textit{Transformer} é chamada de
 autoatenção (\textit{self-attention}). O prefixo ``auto'' indica que a consulta, a chave
-e o valor são todos derivados da mesma sequência de entrada. Ou seja,
-ao processar uma frase, cada palavra pergunta a si mesma: ``quais outras palavras desta
-frase são relevantes para minha interpretação?''. Exemplo: ``O gato que estava
-no telhado dormiu''. Ao processar a palavra ``dormiu'', o mecanismo de autoatenção
-calcula um peso para cada palavra da frase. A palavra ``gato'' recebe peso alto, pois é
-o sujeito do verbo; palavras como ``telhado'' ou ``no'' recebem pesos baixos, pois são
-menos relevantes para determinar quem dormiu.
+e o valor são todos derivados da mesma sequência de entrada. Ou seja, ao processar uma
+sequência, cada \textit{token} verifica quais \textit{tokens} da própria sequência são
+relevantes para a sua interpretação. Exemplo: ``O gato que estava no telhado dormiu''. Ao
+processar o \textit{token} ``dormiu'', o mecanismo de autoatenção calcula um peso para cada
+\textit{token} da frase. Uma distribuição possível, apenas ilustrativa, atribuiria peso alto a
+``gato'', sujeito do verbo, e pesos baixos a ``telhado'' e ``no'', menos relevantes para
+determinar quem dormiu. Esses pesos, entretanto, não são determinados diretamente pela função
+gramatical das palavras, e não há garantia de que o sujeito receba o maior peso. Os valores
+dependem das representações aprendidas durante o treinamento, da camada, da cabeça de
+atenção, apresentada a seguir, e do contexto.
 
 Na prática, esses pesos são calculados da seguinte forma, a partir de cada representação
 de entrada, três matrizes de pesos aprendíveis durante o treinamento transformam cada
@@ -131,8 +179,8 @@ de escala que estabiliza o treinamento; a \textit{softmax} converte essas pontua
 pesos que somam 1; e a multiplicação por $V$ produz, para cada posição, uma média ponderada
 dos valores, isto é, sua representação já contextualizada pelo restante da sequência.
 
-Uma única operação de atenção, porém, captura apenas um tipo de relação entre as palavras
-de cada vez. Para superar essa limitação, \citeonline{Vaswani2017} propõem a atenção
+Uma única operação de atenção, porém, captura apenas um tipo de relação entre os
+\textit{tokens} de cada vez. Para superar essa limitação, \citeonline{Vaswani2017} propõem a atenção
 multi-cabeça (\textit{multi-head attention}). A analogia é a seguinte: se a atenção
 simples é como um único leitor relendo a frase em busca de relações gramaticais, a atenção
 multi-cabeça é como $h$ leitores independentes, cada um procurando um tipo diferente de
@@ -159,21 +207,29 @@ degradação significativa da qualidade das predições \cite{Michel2019}.
 % Attention (direita, mostrando h cabeças paralelas com concatenação e projeção final),
 % adaptado de Vaswani et al. (2017), Fig. 2.
 
-\subsection{Estrutura do Bloco Transformer}\label{subsec:bloco_transformer}
+\subsection{Estrutura do Bloco \textit{Transformer}}\label{subsec:bloco_transformer}
+% AJUSTE (25/11/2026) — comentário do orientador ao 1º parágrafo: padronizar em "token" e
+% corrigir a atenção, que no GPT-2 é causal. "As palavras trocam informações entre si [...]:
+% cada palavra atualiza sua representação consultando todas as demais" passa a "os tokens
+% trocam informações entre si [...]. Cada token atualiza sua representação consultando os
+% tokens anteriores e sua própria posição", na redação dele; as demais "palavras" do parágrafo
+% passam a "tokens". No parágrafo seguinte, "integrar informação contextual de toda a
+% sequência" passa a "dos tokens anteriores", pelo mesmo motivo.
 
 Para entender como o \textit{Transformer} processa informação em profundidade, é útil
 pensar em cada bloco como uma ``estação de trabalho'' em uma linha de montagem. Na
-primeira bancada, as palavras trocam informações entre si por meio da atenção
-multi-cabeça: cada palavra atualiza sua representação consultando todas as demais. Na
-segunda bancada, cada palavra refina individualmente sua própria representação, de forma
-independente das outras, por meio de uma pequena rede totalmente conectada.
-Esse par de operações se repete em cada bloco, e os blocos são empilhados, fazendo com
-que as representações das palavras se tornem progressivamente mais ricas e abstratas a
-cada andar.
+primeira bancada, os \textit{tokens} trocam informações entre si por meio da atenção
+multi-cabeça. Cada \textit{token} atualiza sua representação consultando os \textit{tokens}
+anteriores e sua própria posição. Na segunda bancada, cada \textit{token} refina
+individualmente sua própria representação, de forma independente dos outros, por meio de uma
+pequena rede totalmente conectada. Esse par de operações se repete em cada bloco, e os blocos
+são empilhados, fazendo com que as representações dos \textit{tokens} se tornem
+progressivamente mais ricas e abstratas a cada andar.
 
 O primeiro componente de cada bloco é a
 atenção multi-cabeça, já apresentada na seção anterior, responsável por
-integrar informação contextual de toda a sequência. O segundo é uma rede
+integrar à representação de cada \textit{token} informação contextual dos \textit{tokens}
+anteriores. O segundo é uma rede
 \textit{feedforward} totalmente conectada --- um MLP (\textit{multilayer perceptron})
 aplicado de forma idêntica e independente a cada posição. Esse MLP é composto por duas
 transformações lineares com uma função de ativação não linear entre elas: \modificado{a função GELU
@@ -234,28 +290,59 @@ parâmetros aprendidos e estabiliza o treinamento.
 
 \subsection{Modelos de Linguagem de Grande Escala e o GPT-2}\label{subsec:llm_gpt2}
 
-Modelos de linguagem de grande escala (\textit{Large Language Models}, LLMs) são redes
-neurais profundas, tipicamente baseadas na arquitetura \textit{Transformer}, treinadas em
-grandes volumes de texto com o objetivo de aprender a prever palavras. A tarefa de
-pré-treinamento é simples de enunciar: dado um trecho de texto, o modelo deve prever
-qual token vem a seguir. Um \textit{token} é a unidade mínima de texto que o modelo
-processa --- pode ser uma palavra, parte de uma palavra, um sinal de pontuação ou um
-espaço. Dada a sequência ``O aluno abriu o'', um LLM bem treinado atribuiria alta
-probabilidade a tokens como ``livro'', ``caderno'' ou ``computador'', e baixa probabilidade
-a tokens como ``foguete'' ou ``plutônio''. Repetida bilhões de vezes sobre textos variados,
-essa tarefa aparentemente simples força o modelo a aprender gramática, fatos sobre o mundo,
-raciocínio básico e muito mais \cite{Radford2019}.
+% AJUSTE (25/11/2026) — comentário do orientador ao 1º parágrafo do capítulo: incluir uma
+% definição de modelo de linguagem embasada em referência acadêmica e diferenciar os LLMs dos
+% modelos de aprendizado de máquina em geral. A subseção passa a abrir com a definição de
+% Jurafsky2025 (Cap. 3: "A language model is a machine learning model that predicts upcoming
+% words. More formally, a language model assigns a probability to each possible next word [...]
+% Language models can also assign a probability to an entire sentence"), seguida da definição
+% de LLM (Jurafsky2025, Cap. 1) e de um parágrafo com três diferenças em relação aos modelos de
+% aprendizado de máquina em geral: escala (Jurafsky2025, Cap. 1), forma de treinamento (LeCun2015:
+% o aprendizado supervisionado é a forma mais comum; Jurafsky2025, Cap. 7: autossupervisão) e
+% generalidade (Radford2019: sistemas atuais como "narrow experts"; Brown2020). Comentário ao
+% 2.3.4 (na verdade, a este parágrafo, onde está a expressão): "aprender a prever palavras"
+% passa a "prever o próximo token". A frase sobre o que o modelo aprende passa a citar
+% Jurafsky2025 (Cap. 1), que diz isso, e não Radford2019. A definição de token foi para a
+% abertura da seção, e a conversão em embeddings, para a subseção seguinte. "Componente
+% decodificador" passa a "decodificador", porque "componente" ganhou sentido próprio na
+% subseção seguinte. Texto anterior do primeiro parágrafo: "Modelos de linguagem de grande
+% escala (\textit{Large Language Models}, LLMs) são redes neurais profundas, tipicamente
+% baseadas na arquitetura \textit{Transformer}, treinadas em grandes volumes de texto com o
+% objetivo de aprender a prever palavras. A tarefa de pré-treinamento é simples de enunciar:
+% dado um trecho de texto, o modelo deve prever qual token vem a seguir. Um \textit{token} é a
+% unidade mínima de texto que o modelo processa --- pode ser uma palavra, parte de uma palavra,
+% um sinal de pontuação ou um espaço. [...] Repetida bilhões de vezes sobre textos variados,
+% essa tarefa aparentemente simples força o modelo a aprender gramática, fatos sobre o mundo,
+% raciocínio básico e muito mais \cite{Radford2019}."
+Denomina-se modelo de linguagem o modelo que prevê as próximas palavras de um texto. Mais
+precisamente, dado um contexto, um modelo de linguagem atribui uma probabilidade a cada palavra
+que pode vir a seguir e pode também atribuir uma probabilidade a uma sequência inteira
+\cite{Jurafsky2025}. Nos modelos atuais, essas unidades são \textit{tokens}, e não palavras
+completas. Dada a sequência ``O aluno abriu o'', um modelo de linguagem bem treinado atribuiria
+alta probabilidade a \textit{tokens} como ``livro'', ``caderno'' ou ``computador'', e baixa
+probabilidade a \textit{tokens} como ``foguete'' ou ``plutônio''.
 
-Para que o texto possa ser processado numericamente, ele precisa primeiro ser convertido
-em tokens e depois em vetores numéricos. Essa conversão ocorre em duas etapas. A primeira
-é a tokenização, realizada por algoritmos como o BPE (\textit{Byte Pair Encoding}), que
-divide o texto em unidades de comprimento variável de forma a equilibrar cobertura e
-eficiência. Por exemplo, a palavra ``inconstitucional'' pode ser dividida em tokens como
-``in'', ``constitu'' e ``cional''. O GPT-2 possui um vocabulário de aproximadamente
-50.257 tokens. A segunda etapa converte cada token em um vetor numérico denso por meio
-de uma camada de \textit{embedding}: o modelo aprende, durante o treinamento, uma
-representação vetorial para cada token do vocabulário, de modo que tokens semanticamente
-próximos tendam a ter representações próximas no espaço vetorial.
+Os modelos de linguagem de grande escala (\textit{Large Language Models} --- LLMs)
+correspondem a modelos de linguagem construídos com redes neurais profundas, em particular com
+a arquitetura \textit{Transformer}. Eles são de grande escala tanto por possuírem muitas
+camadas e muitos parâmetros quanto por serem pré-treinados sobre grandes volumes de texto
+\cite{Jurafsky2025}. O pré-treinamento desses modelos,
+consiste em aprender a prever o próximo \textit{token}, repetidamente, ao longo desse texto.
+Repetida bilhões de vezes sobre textos variados, essa tarefa aparentemente simples leva o
+modelo a adquirir conhecimento sobre a língua, sobre conceitos e sobre o mundo
+\cite{Jurafsky2025}.
+
+Os LLMs diferem dos modelos de aprendizado de máquina em geral em três aspectos. O primeiro é a
+escala. Os LLMs reúnem de menos de um bilhão a vários trilhões de parâmetros
+\cite{Jurafsky2025}, como os 175 bilhões do GPT-3 \cite{Brown2020}. O segundo é a forma de
+treinamento. A forma mais comum de aprendizado de máquina é o aprendizado supervisionado, em que
+o modelo aprende a partir de exemplos rotulados para uma tarefa específica \cite{LeCun2015}. Os
+LLMs, por sua vez, dispensam rótulos atribuídos manualmente, pois são pré-treinados por
+aprendizagem autossupervisionada, em que o próprio texto fornece o \textit{token} a ser
+previsto. O terceiro é a generalidade. Os sistemas de aprendizado de máquina convencionais
+funcionam como especialistas na tarefa para a qual foram treinados \cite{Radford2019},
+enquanto um mesmo LLM pré-treinado pode realizar diversas tarefas, como tradução, resposta a
+perguntas e resumo de textos, sem pós-treinamento específico para cada uma \cite{Brown2020}.
 
 % AJUSTE: 09/11 — revisão do orientador (07/11, no Desenvolvimento): "Parece estranho
 % apresentar uma definição de um termo que já foi muito usado anteriormente (camada)." A
@@ -263,18 +350,23 @@ próximos tendam a ter representações próximas no espaço vetorial.
 % para cá, onde os 12 blocos do GPT-2 aparecem pela primeira vez. Na subseção do bloco,
 % "O primeiro bloco é a camada de atenção" passa a "O primeiro componente de cada bloco é a
 % atenção", para que "camada" não designe a subcamada.
+% AJUSTE (25/11/2026) — a definição de camada sai deste parágrafo e vai para a subseção
+% seguinte, que o orientador pediu para tratar o que caracteriza uma camada em um Transformer e
+% a diferença entre camada, bloco e componente. A subseção vem logo depois, de modo que a
+% definição continua no primeiro ponto em que os 12 blocos do GPT-2 são discutidos. Texto que
+% saiu: "Ao longo deste trabalho, cada um desses blocos é denominado \textbf{camada}, e as
+% camadas são numeradas de 0 a 11, na ordem em que processam a entrada, conforme a indexação
+% adotada na implementação; é nessa unidade que se definem a análise de sensibilidade por
+% camada e as taxas de poda por camada."
 O GPT-2 (\textit{Generative Pre-trained Transformer 2}), proposto por
 \citeonline{Radford2019} pela OpenAI em 2019, é um modelo autorregressivo baseado
-exclusivamente no componente decodificador do \textit{Transformer} original. Ele foi
+exclusivamente no decodificador do \textit{Transformer} original. Ele foi
 pré-treinado em uma base de dados de aproximadamente 40 GB de texto coletado da internet,
 abrangendo uma grande diversidade de domínios e estilos. A variante GPT-2 \textit{small},
 utilizada neste trabalho, possui 12 blocos \textit{Transformer} empilhados, 12 cabeças de
 atenção por bloco, dimensão de modelo igual a 768 e aproximadamente 124 milhões de
-parâmetros treináveis. Ao longo deste trabalho, cada um desses blocos é denominado
-\textbf{camada}, e as camadas são numeradas de 0 a 11, na ordem em que processam a entrada,
-conforme a indexação adotada na implementação; é nessa unidade que se definem a análise de
-sensibilidade por camada e as taxas de poda por camada. As variantes maiores da família GPT-2
-chegam a 1,5 bilhão de parâmetros.
+parâmetros treináveis. As variantes maiores da família GPT-2 chegam a 1,5 bilhão de
+parâmetros.
 % AJUSTE: 20/11/2026 — sai a comparação com a ResNet-50 ("cerca de cinco vezes maior [...],
 % arquitetura de referência nos estudos clássicos de poda"), que levava a conversa para redes
 % convolucionais; fica a escala da família. Sai também o parágrafo seguinte ("O crescimento em
@@ -285,3 +377,140 @@ chegam a 1,5 bilhão de parâmetros.
 % Esse potencial de redução do consumo energético via poda
 % estruturada em modelos \textit{Transformer} é o foco central dos experimentos conduzidos
 % neste trabalho.
+
+% AJUSTE (25/11/2026) — este parágrafo era o segundo da subseção e vem para depois da
+% apresentação do GPT-2, cujo vocabulário ele cita. A segunda etapa da conversão (o
+% embedding) foi para a subseção seguinte, junto com o embedding posicional. "Aproximadamente
+% 50.257 tokens" passa a "50.257 tokens" (Radford2019, Seção 2.3: "The vocabulary is expanded to
+% 50,257"). Texto que saiu: "A segunda etapa converte cada token em um vetor numérico denso por
+% meio de uma camada de \textit{embedding}: o modelo aprende, durante o treinamento, uma
+% representação vetorial para cada token do vocabulário, de modo que tokens semanticamente
+% próximos tendam a ter representações próximas no espaço vetorial."
+Para que o texto possa ser processado numericamente, ele precisa primeiro ser convertido em
+\textit{tokens}. Essa conversão, denominada tokenização, é realizada por algoritmos como o BPE
+(\textit{Byte Pair Encoding}), que divide o texto em unidades de comprimento variável de forma
+a equilibrar cobertura e eficiência. Por exemplo, a palavra ``inconstitucional'' pode ser
+dividida em \textit{tokens} como ``in'', ``constitu'' e ``cional''. O GPT-2 possui um
+vocabulário de 50.257 \textit{tokens} \cite{Radford2019}. Em seguida, cada \textit{token} é
+convertido em um vetor numérico, como se descreve a seguir.
+
+% AJUSTE (25/11/2026) — subseção nova, pedida pelo orientador depois do fim da Seção 2.3, com
+% sete conteúdos: (1) o que caracteriza uma camada em um Transformer e (2) a diferença entre
+% camada, bloco e componente (primeiro parágrafo e lista: Vaswani2017, Seção 3.1, "a stack of
+% N=6 identical layers. Each layer has two sub-layers"; Jurafsky2025, Cap. 7, "transformer
+% blocks" e "multi-head attention layer"); (3) a organização dos blocos (terceiro parágrafo:
+% normalização na entrada de cada componente e normalização final, Radford2019, Seção 2.3;
+% fluxo residual, Jurafsky2025, Cap. 7); (4) os embeddings de token e posicionais (segundo
+% parágrafo: Vaswani2017, Seção 3.5; 1.024 posições, Radford2019, Seção 2.3); (5) as camadas de
+% atenção e feed-forward (terceiro parágrafo, que retoma a subseção do bloco sem repeti-la);
+% (6) a cabeça de linguagem (quarto parágrafo: Jurafsky2025, Cap. 7, "language modeling head" e
+% "weight tying"; Vaswani2017, Seção 3.4); (7) a distribuição dos parâmetros (Tabela
+% tab:distribuicao_parametros e o parágrafo que a apresenta). Os valores da tabela são calculados
+% a partir das dimensões do GPT-2 small e somam os 124.439.808 parâmetros da tabela do modelo no
+% Desenvolvimento; os 31,6% dos embeddings conferem com a Metodologia (parâmetros podáveis). Os
+% blocos comentados da subseção do bloco (empilhamento dos blocos e alvos da poda estruturada),
+% pendência do ROADMAP, voltam aqui (o empilhamento) e na Seção sec:pruning (os alvos), sem a
+% comparação com redes convolucionais. Não há figura nova: a organização do GPT-2 já é
+% representada na Figura fig:parametros_podaveis, no Desenvolvimento.
+\subsection{Organização do Modelo: Camadas, Blocos e Componentes}\label{subsec:organizacao_modelo}
+
+Esta subseção descreve como os elementos apresentados nas subseções anteriores se organizam em
+um modelo de linguagem completo, tomando o GPT-2 \textit{small} como exemplo. Além disso,
+define os termos camada, bloco e componente, utilizados nos capítulos seguintes, e apresenta
+a distribuição dos parâmetros entre os componentes do modelo.
+
+Na literatura, o termo camada é empregado em mais de um sentido. Nas redes totalmente
+conectadas, apresentadas no início deste capítulo, cada camada corresponde a um conjunto de
+nós. Na arquitetura \textit{Transformer}, \citeonline{Vaswani2017} denominam camada cada
+unidade de uma pilha de unidades idênticas, composta por duas subcamadas: a atenção
+multi-cabeça e a rede totalmente conectada. Outros autores denominam essa mesma unidade bloco
+\textit{Transformer} e chamam de camada cada subcamada, como em ``camada de atenção''
+\cite{Jurafsky2025}. Para evitar essa ambiguidade, adotam-se neste trabalho os seguintes
+termos:
+
+\begin{itemize}
+    \item \textbf{Bloco:} unidade que se repete ao longo da arquitetura. Cada bloco recebe as
+          representações de todos os \textit{tokens}, aplica a elas a atenção multi-cabeça e o
+          MLP, com as respectivas normalizações e conexões residuais, e entrega
+          representações de mesma dimensão ao bloco seguinte. Todos os blocos de um modelo têm
+          a mesma estrutura, mas cada um tem os seus próprios parâmetros.
+    \item \textbf{Camada:} nome adotado neste trabalho para cada bloco, considerado como
+          unidade de análise. Camada e bloco designam, portanto, a mesma unidade, como na
+          terminologia de \citeonline{Vaswani2017}. No GPT-2 \textit{small}, as 12 camadas são
+          numeradas de 0 a 11, na ordem em que processam a entrada, conforme a indexação
+          adotada na implementação. É nessa unidade que se definem a análise de sensibilidade
+          por camada e as taxas de poda por camada.
+    \item \textbf{Componente:} cada parte interna de um bloco, isto é, a atenção multi-cabeça,
+          o MLP, as duas normalizações de camada e as conexões residuais. A expressão
+          ``normalização de camada'', tradução consagrada de \textit{layer normalization},
+          designa uma operação e não se refere às camadas assim definidas.
+\end{itemize}
+
+O processamento de uma sequência no GPT-2 percorre quatro etapas. Na primeira, cada
+\textit{token} é convertido em um vetor de 768 valores pela soma de dois \textit{embeddings}.
+O \textit{embedding} de \textit{token} corresponde a uma matriz com uma linha para cada
+\textit{token} do vocabulário, isto é, com 50.257 linhas de 768 valores. Essas linhas são
+aprendidas durante o pré-treinamento, de modo que \textit{tokens} semanticamente próximos tendam a
+ter representações próximas. O \textit{embedding} posicional, por sua vez, fornece a
+informação de ordem. Como a atenção, por si só, não considera a ordem dos \textit{tokens}, é
+necessário acrescentar a cada representação uma informação sobre a posição do \textit{token}
+na sequência \cite{Vaswani2017}. No GPT-2, essa informação é dada por uma segunda matriz
+aprendida, com uma linha para cada uma das 1.024 posições da janela de contexto
+\cite{Radford2019}. O vetor de entrada de cada \textit{token} é a soma da linha correspondente
+ao \textit{token} com a linha correspondente à sua posição \cite{Jurafsky2025}.
+
+Na segunda etapa, esses vetores atravessam os 12 blocos, em sequência. Em cada bloco, a atenção
+multi-cabeça incorpora à representação de cada \textit{token} informação dos \textit{tokens}
+anteriores, e o MLP transforma a representação de cada \textit{token} individualmente. No
+GPT-2, a normalização de camada é aplicada na entrada de cada um desses dois componentes, e não
+na saída, como no \textit{Transformer} original \cite{Radford2019}. Como cada componente soma
+a sua saída à sua entrada pela conexão residual, a representação de cada \textit{token}
+percorre os blocos como um fluxo contínuo, ao qual cada componente acrescenta informação
+\cite{Jurafsky2025}.
+
+Na terceira etapa, uma normalização de camada adicional é aplicada à saída do último bloco
+\cite{Radford2019}. Na quarta, a cabeça de linguagem (\textit{language modeling head})
+converte a representação final de cada posição em uma pontuação para cada \textit{token} do
+vocabulário, e a função \textit{softmax} converte essas pontuações na distribuição de
+probabilidades do próximo \textit{token} \cite{Jurafsky2025}. No GPT-2, a cabeça de linguagem
+reutiliza a matriz de \textit{embedding} de \textit{token}, prática denominada
+compartilhamento de pesos e adotada também no \textit{Transformer} original
+\cite{Vaswani2017}. Por essa razão, ela não acrescenta parâmetros ao modelo.
+
+A Tabela~\ref{tab:distribuicao_parametros} apresenta a distribuição dos 124.439.808 parâmetros
+do GPT-2 \textit{small} entre esses componentes, calculada a partir das dimensões do modelo. Na
+linha da atenção multi-cabeça, somam-se, nas 12 camadas, a matriz que produz a consulta, a
+chave e o valor das 12 cabeças, de 768 por 2.304 valores, e a matriz que projeta a saída das
+cabeças, de 768 por 768, com os respectivos vieses. Na linha do MLP, somam-se as duas
+transformações lineares, de 768 para 3.072 valores e de 3.072 para 768, também com os vieses.
+As normalizações de camada são 25, duas em cada camada e a normalização final, cada uma com
+1.536 parâmetros.
+
+\begin{table}[htb]
+\centering
+\caption{Distribuição dos parâmetros do GPT-2 \textit{small} entre os componentes.}
+\label{tab:distribuicao_parametros}
+\small
+\begin{tabular}{p{5.3cm} p{4.5cm} r r}
+\hline
+\textbf{Componente} & \textbf{Dimensões das matrizes} & \textbf{Parâmetros} & \textbf{\% do total} \\
+\hline
+\textit{Embedding} de \textit{token} & $50.257 \times 768$ & 38.597.376 & 31,02 \\
+\textit{Embedding} posicional & $1.024 \times 768$ & 786.432 & 0,63 \\
+Atenção multi-cabeça (12 camadas) & $768 \times 2.304$ e $768 \times 768$, em cada camada & 28.348.416 & 22,78 \\
+MLP (12 camadas) & $768 \times 3.072$ e $3.072 \times 768$, em cada camada & 56.669.184 & 45,54 \\
+Normalizações de camada (25) & $2 \times 768$ em cada uma & 38.400 & 0,03 \\
+Cabeça de linguagem & compartilha a matriz do \textit{embedding} de \textit{token} & 0 & 0,00 \\
+\addlinespace
+Total & & 124.439.808 & 100,00 \\
+\hline
+\end{tabular}
+\fonte{Elaboração própria.}
+\end{table}
+
+As 12 camadas concentram 68,3\% dos parâmetros do modelo. Dentro delas, o MLP reúne o dobro dos
+parâmetros da atenção, 45,5\% contra 22,8\% do total, porque a sua dimensão intermediária é
+quatro vezes a dimensão do modelo. Os \textit{embeddings} reúnem 31,6\%, quase todos no
+\textit{embedding} de \textit{token}, cujo tamanho é determinado pelo vocabulário. As
+normalizações de camada, por sua vez, somam menos de 0,1\%. Essa distribuição é retomada na
+Metodologia, na definição dos parâmetros que as estratégias de poda podem remover.

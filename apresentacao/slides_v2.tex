@@ -1,0 +1,219 @@
+% !TeX program = pdflatex
+% =============================================================================
+% Apresentação do TCC, segunda versão (slides_v2) — arquivo raiz
+%
+% Feita em 22/11/2026, a pedido do Enzo, com os pontos que ele listou
+% (INSTRUCOES.md, seção 9). É independente de slides.tex: os blocos ficam em
+% blocos_v2/, e o preâmbulo foi copiado de slides.tex (mesmo visual).
+% Limite: 25 slides no total (20 a 30 minutos); o limite é teto, não meta.
+%
+% Números: todos saem de codigo/resultados/*.csv, pelos mesmos valores das tabelas
+% de escrita/06_capitulo/tabelas/. Não digitar número que não esteja lá.
+%
+% Compilar:  cd apresentacao && pdflatex slides_v2.tex && pdflatex slides_v2.tex
+% =============================================================================
+\RequirePackage{fix-cm}
+\documentclass[aspectratio=169,11pt,t]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[sfdefault,lining]{FiraSans}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}   % setas dos diagramas
+\usetikzlibrary{matrix}        % matrizes de pesos (poda por magnitude)
+\usetikzlibrary{fit}           % caixas das fases da análise de sensibilidade
+
+% ----------------------------------------------------------------------------
+% Cores
+% Um único destaque (azul) e tons de cinza para o que serve de comparação.
+% Nos gráficos: azul = o resultado em destaque no slide (poda estruturada no
+% slide de energia; esquema de poda com análise de sensibilidade nos demais);
+% cinza = o termo de comparação. As séries em cinza diferem também pelo marcador.
+% ----------------------------------------------------------------------------
+\definecolor{tinta}{HTML}{0B0B0B}       % texto principal
+\definecolor{tintaSec}{HTML}{52514E}    % texto secundário
+\definecolor{tintaMuda}{HTML}{898781}   % notas, eixos
+\definecolor{grade}{HTML}{E1E0D9}       % linhas de grade
+\definecolor{eixo}{HTML}{C3C2B7}        % linha de base dos gráficos
+\definecolor{destaque}{HTML}{2A78D6}    % azul: série em destaque
+\definecolor{contextoA}{HTML}{52514E}   % cinza escuro: comparação 1
+\definecolor{contextoB}{HTML}{898781}   % cinza médio: comparação 2
+
+% ----------------------------------------------------------------------------
+% Aparência dos slides
+% ----------------------------------------------------------------------------
+\usetheme{default}
+\beamertemplatenavigationsymbolsempty
+\setbeamersize{text margin left=9mm, text margin right=9mm}
+
+\setbeamercolor{normal text}{fg=tinta, bg=white}
+\setbeamercolor{structure}{fg=destaque}
+\setbeamercolor{frametitle}{fg=tinta}
+\setbeamercolor{framesubtitle}{fg=destaque}
+\setbeamerfont{frametitle}{size=\fontsize{14}{17}\selectfont, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\fontsize{8.5}{10}\selectfont, series=\bfseries}
+
+% Título do slide: uma linha pequena de localização (\framesubtitle) acima da
+% afirmação que o slide sustenta (\frametitle).
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\vskip4.5mm%
+  \begin{beamercolorbox}[wd=\paperwidth, leftskip=9mm]{frametitle}%
+    \begin{minipage}[t]{\dimexpr\paperwidth-18mm\relax}\raggedright
+    \ifx\insertframesubtitle\@empty\else%
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+       \insertframesubtitle\par}\vskip1mm%
+    \fi%
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+     \insertframetitle\par}%
+    \end{minipage}%
+  \end{beamercolorbox}%
+  \vskip-3.5mm%
+}
+\makeatother
+
+% Rodapé: só o número do slide.
+\setbeamertemplate{footline}{%
+  \hfill{\fontsize{8}{10}\selectfont\color{tintaMuda}\insertframenumber}%
+  \hspace*{9mm}\vskip4mm}
+
+\setbeamertemplate{itemize item}{\raisebox{0.3ex}{\color{destaque}\rule{0.9ex}{0.9ex}}}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setlength{\leftmargini}{1.2em}
+
+% ----------------------------------------------------------------------------
+% Macros de conteúdo
+% ----------------------------------------------------------------------------
+% \numero{valor}{o que ele mede}: número em destaque com a explicação abaixo.
+% \numerotexto: o mesmo, quando o destaque é uma expressão e não um número.
+\newcommand{\numerobase}[3]{%
+  \par\noindent
+  {\color{destaque}\vrule width 1mm}\hspace{2.5mm}%
+  \begin{minipage}[c]{\dimexpr\linewidth-3.5mm\relax}
+    \raggedright
+    {#1\bfseries\boldmath #2\par}\vspace{1mm}
+    {\fontsize{8.5}{10.5}\selectfont\color{tintaSec}#3\par}
+  \end{minipage}\par}
+\newcommand{\numero}[2]{\numerobase{\fontsize{19}{21}\selectfont}{#1}{#2}}
+\newcommand{\numerotexto}[2]{\numerobase{\fontsize{13}{15}\selectfont}{#1}{#2}}
+
+% \nota{texto}: condições de leitura do gráfico, em letra pequena.
+\newcommand{\nota}[1]{{\par\fontsize{7}{8.6}\selectfont\color{tintaMuda}\raggedright #1\par}}
+
+% \mensagem{texto}: frase de fechamento do slide, ancorada no rodapé por um fio.
+\newcommand{\mensagem}[1]{{\par\noindent{\color{grade}\rule{\linewidth}{0.5pt}}\par\vspace{0.8mm}%
+  \fontsize{9.5}{12}\selectfont\raggedright #1\par}}
+
+\newcommand{\ppl}{\textit{perplexity}}
+\newcommand{\ft}{\textit{fine-tuning}}
+\newcommand{\vezes}{\texttimes}
+\newcommand{\menos}{\textminus}
+% \bet{1,0}: "beta = 1,0" com os algarismos na fonte do texto, não na do modo matemático.
+\newcommand{\bet}[1]{$\beta$\,=\,#1}
+
+% ----------------------------------------------------------------------------
+% Estilo dos gráficos (pgfplots)
+% ----------------------------------------------------------------------------
+\pgfplotsset{
+  /pgf/number format/use comma,
+  /pgf/number format/1000 sep={.},
+  grafico/.style={
+    scale only axis,
+    axis x line*=bottom,
+    axis y line*=left,
+    x axis line style={eixo, line width=0.6pt},
+    y axis line style={draw=none},
+    tick align=outside,
+    x tick style={eixo, line width=0.6pt},
+    y tick style={draw=none},
+    major tick length=2pt,
+    ticklabel style={font=\fontsize{7}{8}\selectfont, text=tintaSec},
+    label style={font=\fontsize{7}{8}\selectfont, text=tintaSec},
+    ymajorgrids,
+    major grid style={grade, line width=0.4pt},
+    clip=false,
+    legend cell align=left,
+    legend style={draw=none, fill=none, font=\fontsize{7}{8}\selectfont,
+                  text=tintaSec, row sep=1pt, inner sep=0pt},
+  },
+  serieDestaque/.style={destaque, line width=1.3pt, mark=*, mark size=2pt,
+    mark options={solid, fill=destaque, draw=white, line width=0.7pt}},
+  serieContextoA/.style={contextoA, line width=1pt, mark=square*, mark size=1.8pt,
+    mark options={solid, fill=contextoA, draw=white, line width=0.7pt}},
+  serieContextoB/.style={contextoB, line width=1pt, mark=triangle*, mark size=2.4pt,
+    mark options={solid, fill=contextoB, draw=white, line width=0.7pt}},
+}
+% rótulo de valor dentro dos gráficos
+\tikzset{rotulo/.style={font=\fontsize{7}{8}\selectfont, text=tinta, inner sep=1.5pt},
+         rotuloSec/.style={font=\fontsize{7}{8}\selectfont, text=tintaSec, inner sep=1.5pt}}
+
+% ----------------------------------------------------------------------------
+% Macros compartilhadas pelos blocos (antes no bloco de Metodologia; vieram para
+% cá porque os blocos de Introdução e Fundamentação, que vêm antes, também as usam)
+% ----------------------------------------------------------------------------
+% Rótulo pequeno em azul acima de um bloco de texto.
+\newcommand{\rotuloMet}[1]{{\fontsize{8}{9.5}\selectfont\color{destaque}\textbf{#1}\par}\vspace{1.2mm}}
+
+% Linha de tabela em destaque (candidato escolhido, este trabalho): azul e negrito.
+% \leavevmode: sem ele, \color no início de uma célula p{} abre uma linha em branco.
+\newcommand{\escolhido}[1]{{\leavevmode\color{destaque}\bfseries #1}}
+% Linha de tabela de candidato excluído ou termo de comparação: cinza.
+\newcommand{\excluido}[1]{{\leavevmode\color{tintaSec}#1}}
+
+% Legenda de gráfico de barras com um quadrado por série. Fica fora do frame,
+% onde o "#1" não precisa ser duplicado.
+\pgfplotsset{legendaQuadrado/.style={
+  legend image code/.code={\fill[#1] (0mm,-0.9mm) rectangle (1.8mm,0.9mm);}}}
+
+% Diagramas: caixa neutra (cinza) e caixa em destaque (azul), setas e anotações.
+\tikzset{
+  caixaMet/.style={rectangle, rounded corners=1.5pt, draw=eixo, line width=0.6pt,
+    fill=white, align=flush left, inner sep=1.6mm, text=tinta,
+    font=\fontsize{8}{9.8}\selectfont},
+  caixaMetDest/.style={caixaMet, draw=destaque, line width=0.9pt, fill=destaque!7},
+  setaMet/.style={-{Stealth[length=1.7mm, width=1.5mm]}, eixo, line width=0.8pt},
+  setaMetDest/.style={setaMet, destaque},
+  anotMet/.style={font=\fontsize{7}{8.6}\selectfont, text=tintaSec, align=flush left,
+    inner sep=0pt, anchor=north west},
+}
+
+% ----------------------------------------------------------------------------
+% Macros de pergunta e de passo. Em slides.tex ficavam nos blocos de Metodologia e
+% de Conclusões; aqui vêm para o preâmbulo porque mais de um bloco as usa.
+% ----------------------------------------------------------------------------
+% \perguntaMet{letra}{pergunta}{complemento}: pergunta em destaque.
+\newcommand{\perguntaMet}[3]{%
+  {\fontsize{8.5}{10.5}\selectfont\color{destaque}\textbf{Pergunta #1}\par}\vspace{0.8mm}
+  {\fontsize{9}{11.2}\selectfont\bfseries\raggedright #2\par}
+  \if\relax\detokenize{#3}\relax\else\vspace{1mm}
+  {\fontsize{8}{10}\selectfont\color{tintaSec}\raggedright #3\par}\fi}
+% \pergunta e \resposta: slide de Conclusões.
+\newcommand{\pergunta}[2]{%
+  {\fontsize{8.5}{10.5}\selectfont\color{destaque}\textbf{Pergunta #1}\par}\vspace{0.8mm}
+  {\fontsize{8}{10}\selectfont\color{tintaSec}\raggedright #2\par}\vspace{2mm}}
+\newcommand{\resposta}[1]{{\fontsize{10.5}{13}\selectfont\bfseries\raggedright #1\par}\vspace{2mm}}
+% Número de passo, em azul.
+\newcommand{\passoMet}[1]{{\leavevmode\color{destaque}\bfseries #1}}
+
+% =============================================================================
+\begin{document}
+
+% Ordem de apresentação (22 slides; INSTRUCOES.md, seção 9). A ordem segue a lista
+% do Enzo de 22/11/2026, com os acréscimos que ele aceitou.
+\input{blocos_v2/abertura}       % 1      capa
+\input{blocos_v2/contexto}       % 2      custos de treinamento e de inferência
+\input{blocos_v2/fundamentacao}  % 3-5    poda e granularidades; GPT-2; distribuição entre camadas
+\input{blocos_v2/problema}       % 6-7    problema de pesquisa e perguntas (A) e (B); objetivo
+\input{blocos_v2/estrategias}    % 8-10   poda por magnitude; poda por norma L1; diferenças
+\input{blocos_v2/sensibilidade}  % 11-12  análise de sensibilidade: a técnica; a regra
+\input{blocos_v2/finetuning}     % 13     papel do fine-tuning no trabalho
+\input{blocos_v2/resultados}     % 14-19
+\input{blocos_v2/conclusoes}     % 20
+\input{blocos_v2/encerramento}   % 21-22  contribuições e trabalhos futuros; encerramento
+
+\end{document}
