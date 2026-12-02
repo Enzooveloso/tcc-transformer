@@ -6,6 +6,23 @@
 % "camada", "cabeça de atenção" e "neurônio" ficam abstratos nos slides seguintes.
 % As matrizes de cada método ficam para os slides 8 a 10 (estrategias.tex); aqui a
 % poda é mostrada no nível do conceito, sobre uma rede pequena.
+%
+% AJUSTE (28/11/2026) — revisão pelo PDF atual, a pedido do Enzo: "da fundamentação, eu
+% quero apresentar só o que é realmente indispensável, coisas que, se não forem faladas,
+% os ouvintes nem irão entender" (exemplo dele: não falar de backpropagation). Critério:
+% um conceito entra só se um slide seguinte não for compreensível sem ele.
+% Ficam os três slides: a poda e a granularidade (slides de estratégias e pergunta A);
+% camada, cabeça de atenção e neurônio do MLP no GPT-2 (poda estruturada, perfil por
+% camada, taxas por camada); taxa de poda, esquema de poda e tolerância (pergunta B e
+% todos os resultados). Da Fundamentação ficam de fora: redes neurais, função de
+% ativação e aprendizado profundo; treinamento, gradiente, backpropagation,
+% hiperparâmetros, partições, épocas e lotes; o problema das redes recorrentes, o cálculo
+% da atenção, a estrutura interna do bloco (normalizações, conexões residuais),
+% embeddings e a história dos LLMs; a seção de consumo energético (fica uma frase no
+% slide da poda); quantização e destilação; a poda por magnitude (slides 8 a 10); a
+% analogia da empresa e o Optimal Brain Damage. Pré-treinamento e pós-treinamento não
+% ganham slide: "modelo pré-treinado" se explica sozinho, e o fine-tuning tem slide
+% próprio.
 % =============================================================================
 
 % -----------------------------------------------------------------------------
@@ -47,14 +64,22 @@
     \foreach \k in {1,2} \node[neu] at (c\k) {};
   \end{scope}}
 
+% AJUSTE (28/11/2026) — sai a lista das técnicas de compressão (quantização e
+% destilação não são usadas em nenhum slide seguinte), e entra a frase que liga
+% parâmetros a custo, da Introdução (duas operações por parâmetro, Kaplan2020; leitura
+% da memória, Han2015), sem a qual não se entende por que remover parâmetros reduz a
+% energia. "Modelo já treinado" passa a "modelo pré-treinado". Texto anterior: "Entre
+% as técnicas de compressão (quantização, destilação de conhecimento e poda), a poda
+% remove parâmetros de um modelo já treinado. A granularidade define o que sai."
 \begin{frame}
-\framesubtitle{Fundamentação · Compressão de modelos por poda}
+\framesubtitle{Poda neural}
 \frametitle{A poda remove os parâmetros que menos contribuem}
 \vspace{1mm}
 {\fontsize{8.5}{10.8}\selectfont\raggedright
-Entre as técnicas de compressão (quantização, destilação de conhecimento e poda), a poda
-remove parâmetros de um modelo já treinado. A \textbf{granularidade} define o que sai.\par}
-\vspace{3mm}
+A cada inferência, cada parâmetro exige operações aritméticas e uma leitura da memória. A
+poda remove de um modelo pré-treinado os parâmetros que menos contribuem para a sua saída,
+e a \textbf{granularidade} define o que sai.\par}
+\vspace{2mm}
 \begin{tikzpicture}[x=1mm, y=1mm,
   neu/.style={circle, draw=tintaSec, line width=0.6pt, fill=white, minimum size=3.6mm,
     inner sep=0pt},
@@ -86,8 +111,6 @@ remove parâmetros de um modelo já treinado. A \textbf{granularidade} define o 
 \vspace{1mm}
 \nota{Rede ilustrativa, adaptada de Han \textit{et al.} (2015).}
 \vfill
-\mensagem{Na poda não estruturada, a rede conserva a forma; na estruturada, ela fica
-menor.}
 \end{frame}
 
 % -----------------------------------------------------------------------------
@@ -100,7 +123,7 @@ menor.}
 % A nota de avaliação é o mínimo para ler os resultados (perplexity, energia).
 % -----------------------------------------------------------------------------
 \begin{frame}
-\framesubtitle{Fundamentação · O modelo GPT-2}
+\framesubtitle{O modelo GPT-2}
 \frametitle{No GPT-2, a poda atua dentro das 12 camadas}
 \vspace{1.5mm}
 \begin{tikzpicture}[x=1mm, y=1mm,
@@ -135,7 +158,7 @@ menor.}
   % ampliação de uma camada
   \draw[eixo, line width=0.5pt] (c5.south west) -- (30,-12);
   \draw[eixo, line width=0.5pt] (c5.south east) -- (114,-12);
-  \draw[eixo, line width=0.7pt, rounded corners=2pt, fill=white] (8,-12) rectangle (134,-32);
+  \draw[eixo, line width=0.7pt, rounded corners=2pt, fill=white] (8,-12) rectangle (134,-34.5);
   \node[anchor=west, fill=white, inner xsep=1.2mm, inner ysep=0pt,
         font=\fontsize{7.5}{9}\selectfont\bfseries, text=destaque] at (11,-12) {camada $\ell$};
 
@@ -145,9 +168,14 @@ menor.}
     \ifnum\i=3 \node[cabecaFora] at ({13.7+\i*4.5},-22.2) {};
     \else\ifnum\i=8 \node[cabecaFora] at ({13.7+\i*4.5},-22.2) {};
     \else \node[cabeca] at ({13.7+\i*4.5},-22.2) {};\fi\fi}
+  % AJUSTE (28/11/2026): atenção causal, como na Fundamentação ("informação dos tokens
+  % anteriores"; orientador, 25/11/2026). Texto anterior: "cada token consulta os demais
+  % tokens da sequência".
+  % AJUSTE (29/11/2026): pesos de uma cabeça, a pedido do Enzo (192 colunas de
+  % attn.c_attn e 64 linhas de attn.c_proj, de 768 pesos cada: 196.608).
   \node[anotMet, text width=56mm] at (12,-25.5)
-    {\textbf{12 cabeças}: cada \textit{token} consulta os demais \textit{tokens} da
-     sequência.};
+    {\textbf{12 cabeças}, de 196.608 pesos cada: cada \textit{token} recebe informação
+     dos \textit{tokens} anteriores.};
 
   % MLP
   \node[rotg, anchor=north west] at (76,-15.5) {MLP (perceptron multicamadas)};
@@ -160,17 +188,21 @@ menor.}
   \node[font=\fontsize{7}{8}\selectfont, text=tintaSec, anchor=east, inner sep=0pt] (out) at (131,-22.2) {768};
   \draw[setaMet, line width=0.6pt] ([xshift=0.8mm]in.east) -- (85.6,-22.2);
   \draw[setaMet, line width=0.6pt] (126.2,-22.2) -- ([xshift=-0.8mm]out.west);
+  % AJUSTE (29/11/2026): pesos de um neurônio, a pedido do Enzo (uma coluna de mlp.c_fc
+  % e uma linha de mlp.c_proj, de 768 pesos cada: 1.536).
   \node[anotMet, text width=55mm] at (76,-25.5)
-    {\textbf{3.072 neurônios}: refinam a representação de cada \textit{token}
-     isoladamente.};
+    {\textbf{3.072 neurônios}, de 1.536 pesos cada: transformam a representação de cada
+     \textit{token} individualmente.};
 \end{tikzpicture}
 \vspace{0.5mm}
 \nota{GPT-2 \textit{small} (Radford \textit{et al.}, 2019), 124 milhões de parâmetros;
-tracejado: estruturas removidas inteiras. Avaliação: \ppl{} no WikiText-2 (quanto menor,
-melhor; modelo base: 25,17); energia medida pela CodeCarbon na GPU Tesla T4.}
+tracejado: estruturas removidas inteiras.}
 \vfill
-\mensagem{Podáveis: as projeções da atenção e do MLP das 12 camadas, 68,3\% dos
-parâmetros.}
+% AJUSTE (29/11/2026): quantidade de parâmetros podáveis, a pedido do Enzo (84.934.656,
+% "cerca de 85 milhões" na Metodologia). Texto anterior: "Podáveis: as projeções da atenção
+% e do MLP das 12 camadas, 68,3\% dos parâmetros."
+\mensagem{Podáveis: as projeções da atenção e do MLP das 12 camadas, cerca de 85 milhões de
+parâmetros, 68,3\% do total.}
 \end{frame}
 
 % -----------------------------------------------------------------------------
@@ -183,7 +215,7 @@ parâmetros.}
 % Os dois primeiros esquemas são os "tradicionais" da pergunta (B).
 % -----------------------------------------------------------------------------
 \begin{frame}
-\framesubtitle{Fundamentação · Distribuição da poda entre as camadas}
+\framesubtitle{Distribuição da poda entre as camadas}
 \frametitle{A mesma taxa de poda admite esquemas de poda diferentes}
 \vspace{2mm}
 \begin{columns}[T,onlytextwidth]
@@ -219,8 +251,7 @@ parâmetros.}
   \end{scope}
 \end{tikzpicture}
 \vspace{2mm}
-\nota{Seis camadas de mesmo tamanho, taxa de poda de 30\% (tracejado); nos dois
-esquemas, a média das taxas por camada é 30\%.}
+
 \end{column}
 \begin{column}{0.47\textwidth}
 \setbeamerfont{itemize/enumerate body}{size=\fontsize{8.5}{10.4}\selectfont}
@@ -232,13 +263,15 @@ esquemas, a média das taxas por camada é 30\%.}
         à \textbf{tolerância} à remoção.
 \end{itemize}
 \vspace{2mm}
+% AJUSTE (28/11/2026): "tradicional" passa a "convencional", termo da Introdução atual
+% ("esquemas de poda convencionais").
 \rotuloMet{Esquemas de poda comparados}
 \begin{itemize}
   \setlength{\itemsep}{0.6mm}
-  \item \textbf{Uniforme} (tradicional): a mesma taxa em todas as camadas.
-  \item \textbf{Não uniforme} (tradicional): uma única ordenação de todo o modelo define
+  \item \textbf{Uniforme} : a mesma taxa em todas as camadas.
+  \item \textbf{Não uniforme} : uma única ordenação de todo o modelo define
         as taxas.
-  \item \textbf{Com análise de sensibilidade} (proposto): a degradação medida ao podar
+  \item \textbf{Com análise de sensibilidade} : a degradação medida ao podar
         cada camada define a sua taxa.
 \end{itemize}
 \end{column}

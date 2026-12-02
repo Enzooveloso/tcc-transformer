@@ -2,37 +2,72 @@
 % =============================================================================
 % Problematização — um slide (2). Copiado de blocos/introducao.tex em 22/11/2026
 % (ponto 1 da lista do Enzo: altos custos de treinamento e de inferência).
-% Fonte: escrita/01_capitulo/introducao.tex, dois primeiros parágrafos. Números
-% conferidos nas fontes pelo texto da Introdução em 14/11/2026: Schwartz2020 (resumo),
-% Luccioni2022 (Tabela 1 e Seção 4.4), Patterson2021 (Seção 2).
 % Strubell2019 (CO2 de um automóvel) fica de fora: o trabalho mede energia, e as
 % emissões só foram registradas (decisão do Enzo, 04/11/2026).
-% A mensagem deixa claro que o trabalho atua na inferência, não no treinamento.
+% A mensagem deixa claro que o trabalho atua na inferência, não no pré-treinamento.
+%
+% AJUSTE (28/11/2026) — a pedido do Enzo, o slide passa a seguir a Introdução atual
+% (contextualização de cinco parágrafos, revista em 28/11/2026). Entram o dado mundial
+% da IEA2026, que abre o capítulo, o pré-treinamento do GPT-3 (Patterson2021) e a
+% inferência do ChatGPT (deVries2023), que supera esse pré-treinamento em pouco mais de
+% dois dias; a avaliação da IEA2026 sobre o deslocamento para a inferência vira nota.
+% Saem os "80% a 90%" de Patterson2021, que a Introdução retirou por desatualizados, e,
+% para o slide não acumular exemplos (pedido do Enzo para a Introdução), o 300.000 vezes
+% de Schwartz2020 e o caso do BLOOM. "Treinamento" passa a "pré-treinamento"
+% (terminologia do orientador, 28/11/2026). A citação de deVries2023 segue o PDF da
+% monografia, "Vries (2023)". Texto anterior: os números 300.000 vezes, 433.196 kWh,
+% 80% a 90% e 914 kWh, com a mensagem "[...] na inferência de um modelo já treinado,
+% por meio da poda neural."
+%
+% AJUSTE (29/11/2026) — a pedido do Enzo: "não fica parecendo que é algo alarmante, já que
+% 1,5% parece ser um número pequeno [...] até um comparativo, por exemplo". O cenário mundial
+% passa a três números, sem percentuais da demanda mundial: o consumo de 2025 comparado ao do
+% Brasil, a previsão para 2030 e o crescimento de 50% dos centros de dados voltados à IA em um
+% só ano (IEA2026, resumo executivo, já citado na Introdução). Brasil: EPE, Resenha Mensal do
+% Mercado de Energia Elétrica, ano XIX, n. 220, jan. 2026, lida no PDF em 29/11/2026: "O
+% consumo nacional acumulado nos últimos 12 meses foi de 562.659 GWh" (tabela síntese: 2025,
+% até dezembro). Contas: 485 / 562,659 = 0,862 (86%); 950 / 562,659 = 1,69 (1,7 vez). A EPE
+% não é citada na monografia. Texto anterior: "\rotuloMet{Cenário mundial} \numero{485 TWh}
+% {consumidos pelos centros de dados em 2025, pouco mais de 1,5\% da demanda mundial de
+% eletricidade; cerca de 950 TWh, 3\% da demanda, previstos para 2030 (International Energy
+% Agency, 2026).}"; nota: "O consumo de energia relacionado à IA já se deslocou do
+% pré-treinamento para a inferência (International Energy Agency, 2026)."
 % =============================================================================
 
 \begin{frame}
-\framesubtitle{Introdução · Problematização}
+\framesubtitle{Problematização}
 \frametitle{A energia de um LLM é gasta de novo a cada requisição}
-\vspace{1.5mm}
+\vspace{1mm}
+\rotuloMet{Cenário mundial: o consumo de eletricidade dos centros de dados}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.46\textwidth}
-\rotuloMet{Treinamento: um gasto concentrado}
-\numero{300.000\vezes}{foi o aumento da computação utilizada nas pesquisas de
-aprendizado profundo entre 2012 e 2018 (Schwartz \textit{et al.}, 2020).}
-\vspace{3mm}
-\numero{433.196 kWh}{no treinamento final do BLOOM, LLM com 176 bilhões de parâmetros
-(Luccioni, Viguier e Ligozat, 2022).}
+\begin{column}{0.31\textwidth}
+\numero{485 TWh}{em 2025: 86\% do consumo do Brasil inteiro.}
 \end{column}
-\begin{column}{0.46\textwidth}
-\rotuloMet{Inferência: um gasto a cada requisição}
-\numero{80\% a 90\%}{da carga de trabalho de aprendizado de máquina corresponde à
-inferência, segundo estimativas de empresas do setor (Patterson \textit{et al.}, 2021).}
-\vspace{3mm}
-\numero{914 kWh}{em cerca de 18 dias de inferência do BLOOM, com 230.768 requisições
-atendidas (Luccioni, Viguier e Ligozat, 2022).}
+\begin{column}{0.31\textwidth}
+\numero{950 TWh}{previstos para 2030: 1,7 vez o consumo do Brasil em 2025.}
+\end{column}
+\begin{column}{0.31\textwidth}
+\numero{+50\%}{em 2025, nos centros de dados voltados à IA.}
 \end{column}
 \end{columns}
+\vspace{3.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\rotuloMet{Pré-treinamento: realizado uma vez por modelo}
+\numero{1.287 MWh}{no pré-treinamento do GPT-3, LLM com 175 bilhões de parâmetros
+(Patterson \textit{et al.}, 2021).}
+\end{column}
+\begin{column}{0.47\textwidth}
+\rotuloMet{Inferência: repetida a cada requisição}
+\numero{564 MWh/dia}{estimados para a inferência do ChatGPT: em pouco mais de dois dias,
+superam todo o pré-treinamento do GPT-3 (Vries, 2023).}
+\end{column}
+\end{columns}
+\vspace{1.5mm}
+\nota{Centros de dados: International Energy Agency (2026). Brasil: 562.659 GWh em 2025
+(Empresa de Pesquisa Energética, 2026). O consumo de energia relacionado à IA já se deslocou
+do pré-treinamento para a inferência (International Energy Agency, 2026).}
 \vfill
-\mensagem{Este trabalho trata da redução do consumo de energia na inferência de um modelo
-já treinado, por meio da poda neural.}
+\mensagem{Este trabalho trata da redução do consumo de energia na inferência de modelos já
+pré-treinados, por meio da poda neural.}
 \end{frame}

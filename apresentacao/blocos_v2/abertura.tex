@@ -21,9 +21,8 @@
     }
     \draw[eixo, line width=0.6pt] (-49mm,0) -- (0mm,0);
     \draw[contextoA, dashed, line width=0.6pt] (-49mm,17mm) -- (0mm,17mm);
-    \node[anchor=north east, font=\fontsize{6.5}{8}\selectfont, text=tintaMuda,
-          align=right, inner sep=0pt] at (0mm,-1.8mm)
-      {taxas de poda das 12 camadas definidas pela\\análise de sensibilidade (média: 50\%)};
+    % AJUSTE (01/12/2026): a legenda do gráfico foi retirada, mas o \node ficou sem texto e
+    % gerava o erro "A node must have a (possibly empty) label text"; o \node saiu inteiro.
   \end{scope}
 \end{tikzpicture}\par
 \vspace*{2mm}

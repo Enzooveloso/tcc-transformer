@@ -8,6 +8,11 @@
 % Conclusões; trabalhos futuros, na mesma ordem das limitações).
 % Os trabalhos futuros escolhidos são os que ampliam o alcance do resultado; cada um
 % decorre de uma limitação, detalhada no material de apoio (material_apoio.tex).
+% AJUSTE (28/11/2026) — terminologia da monografia revista em 28/11/2026 (orientador e
+% Enzo): "retreinamento" passa a "pós-treinamento", "qualidade" a "desempenho
+% preditivo", "regra explícita" e "tradicionais" saem (a proposta é o esquema de poda
+% com análise de sensibilidade; os outros dois são os esquemas convencionais), e
+% "treinar" solto passa a "pré-treinar". Regra em escrita/ESTILO.md, seção 4.
 % =============================================================================
 
 % -----------------------------------------------------------------------------
@@ -30,7 +35,7 @@
   \item A \textbf{medição do consumo de energia} das duas estratégias sob o mesmo
         protocolo.
   \item A \textbf{delimitação da utilidade} da análise de sensibilidade em função do
-        retreinamento.
+        pós-treinamento.
 \end{itemize}
 \end{column}
 \begin{column}{0.47\textwidth}
@@ -44,14 +49,14 @@
         que usam dados no critério de poda.
   \item Medir o perfil na partição de validação e em grupos de camadas podadas em
         conjunto.
-  \item Retreinar por mais épocas e com mais sementes; avaliar o regime iterativo e a
+  \item Pós-treinar por mais épocas e com mais sementes; avaliar o regime iterativo e a
         destilação de conhecimento.
 \end{itemize}
 \end{column}
 \end{columns}
 \vfill
-\mensagem{O ganho da análise é maior sem retreinamento (3,3\vezes{} a 30\%) do que após o
-\ft{} (1,87\vezes): ela é indicada quando o retreinamento é indisponível ou limitado.}
+\mensagem{O ganho da análise é maior sem pós-treinamento (3,3\vezes{} a 30\%) do que após o
+\ft{} (1,87\vezes): ela é indicada quando o pós-treinamento é indisponível ou limitado.}
 \end{frame}
 
 % -----------------------------------------------------------------------------

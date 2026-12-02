@@ -3,17 +3,28 @@
 % Conclusões — um slide (20). Copiado de blocos/conclusoes.tex em 22/11/2026, com as
 % perguntas (A) e (B) na redação atual da Introdução (a mesma do slide 6). Cada número
 % leva a taxa de poda em que vale. \pergunta e \resposta estão em slides_v2.tex.
+% AJUSTE (28/11/2026) — as perguntas passam à redação atual da Introdução, a mesma do
+% slide 6 (problema.tex). Textos anteriores: "(A) Em que medida a redução teórica de
+% parâmetros se converte em redução real de tempo de inferência e de consumo de energia,
+% e como essa conversão depende da granularidade da poda?" e "(B) Um esquema de poda
+% definido por uma regra explícita melhora o compromisso entre compressão e qualidade em
+% relação aos esquemas de poda tradicionais?". As respostas não mudam.
+% AJUSTE (28/11/2026) — terminologia da monografia revista em 28/11/2026 (orientador e
+% Enzo): "retreinamento" passa a "pós-treinamento", "qualidade" a "desempenho
+% preditivo", "regra explícita" e "tradicionais" saem (a proposta é o esquema de poda
+% com análise de sensibilidade; os outros dois são os esquemas convencionais), e
+% "treinar" solto passa a "pré-treinar". Regra em escrita/ESTILO.md, seção 4.
 % =============================================================================
 \begin{frame}
 \framesubtitle{Conclusões}
 \frametitle{A poda estruturada reduz a energia, e a análise de sensibilidade reduz
-a perda de qualidade}
+a perda de desempenho preditivo}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.48\textwidth}
-\pergunta{A}{Em que medida a redução teórica de parâmetros se converte em redução real de
-tempo de inferência e de consumo de energia, e como essa conversão depende da
-granularidade da poda?}
+\pergunta{A}{Em que medida a redução do número de parâmetros obtida pela poda não
+estruturada e pela poda estruturada se converte em redução do tempo de inferência e do
+consumo de energia?}
 \resposta{Só quando a poda remove estruturas.}
 \setbeamerfont{itemize/enumerate body}{size=\fontsize{9.5}{11.6}\selectfont}
 \begin{itemize}
@@ -25,8 +36,9 @@ granularidade da poda?}
 \end{itemize}
 \end{column}
 \begin{column}{0.48\textwidth}
-\pergunta{B}{Um esquema de poda definido por uma regra explícita melhora o compromisso
-entre compressão e qualidade em relação aos esquemas de poda tradicionais?}
+\pergunta{B}{Para uma mesma taxa de poda, um esquema de poda definido a partir da análise
+de sensibilidade por camada reduz a perda de desempenho preditivo em relação aos esquemas
+de poda convencionais?}
 \resposta{Sim, nas taxas de poda de 10\% a 50\%.}
 \setbeamerfont{itemize/enumerate body}{size=\fontsize{9.5}{11.6}\selectfont}
 \begin{itemize}

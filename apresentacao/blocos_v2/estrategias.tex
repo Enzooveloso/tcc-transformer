@@ -8,6 +8,11 @@
 % estruturada em azul, como no slide de energia.
 % O slide 10 também diz por que a magnitude não reduz energia (acréscimo aceito pelo
 % Enzo): é a diferença prática entre as duas e o que explica o resultado da pergunta A.
+% AJUSTE (28/11/2026) — terminologia da monografia revista em 28/11/2026 (orientador e
+% Enzo): "retreinamento" passa a "pós-treinamento", "qualidade" a "desempenho
+% preditivo", "regra explícita" e "tradicionais" saem (a proposta é o esquema de poda
+% com análise de sensibilidade; os outros dois são os esquemas convencionais), e
+% "treinar" solto passa a "pré-treinar". Regra em escrita/ESTILO.md, seção 4.
 % =============================================================================
 
 % -----------------------------------------------------------------------------
@@ -18,7 +23,7 @@
 % limiar 0,15, oito pesos anulados.
 % -----------------------------------------------------------------------------
 \begin{frame}
-\framesubtitle{Estratégias de poda · Poda por magnitude (não estruturada)}
+\framesubtitle{Poda por magnitude (não estruturada)}
 \frametitle{A poda por magnitude anula os pesos de menor $|w|$}
 \vspace{3.5mm}
 \begin{tikzpicture}[x=1mm, y=1mm,
@@ -90,8 +95,6 @@
 \end{column}
 \end{columns}}
 \vspace{2mm}
-\nota{Critério de Han \textit{et al.} (2015): pesos próximos de zero contribuem pouco para a
-saída. Matriz hipotética, a 50\%.}
 \vfill
 \mensagem{A matriz conserva as dimensões: a GPU multiplica também os zeros, e o custo não
 diminui.}
@@ -102,9 +105,12 @@ diminui.}
 % Figura fig:metodo_l1. A norma L1 de cada neurônio soma a coluna de c_fc, o viés de
 % c_fc e a linha de mlp.c_proj (prune_structured.py:mlp_importances). Camada hipotética
 % com seis neurônios, a 50%: saem os neurônios 2, 4 e 5 (normas 0,9, 1,2 e 0,7).
+% AJUSTE (30/11/2026): a pedido do Enzo, saem do slide os nomes do código (mlp.c_fc,
+% mlp.c_proj, attn.c_attn, attn.c_proj); ficam "pesos de entrada" (coluna: pesos que
+% chegam ao neurônio) e "pesos de saída" (linha: pesos que saem dele).
 % -----------------------------------------------------------------------------
 \begin{frame}
-\framesubtitle{Estratégias de poda · Poda por norma $L_1$ (estruturada)}
+\framesubtitle{Poda por norma $L_1$ (estruturada)}
 \frametitle{A poda por norma $L_1$ remove neurônios e cabeças inteiros}
 \vspace{4mm}
 \begin{tikzpicture}[x=1mm, y=1mm,
@@ -112,7 +118,7 @@ diminui.}
   celFora/.style={fill=white, draw=grade, line width=0.4pt},
   contorno/.style={draw=destaque, dashed, line width=0.7pt},
   num/.style={font=\fontsize{7}{8}\selectfont, text=tintaSec, inner sep=0pt},
-  nomeM/.style={font=\fontsize{7}{8}\selectfont\ttfamily, text=tinta, inner sep=0pt},
+  nomeM/.style={font=\fontsize{7}{8}\selectfont, text=tinta, inner sep=0pt},
   leg/.style={font=\fontsize{7.5}{9.2}\selectfont, text=tintaSec, inner sep=0pt,
     align=center, anchor=north},
 ]
@@ -128,7 +134,7 @@ diminui.}
       \fi}}
   \foreach \j in {2,4,5} \draw[contorno] ({(\j-1)*\s},0) rectangle ++(\s,{-4*\s});
   \foreach \j in {1,...,6} \node[num, anchor=south] at ({(\j-0.5)*\s},1) {\j};
-  \node[nomeM, anchor=south] at ({3*\s},6.5) {mlp.c\_fc};
+  \node[nomeM, anchor=south] at ({3*\s},6.5) {pesos de entrada};
   \foreach \j/\n in {1/{3,1},2/{0,9},3/{2,4},4/{1,2},5/{0,7},6/{2,8}}
     \node[num, anchor=north] at ({(\j-0.5)*\s},-17.5) {\n};
   \node[num, anchor=north east] at (-1,-17.5) {$L_1$:};
@@ -145,7 +151,7 @@ diminui.}
         \fi}}
     \foreach \r in {2,4,5} \draw[contorno] (0,{-(\r-1)*\s}) rectangle ++({4*\s},-\s);
     \foreach \r in {1,...,6} \node[num, anchor=east] at (-1.2,{-(\r-0.5)*\s}) {\r};
-    \node[nomeM, anchor=south] at ({2*\s},2.5) {mlp.c\_proj};
+    \node[nomeM, anchor=south] at ({2*\s},2.5) {pesos de saída};
   \end{scope}
 
   % ---------- seta ----------
@@ -158,7 +164,7 @@ diminui.}
     \foreach \j in {1,...,3} \foreach \r in {1,...,4}
       \filldraw[cel] ({(\j-1)*\s},{-(\r-1)*\s}) rectangle ++(\s,-\s);
     \foreach \j/\n in {1/1,2/3,3/6} \node[num, anchor=south] at ({(\j-0.5)*\s},1) {\n};
-    \node[nomeM, anchor=south] at ({1.5*\s},6.5) {mlp.c\_fc};
+    \node[nomeM, anchor=south] at ({1.5*\s},6.5) {pesos de entrada};
   \end{scope}
 
   % ---------- (b) depois: c_proj (3 x 4) ----------
@@ -166,7 +172,7 @@ diminui.}
     \foreach \j in {1,...,4} \foreach \r in {1,...,3}
       \filldraw[cel] ({(\j-1)*\s},{-(\r-1)*\s}) rectangle ++(\s,-\s);
     \foreach \r/\n in {1/1,2/3,3/6} \node[num, anchor=east] at (-1.2,{-(\r-0.5)*\s}) {\n};
-    \node[nomeM, anchor=south] at ({2*\s},8.5) {mlp.c\_proj};
+    \node[nomeM, anchor=south] at ({2*\s},8.5) {pesos de saída};
   \end{scope}
 
   % legendas
@@ -178,18 +184,17 @@ diminui.}
   % texto à direita da figura
   \node[anchor=north west, text width=27mm, align=flush left, inner sep=0pt,
         font=\fontsize{7.5}{9.4}\selectfont, text=tintaSec] at (115,4)
-    {Cada neurônio é uma \textbf{coluna} de \texttt{mlp.c\_fc} e uma \textbf{linha} de
-     \texttt{mlp.c\_proj}.\\[1.2mm]
-     \textbf{Norma $L_1$}: soma dos $|w|$ das duas fatias e do viés do neurônio.};
+    {Cada neurônio é uma \textbf{coluna} de entrada (os pesos que chegam a ele) e uma
+     \textbf{linha} de saída (os que saem dele).\\[1.2mm]
+     \textbf{Norma $L_1$}: soma dos $|w|$ da coluna, da linha e do viés do neurônio.};
 \end{tikzpicture}
 \vspace{1mm}
 
 {\fontsize{8.5}{10.6}\selectfont\raggedright
-\textbf{Cabeças de atenção}: o mesmo, com 192 colunas de \texttt{attn.c\_attn} e 64
-linhas de \texttt{attn.c\_proj} por cabeça.\par}
+\textbf{Cabeças de atenção}: o mesmo, com 192 colunas de entrada e 64 linhas de saída por
+cabeça.\par}
 \vspace{1mm}
-\nota{Camada hipotética, a 50\%. Adaptado de Li \textit{et al.} (2017), que podava filtros
-convolucionais.}
+\nota{Camada hipotética, a 50\%.}
 \vfill
 \mensagem{As matrizes ficam menores e densas: menos operações e menos memória na GPU.}
 \end{frame}
@@ -200,7 +205,7 @@ convolucionais.}
 % parâmetros a 90% do slide de energia (90% de 68,3%), igual nas duas estratégias.
 % -----------------------------------------------------------------------------
 \begin{frame}
-\framesubtitle{Estratégias de poda · Comparação}
+\framesubtitle{Comparação entre as estratégias de poda}
 \frametitle{As duas estratégias diferem no que sai do modelo}
 \vspace{2.5mm}
 {\fontsize{8.5}{10.4}\selectfont
@@ -211,10 +216,9 @@ convolucionais.}
 Categoria            & não estruturada               & estruturada \\
 Granularidade        & fina: cada peso               & grossa: cabeça de atenção ou neurônio do MLP \\
 Critério de poda     & $|w|$ de cada peso            & soma dos $|w|$ de cada estrutura \\
-O que sai            & pesos, anulados               & estruturas inteiras, removidas \\
-Matrizes após a poda & mesmas dimensões, com zeros   & menores e densas \\
-Custo de inferência  & inalterado em GPU convencional & \textbf{menos FLOPs, memória e tempo} \\
-Referência           & Han \textit{et al.} (2015)    & Li \textit{et al.} (2017) \\
+O que sai            & pesos anulados                & estruturas inteira removidas \\
+Matrizes após a poda & mesmo tamanho                 & menores e densas \\
+Custo de inferência  & inalterado                    & menos FLOPs, memória e tempo \\
 \bottomrule
 \end{tabular*}}
 \vspace{4mm}
@@ -225,7 +229,7 @@ poda.}
 \end{column}
 \begin{column}{0.48\textwidth}
 \numerotexto{Regime \textit{one-shot}}{Cada configuração parte do modelo base; a poda é
-aplicada uma vez, sem retreinamento.}
+aplicada uma vez, sem pós-treinamento.}
 \end{column}
 \end{columns}
 \vfill

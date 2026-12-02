@@ -60,6 +60,13 @@
 
 % Título do slide: uma linha pequena de localização (\framesubtitle) acima da
 % afirmação que o slide sustenta (\frametitle).
+% AJUSTE (01/12/2026) — a pedido do Enzo, a linha de localização perde o nome da parte
+% ("Introdução · Problematização" passa a "Problematização"), em todos os slides. Onde só
+% o que vinha depois do "·" ficaria vago, a linha passou a: "Comparação entre as
+% estratégias de poda" (antes "Estratégias de poda · Comparação"), "Análise de
+% sensibilidade por camada" (antes "... · A técnica"), "Fine-tuning de recuperação"
+% (antes "... · Papel no trabalho") e "Pergunta B após o fine-tuning" (antes
+% "Resultados · Fine-tuning de recuperação", para não repetir a do slide 13).
 \makeatletter
 \setbeamertemplate{frametitle}{%
   \nointerlineskip\vskip4.5mm%
@@ -212,8 +219,10 @@
 \input{blocos_v2/estrategias}    % 8-10   poda por magnitude; poda por norma L1; diferenças
 \input{blocos_v2/sensibilidade}  % 11-12  análise de sensibilidade: a técnica; a regra
 \input{blocos_v2/finetuning}     % 13     papel do fine-tuning no trabalho
-\input{blocos_v2/resultados}     % 14-19
-\input{blocos_v2/conclusoes}     % 20
-\input{blocos_v2/encerramento}   % 21-22  contribuições e trabalhos futuros; encerramento
+% OCULTOS (30/11/2026): a pedido do Enzo, a apresentação vai só até o slide 13 (fine-tuning),
+% para focar nessa parte. Os arquivos continuam intactos; descomentar as três linhas para voltar.
+% \input{blocos_v2/resultados}     % 14-19
+% \input{blocos_v2/conclusoes}     % 20
+% \input{blocos_v2/encerramento}   % 21-22  contribuições e trabalhos futuros; encerramento
 
 \end{document}

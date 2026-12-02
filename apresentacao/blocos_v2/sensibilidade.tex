@@ -6,6 +6,11 @@
 % redesenhada); S2 traz a regra passo a passo, com o exemplo numérico da Metodologia
 % (Tabela tab:exemplo_alocacao), e os parâmetros adotados.
 % O perfil medido e as taxas resultantes ficam nos Resultados (slides 15 e 16).
+% AJUSTE (28/11/2026) — terminologia da monografia revista em 28/11/2026 (orientador e
+% Enzo): "retreinamento" passa a "pós-treinamento", "qualidade" a "desempenho
+% preditivo", "regra explícita" e "tradicionais" saem (a proposta é o esquema de poda
+% com análise de sensibilidade; os outros dois são os esquemas convencionais), e
+% "treinar" solto passa a "pré-treinar". Regra em escrita/ESTILO.md, seção 4.
 % =============================================================================
 
 % -----------------------------------------------------------------------------
@@ -15,13 +20,16 @@
 % fig:fluxo_sensibilidade (fase 1 uma vez por estratégia; fase 2 a cada taxa de poda).
 % -----------------------------------------------------------------------------
 \begin{frame}
-\framesubtitle{Análise de sensibilidade por camada · A técnica}
+\framesubtitle{Análise de sensibilidade por camada}
 \frametitle{A sensibilidade mede o dano de podar uma camada sozinha}
 \vspace{1mm}
 {\fontsize{8.5}{10.8}\selectfont\raggedright
-A \textbf{sensibilidade de uma camada} é a degradação da \ppl{} quando ela, e somente ela,
-é podada. Diferente de $|w|$, propriedade dos pesos apenas correlacionada com a
-importância, a sensibilidade é medida no comportamento do modelo.\par}
+% AJUSTE (30/11/2026): a pedido do Enzo, que achou a frase quebrada. Antes: "Diferente
+% de |w|, propriedade dos pesos apenas correlacionada com a importância, a sensibilidade é
+% medida no comportamento do modelo."
+A \textbf{sensibilidade de uma camada} é a degradação da \ppl{} quando só ela é podada.
+O $|w|$ é apenas um indício da importância de um peso; a sensibilidade mede o efeito real
+da poda no modelo.\par}
 \vspace{4.5mm}
 \noindent
 \begin{tikzpicture}[x=1mm, y=1mm,
@@ -73,7 +81,7 @@ saem.}
 % Resultados, seção 6.4.
 % -----------------------------------------------------------------------------
 \begin{frame}
-\framesubtitle{Análise de sensibilidade por camada · A regra explícita}
+\framesubtitle{Definição do esquema de poda}
 \frametitle{A regra: taxa de cada camada proporcional à tolerância}
 \vspace{0.5mm}
 {\fontsize{8}{9.8}\selectfont
@@ -104,16 +112,16 @@ saem.}
 {\fontsize{8}{10}\selectfont\raggedright
 \textbf{Parâmetro de intensidade $\beta$}: as taxas seguem as tolerâncias elevadas a
 $\beta$. Com \bet{1,0}, na proporção exata; com \bet{0,5}, atenuadas; com \bet{0}, todas
-as camadas recebem a mesma taxa (verificação).\par}
+as camadas recebem a mesma taxa .\par}
 \end{column}
 \begin{column}{0.485\textwidth}
 {\fontsize{8}{10}\selectfont\raggedright
-\textbf{Taxa-sonda}: 50\%, repetida a 30\% para verificar a ordenação das camadas. Até
+\textbf{Taxa-sonda}: 50\%,  para verificar a ordenação das camadas. Até
 50\% de taxa de poda, nenhuma camada atinge o teto; por isso, os resumos usam as taxas
 de 10\% a 50\%.\par}
 \end{column}
 \end{columns}
 \vfill
 \mensagem{Como a média das taxas é a taxa de poda, o esquema remove a mesma quantidade de
-parâmetros que os esquemas tradicionais.}
+parâmetros que os esquemas convencionais.}
 \end{frame}

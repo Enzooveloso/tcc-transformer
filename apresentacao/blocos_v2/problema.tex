@@ -1,80 +1,109 @@
 % !TeX root = ../slides_v2.tex
 % =============================================================================
 % Problema de pesquisa e objetivo — dois slides (6 e 7). Feito em 22/11/2026.
-% Pontos 4, 5 e 6 da lista do Enzo. Os pontos 4 ("em que medida a poda reduz o consumo
-% de energia... e em que medida um esquema de poda...") e 5 (as perguntas A e B) foram
-% juntados num só slide, porque o ponto 4 é o problema de pesquisa que as perguntas
-% desdobram.
+% Pontos 4, 5 e 6 da lista do Enzo. Os pontos 4 (o problema de pesquisa) e 5 (as
+% perguntas A e B) foram juntados num só slide, porque as perguntas desdobram o
+% problema.
 % Fonte: escrita/01_capitulo/introducao.tex (dois aspectos, problema de pesquisa,
-% perguntas e objetivo geral, com a mesma redação do texto em 22/11/2026).
+% perguntas e objetivo geral).
+%
+% AJUSTE (28/11/2026) — a pedido do Enzo, os dois slides passam à redação atual da
+% Introdução, revista em 25 e 28/11/2026 pelas revisões do orientador:
+% - o problema de pesquisa vira a pergunta central ("como a poda pode reduzir [...] com a
+%   menor perda de desempenho preditivo?"), e as perguntas (A) e (B), as secundárias;
+%   o título passa a dizer isso, em vez de "Dois aspectos da poda levam a duas
+%   perguntas" (o orientador apontou que os aspectos pareciam motivar o trabalho);
+% - pergunta (A) sem "redução teórica/real" e com as duas estratégias nomeadas; pergunta
+%   (B) com a análise de sensibilidade e os esquemas de poda convencionais, no lugar de
+%   "regra explícita" e "tradicionais";
+% - aspecto 1: o efeito de cada estratégia sobre o custo da inferência; aspecto 2: os
+%   esquemas convencionais não medem o efeito da poda de cada camada. Sai a frase de que
+%   os trabalhos clássicos definiram as taxas "de forma empírica, sem descrever uma
+%   regra", retirada da Introdução a pedido do Enzo;
+% - objetivo geral na forma "verificar [o que as perguntas perguntam]"; a primeira etapa
+%   passa a "Definição do modelo base" (nome do parágrafo de organização da Introdução,
+%   ainda pendente com o orientador).
+% Textos anteriores: problema "Em que medida a poda reduz o consumo de energia medido na
+% inferência de um LLM, e em que medida um esquema de poda definido por uma regra
+% explícita reduz a perda de desempenho preditivo decorrente dessa poda?"; objetivo
+% "Avaliar a poda de um modelo de linguagem baseado na arquitetura Transformer como
+% estratégia de redução do consumo de energia na inferência e verificar se esquemas de
+% poda alternativos aos tradicionais reduzem a perda de desempenho preditivo decorrente
+% dessa poda."; título do slide 7 "Medir a energia da poda e propor uma regra para as
+% taxas"; Etapa 1 "Modelo base e métricas"; nota da Etapa 4 "Verifica a pergunta B após
+% o retreinamento".
 % =============================================================================
 
 % -----------------------------------------------------------------------------
 % P1 — Problema de pesquisa e perguntas. Cada pergunta vem do aspecto da Introdução
-% que a motiva: (A) da forma de avaliação, (B) da distribuição entre as camadas.
+% que a motiva: (A) do efeito sobre o custo da inferência, (B) da distribuição entre
+% as camadas.
 % -----------------------------------------------------------------------------
+% AJUSTE (29/11/2026) — a pedido do Enzo: "O foco é só as duas perguntas A e B", e "não
+% precisa citar isso" (o texto do aspecto 1). Saem a pergunta central (o problema de
+% pesquisa da Introdução, que fica no roteiro como resposta, se perguntarem) e os dois
+% textos dos aspectos, o segundo para as colunas ficarem simétricas (a justificativa dele
+% passa à fala); ficam os rótulos dos aspectos, que dizem de onde vem cada pergunta. As
+% perguntas ganham letra maior, e entra a mensagem do rodapé. Textos que saíram: título "A
+% pergunta central se desdobra em duas perguntas"; caixa "Como a poda pode reduzir o consumo
+% de energia na inferência de um modelo de linguagem baseado na arquitetura Transformer com
+% a menor perda de desempenho preditivo?"; aspecto 1 "Han et al. (2015) e Li et al. (2017)
+% mediram parâmetros e operações, não energia. Na poda não estruturada, as matrizes
+% conservam as dimensões."; aspecto 2 "As camadas diferem quanto à tolerância, e os
+% esquemas de poda convencionais não medem o efeito da poda de cada camada sobre o
+% desempenho preditivo."
+\newcommand{\perguntaGrande}[2]{%
+  {\fontsize{10}{12}\selectfont\color{destaque}\textbf{Pergunta #1}\par}\vspace{1.5mm}
+  {\fontsize{12}{15.5}\selectfont\bfseries\raggedright #2\par}}
 \begin{frame}
-\framesubtitle{Introdução · Problema de pesquisa}
-\frametitle{Dois aspectos da poda levam a duas perguntas}
-\vspace{1.5mm}
-\noindent
-\begin{tikzpicture}
-  \node[caixaMetDest, text width=\dimexpr\textwidth-4.6mm\relax,
-        font=\fontsize{8.5}{10.8}\selectfont, anchor=north west] at (0,0)
-    {Em que medida a poda reduz o consumo de energia medido na inferência de um LLM, e em
-     que medida um esquema de poda definido por uma regra explícita reduz a perda de
-     desempenho preditivo decorrente dessa poda?};
-\end{tikzpicture}
-\vspace{2mm}
+\framesubtitle{Problema de pesquisa}
+\frametitle{O trabalho responde a duas perguntas}
+\vspace{4mm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.48\textwidth}
-\rotuloMet{Aspecto 1: a forma de avaliação}
-{\fontsize{8}{10}\selectfont\color{tintaSec}\raggedright
-Han \textit{et al.} (2015) e Li \textit{et al.} (2017) mediram parâmetros e operações,
-não energia; e pesos anulados não mudam as dimensões das matrizes.\par}
-\vspace{1.5mm}
-\perguntaMet{A}{Em que medida a redução \textit{teórica} de parâmetros se converte em
-redução \textit{real} de tempo de inferência e de consumo de energia, e como essa
-conversão depende da granularidade da poda?}{}
+\begin{column}{0.46\textwidth}
+\rotuloMet{Aspecto 1: o efeito sobre o custo da inferência}
+\vspace{1mm}
+\perguntaGrande{A}{Em que medida a redução do número de parâmetros obtida pela poda 
+estruturada e pela não estruturada se converte em redução do tempo de inferência e do
+consumo de energia?}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.46\textwidth}
 \rotuloMet{Aspecto 2: a distribuição entre as camadas}
-{\fontsize{8}{10}\selectfont\color{tintaSec}\raggedright
-Os mesmos trabalhos definiram as taxas por camada de forma empírica, sem descrever uma
-regra.\par}
-\vspace{1.5mm}
-\perguntaMet{B}{Um esquema de poda definido por uma regra explícita melhora o compromisso
-entre compressão e qualidade em relação aos esquemas de poda tradicionais?}{}
+\vspace{1mm}
+\perguntaGrande{B}{Para uma mesma taxa de poda, um esquema de poda definido a partir da
+análise de sensibilidade por camada reduz a perda de desempenho preditivo em relação aos
+esquemas de poda convencionais?}
 \end{column}
 \end{columns}
 \vfill
-\mensagem{Que a poda comprime modelos já é consolidado (Blalock \textit{et al.}, 2020);
-não é isso que se testa.}
+\mensagem{A pergunta A trata da energia que a poda economiza; a B, de como reduzir a perda
+de desempenho preditivo que ela causa.}
 \end{frame}
 
 % -----------------------------------------------------------------------------
 % P2 — Objetivo e etapas. Objetivo geral com a redação da Introdução. O fluxo das
-% quatro etapas vem do slide M1 de blocos/metodologia.tex: liga o objetivo às
-% perguntas e situa os slides seguintes (estratégias, sensibilidade, fine-tuning).
+% quatro etapas vem do slide M1 de blocos/metodologia.tex: é o "para isso" do
+% objetivo e situa os slides seguintes (estratégias, sensibilidade, fine-tuning).
 % -----------------------------------------------------------------------------
 \begin{frame}
-\framesubtitle{Introdução · Objetivo}
-\frametitle{Medir a energia da poda e propor uma regra para as taxas}
+\framesubtitle{Objetivo}
+\frametitle{Quatro etapas respondem às perguntas (A) e (B)}
 \vspace{2mm}
 \rotuloMet{Objetivo geral}
 \begin{minipage}{0.96\textwidth}\raggedright
-{\fontsize{11}{14}\selectfont\bfseries Avaliar a poda de um modelo de linguagem baseado na
-arquitetura \textit{Transformer} como estratégia de redução do consumo de energia na
-inferência e verificar se esquemas de poda alternativos aos tradicionais reduzem a perda
-de desempenho preditivo decorrente dessa poda.\par}
+{\fontsize{10.5}{13.5}\selectfont\bfseries Verificar em que medida a poda reduz o consumo
+de energia na inferência de um modelo de linguagem baseado na arquitetura
+\textit{Transformer} e se um esquema de poda definido a partir da análise de sensibilidade
+por camada reduz a perda de desempenho preditivo decorrente dessa poda.\par}
 \end{minipage}
-\vspace{5mm}
+\vspace{3mm}
 
+\rotuloMet{Para isso}
 \noindent
 \begin{tikzpicture}[every node/.style={minimum height=12.5mm, minimum width=32mm,
                     text width=28.8mm, anchor=north west}]
   \node[caixaMet]     (e1) at (0,0)       {{\color{tintaMuda}Etapa 1}\\[0.4mm]
-    \textbf{Modelo base e}\\ \textbf{métricas}};
+    \textbf{Definição do}\\ \textbf{modelo base}};
   \node[caixaMet]     (e2) at (36.67mm,0) {{\color{tintaMuda}Etapa 2}\\[0.4mm]
     \textbf{Poda sem otimização}\\ magnitude e norma $L_1$};
   \node[caixaMetDest] (e3) at (73.33mm,0) {{\color{tintaMuda}Etapa 3}\\[0.4mm]
@@ -92,10 +121,8 @@ de desempenho preditivo decorrente dessa poda.\par}
   \node[anotMet, text width=32mm] at ([yshift=-1.5mm]e3.south west)
     {Responde à {\color{destaque}\textbf{pergunta B}}};
   \node[anotMet, text width=32mm] at ([yshift=-1.5mm]e4.south west)
-    {Verifica a {\color{destaque}\textbf{pergunta B}} após o retreinamento};
+    {Repete a {\color{destaque}\textbf{pergunta B}} após o \ft};
   \end{scope}
 \end{tikzpicture}
 \vfill
-\mensagem{Recorte: GPT-2 \textit{small} (124 milhões de parâmetros), base de dados
-WikiText-2 e GPU NVIDIA Tesla T4, na plataforma Kaggle.}
 \end{frame}
