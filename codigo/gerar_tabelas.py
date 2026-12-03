@@ -79,17 +79,52 @@ CONFIGS = {  # (estratégia, alocação) -> série
 ALOCACOES = ("global", "uniforme", "b1", "b05")
 PPL0 = float(CONFIGS[("mag", "global")][0]["perplexity"])
 
-CAB_ALOCACOES = [
-    r"& \multicolumn{2}{c}{\textbf{Sem análise de sensibilidade}}"
-    r" & \multicolumn{2}{c}{\textbf{Com análise de sensibilidade}} \\",
-    r"\cline{2-3} \cline{4-5}",
-    r"\textbf{Taxa de poda} & \textbf{Não uniforme} & \textbf{Uniforme}"
-    r" & $\boldsymbol{\beta = 1{,}0}$ & $\boldsymbol{\beta = 0{,}5}$ \\",
-]
-
-
 def ppl(r):
     return float(r["perplexity"])
+
+
+# ---------------------------------------------------------------- modelo base (Seção 6.1)
+# Taxa de 0% das dez varreduras sem pós-treinamento apresentadas nos Resultados: as oito de
+# CONFIGS e as duas da verificação com beta = 0. Perplexity, parâmetros, tamanho e FLOPs são
+# idênticos em todas (o assert confere); tempo e energia variam com a sessão de execução e saem
+# como intervalo, com a diferença entre o maior e o menor valor relativa ao menor (orientador,
+# 02/12/2026: destacar as métricas do modelo base).
+# 03/12/2026 — decisão do Enzo: as quatro varreduras dos alvos isolados da poda estruturada
+# (só cabeças, só neurônios do MLP) saem dos Resultados e, com elas, desta tabela. Com elas,
+# eram 14 varreduras e a energia máxima era 1,616 Wh (estruturada_mlp_uniforme); sem elas,
+# 1,613 Wh. O tempo (40,5 a 54,0 ms) e as diferenças arredondadas (33% e 37%) não mudam.
+BASE = [r for r in mag + est + sen if float(r["esparsidade_alvo"]) == 0
+        and r.get("alvo", "ambos") == "ambos"]
+assert len(BASE) == 10, len(BASE)
+
+
+def unico(campo):
+    valores = {r[campo] for r in BASE}
+    assert len(valores) == 1, (campo, valores)
+    return float(valores.pop())
+
+
+def faixa(campo, escala, casas):
+    v = [float(r[campo]) * escala for r in BASE]
+    return f"{br(min(v), casas)} a {br(max(v), casas)} & {round((max(v) / min(v) - 1) * 100)}\\%"
+
+
+linhas = [r"\begin{tabular}{p{7.6cm} r c}", r"\hline",
+          r"\textbf{Métrica} & \textbf{Valor} & \makecell{\textbf{Diferença entre}\\ \textbf{as varreduras}} \\",
+          r"\hline",
+          r"\multicolumn{3}{l}{\textit{Desempenho preditivo}} \\",
+          rf"\textit{{Perplexity}} no conjunto de teste & {br(unico('perplexity'))} & Nenhuma \\",
+          # Normalização (item 2.7): espaço, e não traço, entre os grupos do corpo.
+          r"\addlinespace", r"\multicolumn{3}{l}{\textit{Custo computacional}} \\",
+          rf"Parâmetros & {br(unico('parametros_total'), 0)} & Nenhuma \\",
+          rf"Tamanho em memória (MB) & {br(unico('tamanho_mb'))} & Nenhuma \\",
+          rf"FLOPs por entrada de 512 \textit{{tokens}} (G) & {br(unico('flops') / 1e9)} & Nenhuma \\",
+          rf"Tempo de inferência por entrada de 512 \textit{{tokens}} (ms)"
+          rf" & {faixa('tempo_inferencia_ms_media', 1, 1)} \\",
+          r"\addlinespace", r"\multicolumn{3}{l}{\textit{Consumo de energia}} \\",
+          rf"Energia por avaliação completa (Wh) & {faixa('energia_kwh', 1000, 3)} \\",
+          r"\hline", r"\end{tabular}"]
+escrever("modelo_base", linhas)
 
 
 def delta_e(s, taxa):
@@ -98,23 +133,74 @@ def delta_e(s, taxa):
 
 
 # ---------------------------------------------------------------- qualidade
-def tabela_qualidade(estrategia):
-    linhas = [r"\begin{tabular}{c cc cc}", r"\hline", *CAB_ALOCACOES, r"\hline",
-              rf"0\% & \multicolumn{{4}}{{c}}{{{br(PPL0)} (modelo base)}} \\"]
-    for t in TAXAS[1:]:
-        vals = [ppl(CONFIGS[(estrategia, a)][t]) for a in ALOCACOES]
-        menor = min(vals)
-        cels = [rf"\textbf{{{br(v)}}}" if v == menor else br(v) for v in vals]
-        linhas.append(f"{pct(t)} & " + " & ".join(cels) + r" \\")
-    linhas += [r"\hline", r"\end{tabular}"]
-    escrever(f"qualidade_{'magnitude' if estrategia == 'mag' else 'estruturada'}", linhas)
+# Capítulo organizado pelas etapas da Metodologia (orientador, 02/12/2026: "organizar a seção de
+# resultados por método" e, na tabela da poda por magnitude, "métricas do modelo base -> poda sem
+# sensibilidade -> poda com sensibilidade"). Uma tabela por etapa, com as duas estratégias, e o
+# modelo base destacado na primeira linha. Substituem qualidade_magnitude e qualidade_estruturada,
+# que traziam os quatro esquemas de uma estratégia.
+ESTRATEGIAS = (("mag", "Poda por magnitude"), ("est", "Poda estruturada"))
 
 
-tabela_qualidade("mag")
-tabela_qualidade("est")
+def linha_base_ppl(colunas):
+    return rf"Modelo base (0\%) & \multicolumn{{{colunas}}}{{c}}{{{br(PPL0)}}} \\"
+
+
+def negrito_menor(vals):
+    menor = min(vals)
+    return [rf"\textbf{{{br(v)}}}" if v == menor else br(v) for v in vals]
+
+
+# Etapa 2: esquemas sem análise de sensibilidade. Negrito: o menor dos dois em cada estratégia.
+linhas = [r"\begin{tabular}{l cc cc}", r"\hline",
+          r"& \multicolumn{2}{c}{\textbf{Poda por magnitude}} & \multicolumn{2}{c}{\textbf{Poda estruturada}} \\",
+          r"\cline{2-3} \cline{4-5}",
+          r"\textbf{Taxa de poda}" + r" & \textbf{Não uniforme} & \textbf{Uniforme}" * 2 + r" \\", r"\hline",
+          linha_base_ppl(4), r"\addlinespace"]
+for t in TAXAS[1:]:
+    cels = []
+    for e, _ in ESTRATEGIAS:
+        cels += negrito_menor([ppl(CONFIGS[(e, a)][t]) for a in ("global", "uniforme")])
+    linhas.append(f"{pct(t)} & " + " & ".join(cels) + r" \\")
+linhas += [r"\hline", r"\end{tabular}"]
+escrever("qualidade_sem", linhas)
+
+# Etapa 3: esquemas com análise de sensibilidade. A primeira coluna de cada estratégia repete,
+# como referência para a pergunta (B), a menor perplexity entre os dois esquemas sem análise na
+# mesma taxa (a da Tabela qualidade_sem em negrito). Negrito: o menor dos três.
+linhas = [r"\setlength{\tabcolsep}{4.5pt}",
+          # Espaço maior entre os grupos das duas estratégias, que ficavam colados (12.322,05 / 2.957,26).
+          r"\begin{tabular}{l ccc@{\hspace{16pt}}ccc}", r"\hline",
+          r"& \multicolumn{3}{c}{\textbf{Poda por magnitude}} & \multicolumn{3}{c}{\textbf{Poda estruturada}} \\",
+          r"\cline{2-4} \cline{5-7}",
+          r"\textbf{Taxa de poda}"
+          + r" & \makecell{\textbf{Melhor sem}\\ \textbf{análise}} & $\boldsymbol{\beta = 1{,}0}$"
+            r" & $\boldsymbol{\beta = 0{,}5}$" * 2 + r" \\", r"\hline",
+          linha_base_ppl(6), r"\addlinespace"]
+for t in TAXAS[1:]:
+    cels = []
+    for e, _ in ESTRATEGIAS:
+        sem = min(ppl(CONFIGS[(e, a)][t]) for a in ("global", "uniforme"))
+        cels += negrito_menor([sem] + [ppl(CONFIGS[(e, a)][t]) for a in ("b1", "b05")])
+    linhas.append(f"{pct(t)} & " + " & ".join(cels) + r" \\")
+linhas += [r"\hline", r"\end{tabular}"]
+escrever("qualidade_com", linhas)
 
 # ---------------------------------------------------------------- custo teórico
+# Uma coluna por estratégia (orientador, 02/12/2026: "Não ficou claro o motivo pelo qual a poda
+# por magnitude adota uma alocação uniforme, enquanto a poda estruturada utiliza uma abordagem
+# não uniforme"). Na magnitude, os quatro esquemas têm os mesmos valores na precisão da tabela (o
+# assert confere), e a coluna vale para todos. Na estruturada, os esquemas diferem em até 2,1 pontos de esparsidade
+# real, e a coluna traz o não uniforme, o mais próximo da taxa nominal em todas as taxas (a
+# ordenação única escolhe o número de estruturas da taxa; os demais arredondam por camada).
 cm, ce = CONFIGS[("mag", "uniforme")], CONFIGS[("est", "global")]
+for a in ALOCACOES:
+    for t in TAXAS:
+        r = CONFIGS[("mag", a)][t]
+        # Os não nulos diferem em menos de 30 parâmetros (empates no limiar): iguais em 0,1 M.
+        assert (r["tamanho_mb"], r["flops"]) == (cm[t]["tamanho_mb"], cm[t]["flops"]), (a, t)
+        assert abs(int(r["parametros_nao_zerados"]) - int(cm[t]["parametros_nao_zerados"])) < 30, (a, t)
+        assert abs(float(CONFIGS[("est", a)][t]["esparsidade_real"]) - t / 100) >= \
+               abs(float(ce[t]["esparsidade_real"]) - t / 100) - 1e-9, (a, t)
 linhas = [r"\begin{tabular}{c cc cc cc}", r"\hline",
           r"& \multicolumn{2}{c}{\textbf{Parâmetros (M)}} & \multicolumn{2}{c}{\textbf{Tamanho (MB)}}"
           r" & \multicolumn{2}{c}{\textbf{FLOPs (G)}} \\",
@@ -133,64 +219,91 @@ escrever("custo", linhas)
 # A alocação "global" do código aparece no texto como "não uniforme" (orientador, 30/10/2026).
 ROTULO = {"global": "Não uniforme", "uniforme": "Uniforme",
           "b1": r"$\beta = 1{,}0$", "b05": r"$\beta = 0{,}5$"}
-# Espaçamento menor: com o rótulo "Não uniforme", a tabela excedia a margem em 17 pt.
-linhas = [r"\setlength{\tabcolsep}{5pt}",
-          r"\begin{tabular}{p{2.8cm} l " + "r" * 9 + "}", r"\hline",
-          r"& & \multicolumn{9}{c}{\textbf{Taxa de poda}} \\", r"\cline{3-11}",
-          r"\textbf{Análise} & \makecell{\textbf{Esquema}\\ \textbf{de poda}} & " + " & ".join(pct(t) for t in TAXAS[1:]) + r" \\"]
-# Normalização (Manual da UFVJM, item 2.7): o corpo da tabela não é separado por traços.
-# O primeiro \hline fecha o cabeçalho; entre os grupos do corpo vai só um espaço.
-for k, (estrategia, nome) in enumerate((("mag", "Poda por magnitude"), ("est", "Poda estruturada"))):
-    linhas += [r"\hline" if k == 0 else r"\addlinespace", rf"\multicolumn{{11}}{{l}}{{\textit{{{nome}}}}} \\"]
-    for i, a in enumerate(ALOCACOES):
-        grupo = ""
-        if i == 0:
-            grupo = r"\multirow{2}{2.8cm}{Sem análise de sensibilidade}"
-        elif i == 2:
-            grupo = r"\multirow{2}{2.8cm}{Com análise de sensibilidade}"
-        s = CONFIGS[(estrategia, a)]
-        linhas.append(f"{grupo} & {ROTULO[a]} & "
-                      + " & ".join(br(delta_e(s, t), 1) for t in TAXAS[1:]) + r" \\")
-linhas += [r"\hline", r"\end{tabular}"]
-escrever("energia", linhas)
 
-# ---------------------------------------------------------------- perfil (duas sondas)
+
+def reducao(s, taxa, campo):
+    """Redução relativa (%) da grandeza medida frente ao modelo base da mesma varredura."""
+    return (1 - float(s[taxa][campo]) / float(s[0][campo])) * 100
+
+
+def sinal(x):
+    """Valor com uma casa; o negativo (aumento) leva o sinal de menos tipográfico."""
+    return f"$-${br(-x, 1)}" if round(x, 1) < 0 else br(x, 1)
+
+
+def tabela_reducao(nome, campo, esquemas, cabecalho):
+    # Uma tabela por etapa (capítulo organizado pelas etapas da Metodologia, 02/12/2026): os
+    # esquemas sem análise de sensibilidade na Seção da poda sem otimização e os dois valores de
+    # beta na da poda com otimização. Substituem as tabelas "energia" e "tempo", com os quatro
+    # esquemas e a coluna "Análise".
+    linhas = [r"\setlength{\tabcolsep}{5pt}",
+              r"\begin{tabular}{l " + "r" * 9 + "}", r"\hline",
+              r"& \multicolumn{9}{c}{\textbf{Taxa de poda}} \\", r"\cline{2-10}",
+              cabecalho + " & " + " & ".join(pct(t) for t in TAXAS[1:]) + r" \\"]
+    # Normalização (Manual da UFVJM, item 2.7): o corpo da tabela não é separado por traços.
+    # O primeiro \hline fecha o cabeçalho; entre os grupos do corpo vai só um espaço. O nome da
+    # estratégia em negrito, e não em itálico (orientador, 02/12/2026: "guiar bem o leitor [...]
+    # na organização da tabela, deixando inequívoco qual método e qual configuração").
+    for k, (estrategia, rotulo) in enumerate(ESTRATEGIAS):
+        linhas += [r"\hline" if k == 0 else r"\addlinespace",
+                   rf"\multicolumn{{10}}{{l}}{{\textbf{{{rotulo}}}}} \\"]
+        for a in esquemas:
+            s = CONFIGS[(estrategia, a)]
+            linhas.append(f"{ROTULO[a]} & "
+                          + " & ".join(sinal(reducao(s, t, campo)) for t in TAXAS[1:]) + r" \\")
+    linhas += [r"\hline", r"\end{tabular}"]
+    escrever(nome, linhas)
+
+
+CAB_SEM = r"\makecell[l]{\textbf{Esquema}\\ \textbf{de poda}}"
+CAB_COM = r"\makecell[l]{\textbf{Parâmetro de}\\ \textbf{intensidade}}"
+for campo, nome in (("energia_kwh", "energia"), ("tempo_inferencia_ms_media", "tempo")):
+    # Tempo de inferência (orientador, 02/12/2026: métrica da Metodologia que não estava em
+    # nenhuma tabela). Redução relativa ao modelo base da mesma varredura, como a energia.
+    tabela_reducao(f"{nome}_sem", campo, ("global", "uniforme"), CAB_SEM)
+    tabela_reducao(f"{nome}_com", campo, ("b1", "b05"), CAB_COM)
+
+# ---------------------------------------------------------------- perfil e esquema resultante
+# Mesmo formato da Tabela tab:exemplo_alocacao da Metodologia (orientador, 02/12/2026: "manter
+# nos resultados o mesmo padrão visual e as mesmas métricas definidas anteriormente"): camadas
+# nas colunas, uma coluna de média e uma linha por passo do procedimento (degradação, tolerância
+# e taxas por camada). Substitui a tabela vertical de degradações com postos entre parênteses e
+# razão máx./mín. (a razão segue no texto) e a tabela "alocacao_50", cujas taxas viraram as duas
+# últimas linhas de cada estratégia.
 def deltas(perfil, estrategia):
     rows = sorted((r for r in perfil if r["estrategia"] == estrategia), key=lambda r: int(r["camada"]))
     return [float(r["delta_log_ppl"]) for r in rows]
 
 
-def postos(d):
-    ordem = sorted(range(len(d)), key=lambda i: -d[i])
-    return [ordem.index(i) + 1 for i in range(len(d))]
+def celulas(valores, media):
+    return " & ".join(valores) + f" & {media} \\\\"
 
 
-colunas = [deltas(p, e) for e in ("magnitude", "estruturada") for p in (perfil30, perfil50)]
-linhas = [r"\begin{tabular}{c cc cc}", r"\hline",
-          r"& \multicolumn{2}{c}{\textbf{Poda por magnitude}} & \multicolumn{2}{c}{\textbf{Poda estruturada}} \\",
-          r"\cline{2-3} \cline{4-5}",
-          r"\textbf{Camada} & \textbf{Sonda 30\%} & \textbf{Sonda 50\%}"
-          r" & \textbf{Sonda 30\%} & \textbf{Sonda 50\%} \\", r"\hline"]
-pcol = [postos(c) for c in colunas]
-for camada in range(12):
-    linhas.append(f"{camada} & " + " & ".join(f"{br(c[camada], 3)} ({p[camada]})"
-                                              for c, p in zip(colunas, pcol)) + r" \\")
-# Normalização (item 2.7): espaço, e não traço, antes da linha-resumo do corpo.
-# Revisão do orientador (25/11/2026): fatores escritos com "vezes" por extenso, e não com o
-# símbolo de multiplicação (antes: "6,1$\\times$").
-linhas += [r"\addlinespace", r"\textbf{Razão máx./mín.} & "
-           + " & ".join(f"{br(max(c) / min(c), 1)} vezes" for c in colunas) + r" \\",
-           r"\hline", r"\end{tabular}"]
-escrever("perfil", linhas)
-
-# ---------------------------------------------------------------- alocação a 50 %
-linhas = [r"\begin{tabular}{l cccccccccccc}", r"\hline",
-          r"\textbf{Camada} & " + " & ".join(str(c) for c in range(12)) + r" \\", r"\hline"]
-for estrategia, nome in (("mag", "Magnitude (\\%)"), ("est", "Estruturada (\\%)")):
-    taxas = [float(x) for x in CONFIGS[(estrategia, "b1")][50]["taxas_por_camada"].split(";")]
-    linhas.append(f"{nome} & " + " & ".join(str(round(t * 100)) for t in taxas) + r" \\")
+# Rótulos alinhados à esquerda, sem justificar (com p{}, "Degradação, taxa-" se espaçava).
+linhas = [r"\setlength{\tabcolsep}{2.2pt}",
+          r"\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} " + "r" * 12 + " r}", r"\hline",
+          r"& \multicolumn{12}{c}{\textbf{Camada}} & \\", r"\cline{2-13}",
+          r"& " + " & ".join(str(c) for c in range(12)) + r" & \textbf{Média} \\"]
+for k, (estrategia, chave, rotulo) in enumerate((("magnitude", "mag", "Poda por magnitude"),
+                                                 ("estruturada", "est", "Poda estruturada"))):
+    d50, d30 = deltas(perfil50, estrategia), deltas(perfil30, estrategia)
+    tol = [1 / d for d in d50]
+    taxas = [float(x) for x in CONFIGS[(chave, "b1")][50]["taxas_por_camada"].split(";")]
+    # beta = 1 e nenhuma camada no teto a 50%: cada taxa é a tolerância vezes o fator (passo 3).
+    fator = 0.5 / (sum(tol) / 12)
+    assert max(taxas) < 0.95 and all(abs(t - fator * v) < 1e-3 for t, v in zip(taxas, tol)), estrategia
+    assert abs(sum(taxas) / 12 - 0.5) < 1e-3, estrategia
+    linhas += [r"\hline" if k == 0 else r"\addlinespace",
+               rf"\multicolumn{{14}}{{l}}{{\textbf{{{rotulo}}}}} \\",
+               r"Degradação, taxa-sonda de 50\% (passo 1) & " + celulas([br(d, 3) for d in d50], "---"),
+               r"Degradação, taxa-sonda de 30\% (verificação) & " + celulas([br(d, 3) for d in d30], "---"),
+               r"Tolerância (passo 2) & " + celulas([br(v, 2) for v in tol], br(sum(tol) / 12, 2)),
+               r"\multicolumn{14}{l}{\textit{Taxa de poda por camada, à taxa de poda de 50\% (passo 3)}} \\",
+               r"Uniforme & " + celulas([r"50\%"] * 12, r"50\%"),
+               r"Com análise de sensibilidade ($\beta = 1{,}0$) & "
+               + celulas([f"{round(t * 100)}\\%" for t in taxas], f"{round(sum(taxas) / 12 * 100)}\\%")]
 linhas += [r"\hline", r"\end{tabular}"]
-escrever("alocacao_50", linhas)
+escrever("perfil", linhas)
 
 # ---------------------------------------------------------------- fine-tuning
 def linha_ft(estrategia, taxa):

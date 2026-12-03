@@ -91,27 +91,161 @@
 % parênteses saem; quando a frase precisa dizer onde está o conteúdo, passa a nomear o capítulo
 % (nos Resultados, no Desenvolvimento, na Metodologia). Fica só a abertura do capítulo.
 % Dentro deste capítulo, a remissão vira "mais adiante neste capítulo" ou "ao final desta seção".
-Este capítulo apresenta os resultados dos experimentos descritos no capítulo anterior,
-organizados por tipo de métrica, de modo que cada tabela
-compare uma única grandeza. A Seção~\ref{sec:res_protocolo} apresenta os valores medidos para o
-modelo base e as condições de leitura das tabelas. A Seção~\ref{sec:res_custo} apresenta o
-custo computacional e o consumo de energia dos modelos podados, que respondem à pergunta (A). A
-Seção~\ref{sec:perfil_sensibilidade} apresenta o perfil de sensibilidade por camada, e a
-Seção~\ref{sec:res_qualidade} compara o desempenho preditivo dos esquemas de poda com e sem
-análise de sensibilidade, o que responde à pergunta (B). A Seção~\ref{sec:res_finetune}
-apresenta os resultados do \textit{fine-tuning} de recuperação, e a
-Seção~\ref{sec:res_tradeoff} combina desempenho preditivo e energia nos indicadores definidos
-na Metodologia. Por fim, a Seção~\ref{sec:res_sintese} sintetiza os
-resultados.
+% AJUSTE (02/12/2026) — revisão do orientador sobre a Seção 6.1: como as aberturas das seções
+% deixam de repetir esta, a descrição da Seção 6.1 passa a nomear os três aspectos que
+% substituem as "condições de leitura das tabelas" (ver o AJUSTE no início da seção), e a da
+% Seção 6.3 recebe "e o esquema de poda que dele resulta", que estava só na abertura daquela
+% seção. Texto anterior: "apresenta os valores medidos para o modelo base e as condições de
+% leitura das tabelas"; "apresenta o perfil de sensibilidade por camada, e a".
+% AJUSTE (02/12/2026, segunda rodada) — revisão do orientador sobre a Seção 6.2: "Não ficou
+% claro neste trecho por que você já está apresentando os resultados da poda com análise de
+% sensibilidade, uma vez que a análise de sensibilidade em si só será apresentada mais adiante
+% [...] recomendo inverter essa ordem". Decisão do Enzo: o perfil de sensibilidade (antes Seção
+% 6.3) passa para antes do custo computacional e do consumo de energia (antes Seção 6.2), e as
+% duas descrições trocam de lugar aqui. Os rótulos (\label) não mudaram. Texto anterior: "A
+% Seção [custo] apresenta o custo computacional [...] pergunta (A). A Seção [perfil] apresenta o
+% perfil de sensibilidade por camada e o esquema de poda que dele resulta, e a".
+% AJUSTE (02/12/2026, terceira rodada) — comentário geral do orientador ao fim do capítulo: "a
+% principal melhoria necessária na seção de resultados diz respeito à organização. Da forma como
+% está estruturado atualmente, o texto perde coesão, pois as análises aparecem muito espaçadas e
+% fragmentadas ao longo da seção [...] recomendo reorganizar a seção adotando um de dois
+% critérios bem definidos: Por método, seguindo de forma linear a mesma progressão estabelecida
+% na metodologia; ou Por métrica, concentrando toda a análise de cada indicador em um único
+% bloco". Na tabela da perplexity da poda por magnitude, ele já tinha sugerido a primeira forma:
+% "primeiro, apresentar todas as métricas do modelo base; em seguida, todas as métricas da poda
+% sem análise de sensibilidade; e, por fim, todas as métricas da poda com análise de
+% sensibilidade". Decisão do Enzo: por método. O capítulo passa a seguir as Etapas 1 a 4 da
+% Metodologia, e as duas seções novas têm os títulos das seções correspondentes da Metodologia
+% e do Desenvolvimento:
+%   - Protocolo e Modelo Base (Etapa 1): sem mudança;
+%   - Poda sem Otimização (Etapa 2, seção nova): desempenho preditivo, custo computacional e
+%     consumo de energia dos esquemas de poda uniforme e não uniforme, nessa ordem, a mesma das
+%     dimensões de avaliação na Metodologia e na Tabela tab:modelo_base; a seção termina na
+%     resposta à pergunta (A);
+%   - Poda com Otimização (Etapa 3, seção nova): o perfil de sensibilidade (antes uma seção
+%     própria), o esquema de poda resultante e as mesmas três dimensões para os dois valores de
+%     beta, comparadas às da Etapa 2; aí ficam a pergunta (B), a verificação com beta = 0, o
+%     efeito de beta e a redução da perplexity com o aumento da taxa de poda. Para não criar o
+%     quarto nível de título (ESTILO, seção 5: "Evitar o quarto nível de título", orientador,
+%     30/10/2026), as antigas subseções Perfil Obtido, Camadas Mais Sensíveis e Comparação dos
+%     Perfis entre as Estratégias, que já se encadeavam como primeiro, segundo e terceiro
+%     resultado, ficam sob o título "Perfil de Sensibilidade por Camada", e as antigas subseções
+%     Poda por Magnitude e Poda Estruturada ficam sob "Desempenho Preditivo", cada uma aberta pelo
+%     nome da estratégia; as demais seguem como subseções;
+%   - Fine-tuning de Recuperação (Etapa 4), Compromisso e Síntese: sem mudança.
+% As tabelas de perplexity, tempo e energia, que traziam os quatro esquemas juntos, viram duas
+% cada, uma por etapa e com as duas estratégias (gerar_tabelas.py): qualidade_sem e
+% qualidade_com (no lugar de qualidade_magnitude e qualidade_estruturada), tempo_sem e
+% tempo_com, energia_sem e energia_com. As de perplexity trazem o modelo base em uma linha
+% própria no topo, e a da Etapa 3 repete, na primeira coluna de cada estratégia, a menor
+% perplexity dos dois esquemas sem análise, referência da pergunta (B). Os parágrafos foram
+% movidos sem alteração, salvo as frases de ligação, os números que valiam para os quatro
+% esquemas juntos (recalculados dos CSVs para os esquemas de cada etapa) e as remissões às
+% tabelas. Cada alteração tem um AJUSTE desta data com o texto anterior. Em 12/10, o orientador
+% tinha pedido a organização por tipo de métrica, com uma única grandeza por tabela (AJUSTE de
+% 12/10 acima): a organização muda agora, a pedido dele, e cada tabela continua com uma só
+% grandeza.
+% AJUSTE (02/12/2026, terceira rodada) — a abertura passa a descrever as seções da organização por etapas.
+% Texto anterior: "Este capítulo apresenta os resultados dos experimentos descritos no capítulo
+% anterior, organizados por tipo de métrica, de modo que cada tabela compare uma única grandeza.
+% A Seção [protocolo] apresenta [...] nas médias. A Seção [perfil] apresenta o perfil de
+% sensibilidade por camada e o esquema de poda que dele resulta. A Seção [custo] apresenta o
+% custo computacional e o consumo de energia dos modelos podados, que respondem à pergunta (A), e
+% a Seção [qualidade] compara o desempenho preditivo dos esquemas de poda com e sem análise de
+% sensibilidade, o que responde à pergunta (B). A Seção [finetune] [...]"
+Este capítulo apresenta os resultados dos experimentos,
+organizados segundo as quatro etapas definidas na Metodologia, com uma seção para cada etapa.
+Em cada uma, as métricas são apresentadas na ordem em que a Metodologia define as três
+dimensões de avaliação: desempenho preditivo, custo computacional e consumo de energia. A Seção~\ref{sec:res_protocolo}, referente à primeira etapa,
+apresenta as métricas do modelo base, que servem de referência para os modelos podados, e três
+aspectos do procedimento de avaliação que condicionam a interpretação das tabelas: o regime de
+avaliação, a medição adotada como referência para as reduções de tempo de inferência e de
+energia, e as taxas de poda consideradas nas médias. A Seção~\ref{sec:res_poda_sem} apresenta os resultados da poda sem
+otimização, que respondem à pergunta (A) e servem de referência para a etapa seguinte. A
+Seção~\ref{sec:res_poda_com} apresenta os resultados da poda com otimização, baseada na análise
+de sensibilidade por camada, que respondem à pergunta (B). A Seção~\ref{sec:res_finetune}
+apresenta os resultados do \textit{fine-tuning} de recuperação. Em seguida, a
+Seção~\ref{sec:res_tradeoff} combina desempenho preditivo e energia nos indicadores definidos na
+Metodologia, e a Seção~\ref{sec:res_sintese} sintetiza os resultados.
 
 \section{Protocolo e Modelo Base}\label{sec:res_protocolo}
 
-Esta seção apresenta os valores medidos para o modelo base e as condições que orientam a
-leitura das tabelas das seções seguintes.
+% AJUSTE (02/12/2026) — revisão do orientador sobre esta seção (comentários escritos). Texto
+% anterior: commit 7495c0a.
+% (i) Nota geral: "No início do capítulo, você já apresentou uma introdução descrevendo o
+% conteúdo de cada uma das seções [...] Recomendo remover ou enxugar essa introdução inicial na
+% seção 6.1 [...] verificando também se essa repetição ocorre nas demais seções do capítulo".
+% Sai a abertura "Esta seção apresenta os valores medidos para o modelo base e as condições que
+% orientam a leitura das tabelas das seções seguintes." As aberturas das Seções 6.2 a 6.7
+% foram conferidas (AJUSTES de mesma data em cada uma).
+% (ii) "condições que orientam a leitura das tabelas": "não ficou claro o que exatamente está
+% sendo chamado de condição". "Duas condições" passa a "três aspectos do procedimento de
+% avaliação [que] condicionam a interpretação", nomeados na frase que os anuncia e na abertura
+% do capítulo, e cada parágrafo termina no que o leitor deve considerar. O resumo por
+% varredura, que vinha depois das duas condições sem ser contado entre elas, passa a terceiro.
+% (iii) "As demais métricas do modelo base constam da Tabela 3": "Recomendo discorrer
+% brevemente sobre as outras métricas também no corpo do texto", e a nota ao final da seção:
+% "é fundamental deixar bem claras e destacadas as principais métricas do modelo base".
+% Entram a Tabela tab:modelo_base (gerada por gerar_tabelas.py a partir da taxa de 0% das 14
+% varreduras, nas três dimensões da Metodologia) e um parágrafo por dimensão. O limite de 5%
+% do ponto de eficiência (26,43) passa a ser dado também aqui, como valor de referência.
+% (iv) "medida do dano que cada": "dano" passa a "degradação do desempenho preditivo", com a
+% definição (aumento da perplexity em relação à do modelo base).
+% (v) "dependência entre as medições", "de forma análoga" e "Por essa razão, a energia é sempre
+% expressa pela redução relativa": o parágrafo passa a dizer o que depende da sessão (o valor
+% medido, pela máquina e pela carga concorrente), por que a execução das varreduras em sessões
+% distintas torna incomparáveis os valores absolutos, por que a medição a 0% da mesma
+% varredura resolve isso e o que ela não resolve. Tempo e energia ganham cada um a sua faixa e
+% a sua diferença (33% e 37%) no lugar de "de forma análoga", e o desvio-padrão das 20
+% execuções cronometradas (no máximo 1,47 ms, contra 13,5 ms entre as médias, conferidos nos
+% CSVs) mostra que a variação do tempo não é imprecisão da medição.
+% (vi) "por varredura considera": "Não ficou claro o que você está definindo como uma
+% varredura". A definição da Metodologia é retomada no primeiro uso do termo no capítulo, e o
+% resumo por varredura ganha a sua definição em uma oração.
+O modelo base, avaliado sem nenhuma poda, é a referência em relação à qual se medem a perda de
+desempenho preditivo e as reduções de custo computacional e de consumo de energia dos modelos
+podados. A exceção são os resultados do \textit{fine-tuning} de recuperação, que adotam como
+referência o modelo base submetido ao mesmo pós-treinamento. As métricas do modelo base foram
+obtidas pelo mesmo procedimento aplicado aos modelos podados, na taxa de poda de 0\% de cada
+varredura. Conforme definido na Metodologia, uma varredura corresponde ao conjunto das dez
+avaliações de uma estratégia de poda com um mesmo esquema de poda, nas taxas de poda de 0\% a
+90\%, executadas em sequência. As dez avaliações da poda estruturada com o esquema de poda
+uniforme, por exemplo, formam a varredura uniforme dessa estratégia. Os resultados deste
+capítulo provêm de dez varreduras sem pós-treinamento: as oito
+apresentadas nas tabelas deste capítulo, com quatro esquemas de poda em cada uma das duas
+estratégias, e as duas da verificação com $\beta = 0$.
+% AJUSTE (03/12/2026) — decisão do Enzo: a comparação entre cabeças de atenção e neurônios do
+% MLP, feita com os alvos isolados da poda estruturada, sai dos Resultados (último parágrafo de
+% subsec:sem_desempenho), e as quatro varreduras dos alvos isolados deixam de ser contadas. Elas
+% foram executadas; por isso, "Foram executadas 14 varreduras" passa a "Os resultados deste
+% capítulo provêm de dez varreduras". Com isso, a Tabela tab:modelo_base passa a considerar dez
+% varreduras, e a energia máxima do modelo base, de 1,616 Wh (estruturada, só MLP, uniforme),
+% passa a 1,613 Wh; o tempo e as duas diferenças (33% e 37%) não mudam. Texto anterior: "Foram
+% executadas 14 varreduras sem pós-treinamento: as oito apresentadas nas tabelas deste capítulo,
+% com quatro esquemas de poda em cada uma das duas estratégias, as quatro dos alvos isolados da
+% poda estruturada e as duas da verificação com $\beta = 0$." e, no parágrafo seguinte, "nas 14
+% varreduras".
 
-O modelo base apresentou
-\textit{perplexity} de 25,17 no conjunto de teste do WikiText-2. As demais métricas do modelo
-base constam da Tabela~\ref{tab:gpt2_config}. O valor obtido é inferior aos 29,41 publicados
+A Tabela~\ref{tab:modelo_base} reúne as métricas do modelo base nas três dimensões definidas
+na Metodologia. A última coluna indica a diferença entre o maior e o menor valor registrado
+nas dez varreduras, em relação ao menor.
+
+\begin{table}[htb]
+\centering
+\caption{Métricas do modelo base.}
+\label{tab:modelo_base}
+\small
+\input{06_capitulo/tabelas/modelo_base}
+\fonte{Elaboração própria.}
+\end{table}
+
+Quanto ao desempenho preditivo, o modelo base apresentou \textit{perplexity} de 25,17 no
+conjunto de teste do WikiText-2. Com base nesse valor, o limite de 5\% do ponto de eficiência
+(Equação~\ref{eq:ponto_eficiencia}) corresponde a uma \textit{perplexity} de 26,43. Assim, nas
+seções seguintes, considera-se que um modelo podado preservou o desempenho preditivo do modelo
+base quando a sua \textit{perplexity} não excede 26,43.
+
+A \textit{perplexity} medida é inferior aos 29,41 publicados
 por \citeonline{Radford2019}. Essa diferença é compatível com o efeito do procedimento de
 avaliação. Com janelas deslizantes sobrepostas, cada \textit{token} é predito com pelo menos
 512 \textit{tokens} de contexto, o que reduz a \textit{perplexity} em relação à avaliação em
@@ -122,26 +256,87 @@ de 15\%. Uma redução da mesma ordem, de cerca de 14\%, separa os 29,41 publica
 \textit{small} dos 25,17 medidos neste trabalho, obtidos pelo mesmo procedimento daquela
 documentação.
 
-Duas condições orientam a leitura das tabelas apresentadas a seguir.
+Quanto ao custo computacional, o modelo base possui 124.439.808 parâmetros, que ocupam
+474,70~MB, e requer 126,58 GFLOPs por entrada de 512 \textit{tokens}. Essas três grandezas são
+calculadas a partir das dimensões das matrizes do modelo e, por isso, não variaram entre as
+varreduras. As reduções de parâmetros, de tamanho e de FLOPs dos modelos podados, apresentadas
+mais adiante neste capítulo, são calculadas em relação a esses valores.
+% AJUSTE (02/12/2026, segunda rodada) — com a troca de ordem das seções, "na seção seguinte"
+% passou a "mais adiante neste capítulo".
 
-A primeira é o regime de avaliação. Com exceção do \textit{fine-tuning} de recuperação,
+O tempo de inferência e a energia, por sua vez, são medidos durante a execução e variaram entre
+as varreduras, embora o modelo base fosse o mesmo em todas. O tempo médio de inferência variou
+de 40,5 a 54,0~ms por entrada de 512 \textit{tokens}, e o maior valor superou o menor em 33\%.
+A energia variou de 1,176 a 1,613~Wh por avaliação completa, que compreende o cálculo da
+\textit{perplexity} no conjunto de teste e as medições de custo, e o maior valor superou o
+menor em 37\%. Como essas duas métricas não apresentaram um valor único, a comparação dos
+modelos podados com o modelo base adota, nelas, uma referência específica, que constitui o
+segundo dos aspectos apresentados a seguir.
+% AJUSTE (03/12/2026) — sem as varreduras dos alvos isolados (AJUSTE de mesma data no início da
+% seção), o maior valor de energia passa de 1,616 a 1,613 Wh; a diferença continua 37%. O
+% desvio-padrão máximo (1,47 ms) e a diferença de 13,5 ms entre as médias, no parágrafo do
+% segundo aspecto, não mudam. Texto anterior: "de 1,176 a 1,616~Wh".
+% AJUSTE (02/12/2026) — a pedido do Enzo: "por janela de 512 tokens" passa a "por entrada de
+% 512 tokens" nos FLOPs (parágrafo anterior) e no tempo de inferência (este parágrafo), aqui, na
+% Tabela tab:modelo_base (gerar_tabelas.py) e no Desenvolvimento. FLOPs e tempo são medidos sobre
+% uma única entrada de 512 tokens (eval.py, inference_seq_len); "janela" designa a janela
+% deslizante da perplexity (1.024 tokens, passo de 512), e o 512 de uma e de outra coincidiam só
+% no número. Texto anterior: "126,58 GFLOPs por janela de 512 tokens" e "54,0~ms por janela de
+% 512 tokens".
+
+Além dessas métricas de referência, três aspectos do procedimento de avaliação condicionam a
+interpretação dos valores apresentados nas tabelas das seções seguintes: o regime de avaliação,
+a medição adotada como referência para as reduções de tempo de inferência e de energia, e as
+taxas de poda consideradas nas médias.
+% AJUSTE (02/12/2026) — a pedido do Enzo, que leu quatro aspectos na enumeração: "a referência
+% adotada para o tempo de inferência e a energia, e as taxas" fazia "a energia" parecer um item
+% à parte. O segundo aspecto passa a "a medição adotada como referência para as reduções de
+% tempo de inferência e de energia", aqui, na abertura do capítulo e na primeira frase do
+% parágrafo do segundo aspecto.
+
+O primeiro aspecto é o regime de avaliação. Com exceção do \textit{fine-tuning} de recuperação,
 todos os resultados foram obtidos em regime \textit{one-shot}, isto é, sem pós-treinamento após
 a poda. Por essa razão, as \textit{perplexities} reportadas
 não são comparáveis às de trabalhos que submetem o modelo a um pós-treinamento após a
 poda. Elas também não devem
-ser lidas como proposta de uso dos modelos podados, mas como medida do dano que cada
-estratégia, com cada esquema de poda, causa por si só. A análise do \textit{fine-tuning} de recuperação, mais adiante neste capítulo, mostra
-que esse dano é parcialmente reversível.
+ser lidas como proposta de uso dos modelos podados, mas como medida da degradação do
+desempenho preditivo que cada estratégia, com cada esquema de poda, causa por si só. Essa
+degradação corresponde ao aumento da \textit{perplexity} em relação à do modelo base. A análise
+do \textit{fine-tuning} de recuperação, mais adiante neste capítulo, mostra que essa degradação
+é parcialmente reversível.
 % AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 1.2): "substancialmente piores que as da
 % literatura" não tinha fonte; nenhuma obra citada traz perplexity comparável.
 
-A segunda é a dependência entre as medições de custo e a sessão de execução. As varreduras
-foram executadas em sessões distintas do ambiente Kaggle, e o mesmo modelo base registrou
-tempos de inferência de 40,5~ms, 54,0~ms e 46,3~ms por janela em três delas. O consumo de
-energia do modelo base variou de forma análoga, entre 1,176 e 1,616~Wh por avaliação completa
-do conjunto de teste. Por essa razão, a energia é sempre expressa pela redução relativa $\Delta
-E$ (Equação~\ref{eq:delta_e}), calculada em relação ao modelo base medido na mesma sessão, e
-nunca em valores absolutos. O tempo de inferência segue a mesma regra.
+O segundo aspecto é a medição adotada como referência para as reduções de tempo de inferência
+e de energia. A variação
+dessas métricas no modelo base é atribuída às condições de execução. No ambiente Kaggle, cada
+sessão de execução utiliza uma máquina alocada pela plataforma, e o tempo e a energia medidos
+dependem dessa máquina e da carga concorrente nela. Como as varreduras não foram executadas
+todas na mesma sessão, o mesmo modelo base registrou valores diferentes conforme a sessão. No
+caso do tempo de inferência, essa variação não decorre da imprecisão da medição. Em cada
+varredura, o desvio-padrão das 20 execuções cronometradas do modelo base não passou de
+1,5~ms, enquanto as médias diferiram em até 13,5~ms entre as varreduras.
+
+Em consequência, os valores absolutos de tempo e de energia de varreduras diferentes não são
+comparáveis entre si, pois a diferença entre eles pode decorrer da sessão, e não da poda.
+Dentro de uma varredura, por outro lado, as dez taxas de poda foram avaliadas em sequência, na
+mesma sessão. Assim, a única medição do modelo base obtida nas mesmas condições de um modelo
+podado é a da taxa de 0\% da sua varredura. A energia de cada modelo podado é, portanto,
+expressa pela redução relativa $\Delta E$ (Equação~\ref{eq:delta_e}), calculada em relação a
+essa medição, e não em valores absolutos. O tempo de inferência segue a mesma regra e é
+expresso pela redução relativa $\Delta T$, calculada pela mesma equação, com o tempo médio de
+inferência no lugar da energia. Essa
+referência compensa a diferença de condições entre as sessões, de modo que os valores de
+$\Delta E$ e de $\Delta T$ de varreduras diferentes podem ser comparados entre si. Ela não
+elimina, entretanto, toda a variação de medição, e a variação remanescente é considerada mais
+adiante neste capítulo, na análise do consumo de energia.
+% AJUSTE (02/12/2026, segunda rodada) — com a nova Tabela tab:tempo (pedido do orientador na
+% Seção 6.2: "incluir tabelas com os dados completos dessas medições"), o tempo de inferência
+% ganha a redução relativa Delta T, definida aqui junto de Delta E. Com a troca de ordem das
+% seções, a análise do consumo deixou de estar na seção seguinte. Texto anterior: "O tempo de
+% inferência segue a mesma regra. Essa referência [...] os valores de Delta E de varreduras
+% diferentes [...] a variação remanescente é considerada na seção seguinte, na interpretação
+% dos valores de Delta E."
 % AJUSTE: 04/11 — a pedido do Enzo, a frase sobre as emissões sai: elas não são métrica do
 % trabalho (razão em sec:metodologia_metricas e subsec:metrica_energia). Texto anterior:
 % As emissões de $\text{CO}_2$, que dependem adicionalmente do fator de carbono da rede
@@ -161,65 +356,429 @@ nunca em valores absolutos. O tempo de inferência segue a mesma regra.
 % configurações estão inutilizáveis: a 60\%, a menor perplexity entre as oito avaliadas é de
 % 1524,55, cerca de 61 vezes a do modelo base. As taxas de 60\% a 90\% continuam reportadas
 % nas tabelas, mas não entram nas médias.
-O resumo por varredura considera as taxas de poda de
+O terceiro aspecto é o conjunto de taxas de poda considerado nas médias. O resumo por
+varredura representa cada varredura por um único valor de cada métrica, a média geométrica da
+\textit{perplexity} e a média aritmética de $\Delta E$, calculadas apenas nas taxas de poda de
 10\% a 50\%. Esse limite decorre do critério definido na Metodologia: 50\% foi a maior taxa em
 que nenhuma camada atingiu o teto $r_{\max} = 0{,}95$ em nenhum dos esquemas de poda com
-análise de sensibilidade. Com $\beta = 1{,}0$, a 60\%, uma camada já atingiu o teto na poda por
-magnitude e duas na poda estruturada. A 90\%, foram 10 e 11 das 12 camadas, respectivamente.
+análise de sensibilidade. Com $\beta = 1{,}0$, a 60\%, uma camada já havia atingido o teto na poda
+por magnitude, e duas na poda estruturada. A 90\%, o teto foi atingido por 10 das 12 camadas na
+poda por magnitude e por 11 na poda estruturada.
+% AJUSTE (02/12/2026) — a pedido do Enzo, que não entendeu a quem se referia o "respectivamente":
+% cada número passa a vir junto da sua estratégia (sensibilidade.csv, beta = 1, sonda 50%: a 90%,
+% magnitude com 10 camadas no teto e estruturada com 11). Texto anterior: "a 60\%, uma camada já
+% atingiu o teto na poda por magnitude e duas na poda estruturada. A 90\%, foram 10 e 11 das 12
+% camadas, respectivamente."
 
 Esse limite não exclui configurações de interesse prático. A 60\%, a menor \textit{perplexity}
 entre as oito configurações avaliadas, quatro esquemas de poda em cada uma das duas
 estratégias, foi de 1.524,55, cerca de 61 vezes a do modelo base. As taxas de 60\% a 90\% são
-reportadas nas tabelas, mas não entram nas médias.
+reportadas nas tabelas, mas não entram nas médias. O limite de 50\%, portanto, aplica-se apenas
+às médias usadas na comparação entre esquemas de poda, e não ao escopo do estudo, que abrange as
+dez taxas de poda definidas na Metodologia, de 0\% a 90\%. Em particular, a análise do custo
+computacional e do consumo de energia considera todas elas.
+% AJUSTE (02/12/2026, segunda rodada) — o orientador sugeriu, na Seção 6.2, explicar por que a
+% análise trata das taxas de 10% a 50% enquanto as tabelas trazem de 0% a 90%, ou levar as
+% taxas de 60% a 90% para um apêndice. Decisão do Enzo: as tabelas ficam completas, e as duas
+% últimas frases deixam explícito que o limite vale só para as médias da comparação entre
+% esquemas de poda.
 
 % AJUSTE: 09/11 — citação só na primeira menção (orientador, 07/11): neste capítulo, Han2015 e
 % Li2017, quando só nomeiam o procedimento original dos métodos, dão lugar às seções do
 % Capítulo 3 que os resenham; "alocação" passa a "esquema de poda" em todo o capítulo.
-\section{Custo Computacional e Consumo de Energia}\label{sec:res_custo}
+\section{Poda sem Otimização}\label{sec:res_poda_sem}
 
+% AJUSTE (02/12/2026, terceira rodada) — seção nova, da reorganização por etapas (AJUSTE no início
+% do capítulo). Reúne o que a antiga Seção de custo computacional e consumo de energia
+% (sec:res_custo) e as antigas subseções da poda por magnitude e da poda estruturada, na antiga
+% Seção de desempenho preditivo (sec:res_qualidade), diziam dos esquemas de poda sem análise de
+% sensibilidade. Os comentários seguintes, até a abertura, vieram da antiga Seção de custo.
 % AJUSTE: 20/11/2026 — as perguntas (A) e (B) foram para a Introdução; remissão atualizada.
-Esta seção responde à pergunta (A): em que medida
-a redução de parâmetros se converte em redução de tempo de inferência e de consumo de energia.
-A Tabela~\ref{tab:custo} apresenta as grandezas calculadas a partir da arquitetura: parâmetros,
-tamanho e FLOPs. A Tabela~\ref{tab:energia} apresenta a grandeza medida durante a execução, a
-redução relativa de energia.
+% AJUSTE (02/12/2026) — nota geral do orientador na Seção 6.1 (a abertura da seção não repete a
+% do capítulo, que já diz que esta seção responde à pergunta (A)): a frase deixa de anunciar a
+% seção e passa a apresentar as tabelas, com a pergunta como finalidade. Texto anterior: "Esta
+% seção responde à pergunta (A): em que medida a redução de parâmetros se converte em redução
+% de tempo de inferência e de consumo de energia. A Tabela [...] apresenta".
+% AJUSTE (02/12/2026, segunda rodada) — revisão escrita do orientador sobre esta seção (antes
+% Seção 6.2; passou para depois do perfil de sensibilidade, ver a abertura do capítulo). Texto
+% anterior: commit 7495c0a, salvo a abertura, alterada na primeira rodada (AJUSTE acima).
+% (i) "conferir se a redação da pergunta A apresentada neste trecho corresponde exatamente à
+% versão final definida anteriormente": a pergunta passa a ser retomada com as palavras da
+% Introdução.
+% (ii) Organização: "esgotar toda a discussão referente à Tabela 8 antes de passar para a
+% análise da Tabela 9" e "ir direto ao ponto, destacando primeiro os aspectos e resultados mais
+% importantes, e deixar as observações secundárias para o final". A seção passa a ter três
+% partes, uma por tabela: grandezas calculadas (tab:custo), tempo de inferência (tab:tempo,
+% nova) e energia (tab:energia). Em cada uma, a poda estruturada vem primeiro; as variações da
+% poda por magnitude, observação secundária, ficam no fim, com o limiar de detecção, e a
+% resposta à pergunta (A) fecha a seção.
+% (iii) Tabela tab:custo: o título passa de "Custo calculado dos modelos podados" para os nomes
+% das três grandezas, como no texto ("sugiro uniformizar os termos"). O texto passa a dizer por
+% que há uma coluna por estratégia e por que a da estruturada é a do esquema não uniforme ("Não
+% ficou claro o motivo pelo qual a poda por magnitude adota uma alocação uniforme, enquanto a
+% poda estruturada utiliza uma abordagem não uniforme"; ele riscou "os valores"); o que são o
+% tamanho e os FLOPs; e por que 50% de poda não reduz 50% dos parâmetros (parâmetros podáveis,
+% 68,3% do total; cabeça de linguagem, 31% dos FLOPs, fora da poda). "O custo calculado não foi
+% reduzido" passa a nomear as grandezas ("Flops?"), "FLOPs" passa a "número de FLOPs", e "nas 10
+% taxas" passa a "em todas as configurações da poda por magnitude": ele sugeriu "situações de
+% poda", e "configuração" é o termo que a Metodologia define para cada uma delas.
+% (iv) Taxas de 60% a 90%: ele sugeriu levá-las para um apêndice. Decisão do Enzo: ficam nas
+% tabelas, e o texto explica que o limite de 50% vale apenas para as médias da comparação entre
+% esquemas (também na Seção 6.1), enquanto a pergunta (A) usa a faixa inteira.
+% (v) "incluir tabelas com os dados completos dessas medições" e "verificar se todas as
+% métricas definidas na metodologia estão, de fato, presentes": entra a Tabela tab:tempo, em
+% redução relativa ao modelo base da mesma varredura (decisão do Enzo, sem apêndice). O tempo
+% de inferência era a única métrica da Metodologia sem tabela.
+% (vi) "explicar o motivo dessas taxas de redução energética [...] por que podar 10% do modelo
+% resulta em uma redução de apenas 1%": entra a relação taxa de poda -> FLOPs -> energia, com as
+% razões calculadas dos CSVs (redução de energia / redução de FLOPs: de 0,37 a 0,82 a 10% e de
+% 0,83 a 1,01 de 50% a 90%, nos quatro esquemas da poda estruturada). Na poda por magnitude, a
+% explicação é a de que nenhuma computação foi removida.
+% (vii) "não são consideradas evidência de ganho da poda" e "não apresentou ganho de eficiência
+% detectável": "seria necessário apresentar um teste estatístico [...] Caso não seja realizado
+% [...] suavizar a redação". Decisão do Enzo: suavizar. O limiar passa a ser dito critério
+% declarado, sem teste de significância (cada varredura foi executada uma vez), e a
+% conclusão, tendência observada nos experimentos. Pela mesma razão, a resposta à pergunta (A)
+% troca "redução detectável" por "acima do limiar de detecção".
+% (viii) Último parágrafo: "situar explicitamente o leitor de que você está se referindo à poda
+% por magnitude com análise de sensibilidade", "retomar explicitamente que a análise continua
+% se baseando nos dados apresentados [na Tabela 9]" e "acrescentar os dados referentes ao
+% consumo de energia": os esquemas com e sem análise de sensibilidade são nomeados em cada
+% frase, as tabelas são retomadas, e entram os valores de Delta E e Delta T da poda por
+% magnitude com análise de sensibilidade. Nas Tabelas tab:tempo e tab:energia, o nome da
+% estratégia passa de itálico a negrito, para separar os dois grupos de linhas.
+Na Etapa~2, cada estratégia de poda foi aplicada com os dois esquemas de poda que não utilizam a
+análise de sensibilidade, o uniforme e o não uniforme, nas dez taxas de poda, o que resultou em
+quatro varreduras. Na pergunta (A), investiga-se em que medida a redução do número de parâmetros
+obtida pela poda não estruturada e pela poda estruturada se converte em redução do tempo de
+inferência e do consumo de energia. O desempenho preditivo dessas varreduras, apresentado
+primeiro, serve de referência para os esquemas de poda com análise de sensibilidade, na seção
+seguinte. O custo computacional e o consumo de energia, apresentados em seguida, respondem à
+pergunta (A).
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas. Texto anterior, na abertura da
+% antiga Seção de custo: "Na pergunta (A), investiga-se [...] do consumo de energia. Para
+% respondê-la, analisam-se primeiro as grandezas calculadas a partir da arquitetura dos modelos
+% podados e, em seguida, as grandezas medidas durante a execução, o tempo de inferência e a
+% energia." A pergunta fica com as mesmas palavras. Entram a frase que diz quais varreduras
+% compõem a Etapa 2 e a ordem das subseções; o plano da análise do custo vai para a abertura da
+% subseção de custo computacional.
 
-Na Tabela~\ref{tab:custo}, os parâmetros da poda por magnitude correspondem aos não nulos, e os
-valores referem-se ao esquema de poda uniforme. O esquema de poda não uniforme produz os mesmos
-valores, pois nenhum dos dois altera a arquitetura. Na poda estruturada, os valores referem-se
-ao esquema de poda não uniforme, e os demais esquemas removem frações de parâmetros que diferem
-dele em até 2,1 pontos percentuais. Na Tabela~\ref{tab:energia}, $\Delta E$
-(Equação~\ref{eq:delta_e}) é calculado em relação ao modelo base medido na mesma sessão. Nas
-duas tabelas, $\beta$ corresponde ao parâmetro de intensidade.
+As tabelas desta seção apresentam todas as taxas de poda avaliadas, de 0\% a 90\%. Como
+indicado no início deste capítulo, o limite de 50\% restringe apenas as médias usadas na
+comparação entre esquemas de poda, pois acima dele o esquema de poda com análise de
+sensibilidade deixa de diferenciar as camadas. A pergunta (A), por sua vez, refere-se à relação
+entre a redução de parâmetros e a redução de custo, que é observada em toda a faixa avaliada,
+inclusive nas taxas mais altas, em que essa redução é maior.
+
+\subsection{Desempenho Preditivo}\label{subsec:sem_desempenho}
+
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: os parágrafos dos esquemas de poda
+% sem análise de sensibilidade, antes nas subseções subsec:aloc_magnitude e
+% subsec:aloc_estruturada, vêm para cá, e a Tabela tab:qualidade_sem, com as duas estratégias,
+% substitui, para esses esquemas, as Tabelas tab:comp_magnitude e tab:comp_estruturada. Na
+% primeira, o orientador anotou: "não inclui o valor referente ao modelo base". O valor estava na
+% linha de 0%, e passa a uma linha própria, "Modelo base (0%)", no topo da tabela (decisão do
+% Enzo). Textos anteriores das duas aberturas: "A Tabela [comp_magnitude] apresenta a perplexity
+% dos quatro esquemas de poda na poda por magnitude, sem pós-treinamento. O menor valor de cada
+% taxa está em negrito. No esquema de poda não uniforme, a perplexity diminuiu de 70% a 90%,
+% comportamento analisado ao final desta seção." e "A Tabela [comp_estruturada] apresenta a
+% perplexity dos quatro esquemas de poda na poda estruturada, sem pós-treinamento. O menor valor
+% de cada taxa está em negrito. Nos quatro esquemas de poda, a perplexity diminuiu entre algumas
+% taxas de poda consecutivas, comportamento analisado adiante."
+% AJUSTE: 09/11 — regra das legendas do orientador (07/11, "Deixar na tabela apenas um
+% título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
+% legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
+A Tabela~\ref{tab:qualidade_sem} apresenta a \textit{perplexity} dos modelos podados com os
+esquemas de poda uniforme e não uniforme, sem pós-treinamento, nas duas estratégias. A primeira
+linha apresenta a \textit{perplexity} do modelo base. Em cada estratégia, o menor valor de cada
+taxa de poda está em negrito. Em algumas taxas de poda consecutivas, a \textit{perplexity}
+diminuiu com o aumento da taxa, comportamento analisado mais adiante neste capítulo.
+
+\begin{table}[htb]
+\centering
+\caption{\textit{Perplexity} dos modelos podados sem análise de sensibilidade, por taxa de poda.}
+\label{tab:qualidade_sem}
+\small
+\input{06_capitulo/tabelas/qualidade_sem}
+\fonte{Elaboração própria.}
+\end{table}
+
+Na poda por magnitude, o crescimento da \textit{perplexity} acentuou-se em torno da taxa de
+30\%. Até 20\%, o acréscimo foi de 0,2 a 2,1 pontos. A 40\%, a
+\textit{perplexity} atingiu 165,20 no esquema de poda não uniforme e 104,82 no uniforme. A
+50\%, atingiu 1.096,50 e 473,28, respectivamente. Pelo limite de 5\%,
+que corresponde a uma \textit{perplexity} de até 26,43,
+o desempenho preditivo foi preservado apenas a 10\%. A 20\%, os dois esquemas de poda já
+excederam esse limite, com 26,87 e 27,22.
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: como o parágrafo vem logo depois da
+% tabela com as duas estratégias, a primeira frase passa a nomear a estratégia. Texto anterior:
+% "Nos esquemas de poda sem análise de sensibilidade, o crescimento da perplexity acentuou-se
+% em torno da taxa de 30%."
+% AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 1.2): "praticamente gratuita" e "região utilizável
+% [...] até 20%" não tinham critério e contradiziam o limite de 5% (sec:res_tradeoff).
+
+Na poda por magnitude, a comparação entre os esquemas de poda uniforme e não uniforme dependeu
+da taxa de poda. O esquema de poda não uniforme apresentou valores ligeiramente menores
+até 20\%, e o uniforme, de 30\% a 70\%. Em 80\% e 90\%, o não uniforme voltou a apresentar
+valores menores. Nessas duas taxas, entretanto, ambos os modelos apresentaram
+\textit{perplexity} acima de 4.600, de modo que a comparação não tem consequência prática.
+Portanto, na poda por magnitude, de 30\% a 70\%, o esquema de poda uniforme foi superior ao não
+uniforme. Esse resultado é contraintuitivo, pois o
+esquema de poda não uniforme distribui a poda com base na magnitude dos pesos, enquanto o
+uniforme não utiliza nenhuma medida de importância. Trata-se do primeiro indício de que a
+magnitude do peso não é, isoladamente, uma medida suficiente da importância de um parâmetro.
+% AJUSTE (03/12/2026) — a pedido do Enzo: com a reorganização por etapas, o parágrafo passou a
+% vir depois de uma tabela com as duas estratégias sem nomear nenhuma, e o resultado vale só
+% para a poda por magnitude (na estruturada, o não uniforme vence de 30% a 50%). O intervalo
+% "de 30% a 50%" não decorria da frase anterior, que mostra o uniforme melhor de 30% a 70% e
+% só descarta 80% e 90%. Texto anterior: "A comparação entre os dois esquemas de poda sem
+% análise de sensibilidade dependeu da taxa de poda. [...] Portanto, de 30% a 50%, o esquema de
+% poda uniforme foi superior ao não uniforme."
+% AJUSTE (03/12/2026, segunda alteração) — a pedido do Enzo: "entre os dois esquemas de poda sem
+% análise de sensibilidade" passa a "entre os esquemas de poda uniforme e não uniforme". A expressão
+% vinha da antiga tabela da poda por magnitude, com quatro esquemas, em que separava dois deles;
+% na Tabela tab:qualidade_sem só há esses dois, e ela sugeria comparação com a sensibilidade.
+
+Na poda estruturada, a perda de desempenho preditivo em regime \textit{one-shot} foi
+elevada. Com 10\% das estruturas removidas, a \textit{perplexity}
+do esquema de poda não uniforme passou de 25,17 para 356,20, enquanto a da poda por magnitude,
+à mesma taxa, foi de 25,40. Nenhuma taxa de poda ficou dentro do limite de 5\% na poda
+estruturada sem pós-treinamento. Esse resultado é coerente com o método original de
+\citeonline{Li2017}, em que a poda por norma $L_1$ é seguida de pós-treinamento.
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: o custo da poda estruturada passa a
+% ser apresentado depois do desempenho preditivo. Texto anterior: "Na poda estruturada, a redução
+% de custo foi acompanhada de elevada perda de desempenho preditivo em regime one-shot."
+
+Na poda estruturada, a comparação entre os esquemas de poda uniforme e não uniforme teve
+resultado inverso ao da poda por magnitude: o esquema de poda não uniforme apresentou os menores
+valores em todas as taxas, com exceção da de 20\%. O esquema de poda uniforme, por sua vez,
+degradou-se fortemente em taxas altas, com \textit{perplexity} de 53.313 a 80\% e de 827.316 a
+90\%, contra 7.620 e 5.823 do não uniforme. Considerados em conjunto, os resultados das duas
+estratégias mostram que nem o esquema de poda uniforme nem o não uniforme foi superior nas duas,
+o que motiva a análise de sensibilidade.
+% AJUSTE (03/12/2026) — a pedido do Enzo: "Entre os esquemas de poda sem análise de
+% sensibilidade" vinha da antiga tabela da poda estruturada (tab:comp_estruturada), com quatro
+% esquemas, em que separava dois deles; na Tabela tab:qualidade_sem só há o uniforme e o não
+% uniforme, e a expressão sugeria comparação com a sensibilidade. A frase passa a nomear a
+% estratégia e os dois esquemas. Textos anteriores: "Entre os esquemas de poda sem análise de
+% sensibilidade, o resultado foi inverso ao da poda por magnitude: [...]" e "[...] nenhum dos
+% dois esquemas de poda sem análise de sensibilidade foi superior em ambas, o que motiva [...]".
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: a explicação pela divergência
+% entre os perfis de sensibilidade, que só são apresentados na seção seguinte, passa à
+% subsec:perfis_divergem, depois do resultado que a fundamenta (ESTILO, nenhum resultado antes
+% do método que o produz). Texto anterior, ao final deste parágrafo: "Uma explicação possível,
+% não testada neste trabalho, decorre da divergência entre os perfis de sensibilidade das duas
+% estratégias: como a magnitude do peso e a norma da estrutura refletem aspectos diferentes da
+% importância de uma camada, o esquema de poda não uniforme, que se baseia nessas grandezas,
+% pode obter bons resultados em uma estratégia e não na outra."
+
+% AJUSTE (03/12/2026) — decisão do Enzo: a comparação entre cabeças de atenção e neurônios do MLP,
+% feita com os alvos isolados da poda estruturada, sai dos Resultados. Ela não tinha tabela nem
+% figura, a Metodologia não a previa, e não responde às perguntas (A) e (B). As quatro varreduras
+% dos alvos isolados deixam de ser contadas na Seção sec:res_protocolo, e o Desenvolvimento
+% passa a dizer só que a implementação admite os alvos isolados (AJUSTES de mesma data). Os
+% números conferiam com codigo/resultados/estruturada.csv (coluna alvo). Texto removido:
+% "A comparação entre os dois tipos de estrutura, realizada com os alvos isolados, indicou que a
+% remoção de cabeças de atenção degradou menos o modelo que a remoção de neurônios do MLP. A
+% única exceção foi a taxa de 10\% no esquema de poda não uniforme, com \textit{perplexity} de
+% 237 contra 139. Com 129 das 144 cabeças removidas (90\%), a \textit{perplexity} foi de 781,
+% enquanto a remoção de neurônios do MLP à mesma taxa produziu valores acima de 3.900. Além
+% disso, no esquema de poda não uniforme, a curva das cabeças não foi monotônica: apresentou
+% mínimo local em torno de 30\%, com \textit{perplexity} de 162, inferior aos 237 obtidos com
+% 10\% das cabeças removidas. Esse resultado é compatível com a redundância das cabeças de
+% atenção observada por \citeonline{Michel2019}. Por outro lado, os neurônios do MLP concentram
+% cerca de dois terços dos parâmetros podáveis, de modo que a poda restrita às cabeças tem
+% alcance limitado como estratégia de compressão."
+
+\subsection{Custo Computacional}\label{subsec:sem_custo}\label{sec:res_custo}
+
+Para responder à pergunta (A), analisam-se primeiro as grandezas calculadas a partir da
+arquitetura dos modelos podados e, em seguida, o tempo de inferência, medido durante a execução.
+A energia, também medida durante a execução, é analisada na subseção seguinte.
+% AJUSTE (02/12/2026, terceira rodada) — frase vinda da abertura da antiga Seção de custo (ver a
+% abertura desta seção), com a indicação de onde fica cada grandeza medida.
+
+A Tabela~\ref{tab:custo} apresenta o número de parâmetros, o tamanho em memória e o número de
+FLOPs dos modelos podados. As três grandezas são calculadas a partir das dimensões das matrizes
+do modelo. O tamanho em memória corresponde ao espaço ocupado pelos parâmetros, com 4
+\textit{bytes} cada. O número de FLOPs corresponde à quantidade de operações de ponto
+flutuante, multiplicações e somas, executadas pelos módulos do modelo para processar uma entrada
+de 512 \textit{tokens}, e mede, portanto, o volume de computação de uma inferência. Como
+descrito no Desenvolvimento, as multiplicações de matrizes internas ao cálculo da atenção,
+cerca de 7\% do custo do modelo base, não entram nessa contagem.
+% AJUSTE (02/12/2026) — a pedido do Enzo: "processar uma janela de 512 tokens" passa a
+% "processar uma entrada de 512 tokens" (motivo no AJUSTE de mesma data em sec:res_protocolo).
+
+A tabela traz uma coluna por estratégia. Na poda por magnitude, o número de parâmetros
+corresponde aos parâmetros não nulos, e os valores são os mesmos nos dois esquemas de poda,
+na precisão da tabela. Em cada taxa, os dois esquemas anulam a mesma quantidade de pesos, e
+nenhum altera as dimensões das matrizes. Na poda estruturada, os esquemas de poda removem
+quantidades ligeiramente diferentes de parâmetros na mesma taxa, porque a remoção de estruturas
+é discreta e cada esquema arredonda de forma diferente o número de estruturas removidas de cada
+camada. A coluna da poda estruturada apresenta o esquema de poda não uniforme, que, por ordenar
+as estruturas de todo o modelo de uma só vez, foi o que mais se aproximou da taxa de poda em
+todas as taxas avaliadas. Esse esquema removeu 9,90\% dos parâmetros podáveis a 10\% e
+89,84\% a 90\%, e o esquema de poda uniforme removeu frações até 2,1 pontos percentuais menores.
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: a tabela passa a ser lida só com os
+% dois esquemas sem análise de sensibilidade (os com análise são tratados na seção seguinte).
+% Texto anterior: "os valores são os mesmos nos quatro esquemas de poda [...] Em cada taxa,
+% todos os esquemas anulam [...] e os demais esquemas removeram frações que diferem dessas em
+% até 2,1 pontos percentuais" (o 2,1 é do uniforme; os com análise ficam em até 1,4, sempre
+% abaixo do não uniforme; esparsidade_real dos CSVs).
 % AJUSTE: 09/11 — regra das legendas do orientador (07/11, "Deixar na tabela apenas um
 % título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
 % legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
 
 \begin{table}[htb]
 \centering
-\caption{Custo calculado dos modelos podados, por taxa de poda.}
+\caption{Número de parâmetros, tamanho em memória e número de FLOPs dos modelos podados, por
+taxa de poda.}
 \label{tab:custo}
 \small
 \input{06_capitulo/tabelas/custo}
 \fonte{Elaboração própria.}
 \end{table}
 
+Nas duas estratégias, a redução do número de parâmetros foi menor que a taxa de poda. A 50\%,
+o modelo passou de 124,4~M para cerca de 82~M parâmetros, uma redução de 34\%, e não de 50\%. A
+90\%, a redução foi de 61\%. Essa diferença decorre de a taxa de poda ser relativa aos
+parâmetros podáveis, e não ao total do modelo, como definido na Metodologia. No GPT-2
+\textit{small}, os parâmetros podáveis são os 84.934.656 pesos das 48 matrizes de projeção das
+camadas, 68,3\% do total. Os demais, entre eles os \textit{embeddings} de \textit{token} e de
+posição, permanecem em todas as taxas. Assim, uma taxa de 50\% remove cerca de 42,5 milhões de
+parâmetros, 34\% do total, e mesmo a remoção de todos os parâmetros podáveis reduziria o modelo
+em cerca de 68\%. Pelo mesmo motivo, a redução do número de FLOPs também é menor que a taxa de
+poda. A cabeça de linguagem, que não é podada, responde por 39,52 dos 126,58 GFLOPs do modelo
+base, 31\% do total, pois projeta cada \textit{token} sobre as 50.257 entradas do vocabulário.
+As matrizes podáveis respondem por 86,97 GFLOPs, 69\% do total.
+
+Na poda estruturada, as três grandezas diminuíram na mesma proporção que o número de
+parâmetros, pois as estruturas removidas deixam de existir e as matrizes passam a ter
+dimensões menores. A 90\%, o número de parâmetros diminuiu 61\%, o tamanho em memória, 61\%, e
+o número de FLOPs, 62\%, valor que corresponde à remoção de 90\% dos FLOPs das matrizes
+podáveis.
+
+Na poda por magnitude, apenas o número de parâmetros não nulos diminuiu, de 124,4~M para
+48,0~M entre as taxas de 0\% e 90\%, uma redução de 61\%. O tamanho em memória e o número de
+FLOPs, entretanto, permaneceram em 474,70~MB e 126,58~G em todas as configurações da poda por
+magnitude. Esse resultado decorre de os pesos serem anulados, e não removidos. As matrizes
+conservam suas dimensões, e as operações executadas são as mesmas, inclusive as multiplicações
+por zero. Portanto, quanto às grandezas calculadas, as duas estratégias reduziram o número de
+parâmetros na mesma proporção, mas apenas a poda estruturada reduziu o tamanho em memória e o
+número de FLOPs.
+
+As grandezas medidas durante a execução são apresentadas em redução relativa ao modelo base da
+mesma varredura, conforme o segundo aspecto apresentado no início deste capítulo. A
+Tabela~\ref{tab:tempo_sem} apresenta a redução relativa do tempo de inferência, $\Delta T$, por
+taxa de poda, com uma linha por esquema de poda, agrupadas por estratégia. Valores negativos
+indicam aumento do tempo de inferência em relação ao modelo base.
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: a tabela de tempo passa a ter só
+% os dois esquemas sem análise de sensibilidade. Texto anterior: "A Tabela [tempo] apresenta a
+% redução relativa do tempo de inferência, Delta T, por taxa de poda. As linhas estão agrupadas
+% por estratégia. Em cada estratégia, os esquemas de poda sem análise de sensibilidade, uniforme
+% e não uniforme, aparecem separados dos esquemas de poda com análise de sensibilidade, avaliados
+% com as duas intensidades, beta = 1,0 e beta = 0,5. Valores negativos [...]"
+
 \begin{table}[htb]
 \centering
-\caption{Redução relativa de energia, por taxa de poda (\%).}
-\label{tab:energia}
+\caption{Redução relativa do tempo de inferência dos modelos podados sem análise de
+sensibilidade, por taxa de poda (\%).}
+\label{tab:tempo_sem}
 \small
-\input{06_capitulo/tabelas/energia}
+\input{06_capitulo/tabelas/tempo_sem}
 \fonte{Elaboração própria.}
 \end{table}
 
-Na poda por magnitude, o custo calculado não foi reduzido. Entre as taxas de 0\% e 90\%, o
-número de parâmetros não nulos passou de 124,4~M para 48,0~M, uma redução de 61\%. O tamanho em
-memória e os FLOPs, entretanto, permaneceram em 474,70~MB e 126,58~G nas 10 taxas. Esse
-resultado decorre de os pesos serem anulados, e não removidos:
-as matrizes conservam suas dimensões, e as operações
-executadas são as mesmas. Assim, a redução de 61\% aparece na contagem de parâmetros, mas não
-na memória ocupada nem nas operações executadas.
+Na poda estruturada, o tempo de inferência diminuiu com a taxa de poda nos dois esquemas de
+poda. No esquema de poda não uniforme, a redução passou de 3,2\% a 10\% para 55,5\% a 90\%, e,
+no uniforme, de 4,4\% para 57,6\%. Na poda por magnitude, os valores ficaram entre $-$1,3\% e
+6,1\%. Esses valores são analisados ao final da subseção seguinte, junto com os de energia da
+mesma estratégia.
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: os números passam a ser os dos
+% dois esquemas sem análise (tempo_sem). Texto anterior: "Na poda estruturada, o tempo de
+% inferência diminuiu com a taxa de poda nos quatro esquemas de poda. No esquema de poda não
+% uniforme, a redução passou de 3,2% a 10% para 55,5% a 90%, e, a 90%, os quatro esquemas
+% ficaram entre 55,5% e 58,1%. Na poda por magnitude, os valores ficaram entre -3,4% e 6,4%.
+% Esses valores são analisados ao final desta seção, junto com os de energia da mesma
+% estratégia."
+
+\subsection{Consumo de Energia}\label{subsec:sem_energia}
+
+A Tabela~\ref{tab:energia_sem} apresenta a redução relativa de energia, $\Delta E$
+(Equação~\ref{eq:delta_e}), com a mesma organização da Tabela~\ref{tab:tempo_sem}.
+
+\begin{table}[htb]
+\centering
+\caption{Redução relativa de energia dos modelos podados sem análise de sensibilidade, por taxa
+de poda (\%).}
+\label{tab:energia_sem}
+\small
+\input{06_capitulo/tabelas/energia_sem}
+\fonte{Elaboração própria.}
+\end{table}
+
+Na poda estruturada, a energia também diminuiu com a taxa de poda nos dois esquemas de poda.
+No esquema de poda não uniforme, $\Delta E$ passou de 2,5\% a 10\% para 58,7\% a 90\%. Com 90\%
+das estruturas removidas, nesse esquema, a redução de 59\% na energia acompanhou as reduções de
+61\% no número de parâmetros, de 61\% no tamanho em memória, de 62\% no número de FLOPs e de
+56\% no tempo de inferência.
+
+A redução de energia, entretanto, não foi proporcional à taxa de poda em nenhuma das duas
+estratégias. Na poda por magnitude, essa desproporção decorre do resultado da
+Tabela~\ref{tab:custo}, pois nenhuma operação foi removida, e as pequenas variações medidas
+são analisadas ao final desta seção. Na poda estruturada, a remoção de 10\% das estruturas reduziu a energia em 2,5\% a 5,3\%, conforme o esquema de poda, e
+a de 90\%, em 58,7\% a 60,0\%. Dois fatores contribuem para essa relação. O primeiro é o
+observado na Tabela~\ref{tab:custo}. Como a taxa de poda é relativa às estruturas podáveis, a
+remoção de 10\% delas reduziu o número de FLOPs em cerca de 6,5\%, e a de 90\%, em cerca de 61\%.
+A redução de energia deve, portanto, ser comparada à redução do número de FLOPs, e não à taxa
+de poda. O número de FLOPs mede o volume de computação, do qual depende o tempo de execução, e
+a energia consumida corresponde à potência multiplicada por esse tempo. Essa relação,
+entretanto, depende dos modelos comparados. \citeonline{Henderson2020} mediram a energia e o
+tempo de inferência de redes pré-treinadas de classificação de imagens e verificaram que, entre
+arquiteturas diferentes, o número de FLOPs praticamente não se correlacionou com essas
+grandezas, com coeficientes de determinação de 0,083 para a energia e de 0,005 para o tempo.
+Entre as versões da rede VGG, que executam os mesmos tipos de operação em quantidades
+diferentes, os coeficientes foram de 0,999 e 0,998. A poda estruturada corresponde a esse
+segundo caso, pois reduz a quantidade de operações sem alterar os seus tipos. Os modelos podados
+executam as mesmas multiplicações de matrizes do modelo base, com dimensões menores.
+Coerentemente, a redução de energia acompanhou a do tempo de inferência
+(Tabela~\ref{tab:tempo_sem}). De 50\% a 90\%, nos dois esquemas de poda, a redução de energia
+correspondeu a 83\% a 101\% da redução do número de FLOPs.
+
+O segundo fator é a variação das medições, que pesa mais nas taxas baixas.
+\citeonline{Henderson2020} apontam, entre as fontes de erro da medição de energia, os erros das
+leituras de potência fornecidas pelo \textit{hardware} e a leitura periódica dessa potência, que
+pode não representar toda a execução, e recomendam que a energia de modelos diferentes seja
+comparada pelo erro-padrão de várias execuções. A 10\%, a redução de energia correspondeu a
+apenas 37\% a 82\% da redução do número de FLOPs, conforme o esquema de poda. Nessa taxa, a
+redução esperada, de cerca de 6,5\%, é da mesma ordem que a variação das medições de energia do
+próprio modelo base, que diferiu 7\% entre as varreduras não uniforme e uniforme da poda
+estruturada, de 1,176 para 1,261~Wh. Dessa forma, os valores medidos a 10\% não permitem
+separar o efeito da poda dessa variação. Com o aumento da taxa, a redução do número de FLOPs
+cresce, e a variação das medições passa a ter peso relativamente menor.
+% AJUSTE (02/12/2026) — item 7 das decisões do Enzo sobre a revisão do orientador: a
+% explicação de por que Delta E não é proporcional à taxa de poda, antes feita só com os dados
+% próprios, ganha referência da literatura, a pedido do Enzo ("algo que seja factível e entre
+% bem no nosso trabalho"). Henderson2020 já estava na bibliografia e é citado na Metodologia
+% (relato sistemático do consumo). Conferido no PDF do JMLR, v. 21, n. 248, em 02/12/2026:
+% (i) Seção 5.1, Exemplo 3 e Figura 3 (p. 13-14): 50.000 inferências em redes pré-treinadas de
+% classificação de imagens; entre arquiteturas, R2 = 0,083 (energia) e 0,005 (tempo); entre
+% as versões da VGG, "relying on the same operation types, but with different numbers of
+% operations", R2 = 0,999 e 0,998; (ii) Apêndice G (p. 41-42): fontes de erro do próprio
+% rastreador (erro das APIs de hardware, sensor da NVIDIA "accurate to within +/- 5 watts",
+% leitura periódica da potência que pode não representar a execução) e a recomendação de
+% "report standard errors across several runs" ao comparar a energia de modelos. O CodeCarbon
+% também lê a potência periodicamente (a cada 1 s, conforme o Desenvolvimento). O parágrafo
+% foi dividido em dois, um para cada fator, porque ficaria com mais de meia página. Afora as
+% frases com a citação, o texto não mudou. Alternativa não utilizada: Li2017 (Tabela 3,
+% Apêndice 6.2: "the saved inference time is close to the FLOP reduction"), já resenhado no
+% Capítulo 3 com esse dado. Texto anterior: nada entre "multiplicada por esse tempo." e
+% "Coerentemente", nem entre "pesa mais nas taxas baixas." e "A 10%".
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: "nos quatro esquemas" passa a
+% "nos dois esquemas" (no parágrafo anterior e neste), e a faixa de energia a 90% passa a ser a
+% dos dois esquemas sem análise (58,7% a 61,6% com os quatro). As razões entre a redução de
+% energia e a de FLOPs não mudam (83% a 101% de 50% a 90% e 37% a 82% a 10%, extremos nos
+% esquemas não uniforme e uniforme).
 
 % AJUSTE: 04/11 — a pedido do Enzo, parágrafo reescrito de forma mais didática. Correções
 % conferidas em magnitude.csv: "monótona" não vale na alocação uniforme (3,0% a 20% e 2,4% a
@@ -258,19 +817,25 @@ na memória ocupada nem nas operações executadas.
 % (Seção sec:res_protocolo). Além disso, sua causa não pode ser determinada por este
 % protocolo: como as taxas foram sempre executadas em ordem crescente, o efeito da taxa não se
 % separa do efeito da ordem de execução."
-A Tabela~\ref{tab:energia} registra, entretanto, reduções de energia de 1,7\% a 9,0\% na poda
-por magnitude. Esse resultado não contradiz o anterior, pois as duas tabelas apresentam
-grandezas de naturezas diferentes. O tamanho e os FLOPs são calculados a partir das dimensões
-das matrizes e, portanto, não dependem dos valores dos pesos: um peso anulado é contado como
-qualquer outro. A energia e o tempo de inferência, por sua vez, são medidos durante a execução
-e podem variar mesmo quando a arquitetura é a mesma.
+Por fim, na poda por magnitude, as Tabelas~\ref{tab:tempo_sem} e~\ref{tab:energia_sem} registraram
+variações pequenas de tempo e de energia, embora o tamanho em memória e o número de FLOPs não
+tenham mudado. Esse resultado não contradiz o da Tabela~\ref{tab:custo}, pois as tabelas
+apresentam grandezas de naturezas diferentes. O tamanho e os FLOPs são calculados a partir das
+dimensões das matrizes e, portanto, não dependem dos valores dos pesos. Um peso anulado é
+contado como qualquer outro. A energia e o tempo de inferência, por sua vez, são medidos durante
+a execução e podem variar mesmo quando a arquitetura é a mesma.
 
-Nas varreduras da poda por magnitude, $\Delta E$ cresceu lentamente com a taxa de poda, até
-cerca de 9\% na taxa de 90\%. O tempo de inferência também diminuiu: 5,4\% entre os extremos,
-de 53,96 para 51,04~ms no esquema de poda uniforme. Essas reduções foram menores que a
-variação do próprio modelo base entre sessões. Além disso,
-elas não se acumularam de uma varredura para a seguinte: a varredura não uniforme terminou
-com 1,429~Wh, a 90\%, e a varredura uniforme, executada em seguida, registrou 1,572~Wh a 0\%.
+Na poda por magnitude sem análise de sensibilidade, isto é, com os esquemas de poda uniforme e
+não uniforme, $\Delta E$ cresceu lentamente com a taxa de poda, de 1,7\% e 2,1\% a 10\% até
+cerca de 9\% a 90\%, e $\Delta T$ variou entre $-$1,3\% e 6,1\%. Essas
+variações foram menores que a variação do próprio modelo base entre sessões. Além disso, elas
+não se acumularam de uma varredura para a seguinte. A varredura não uniforme terminou com
+1,429~Wh, a 90\%, e a varredura uniforme, executada em seguida, registrou 1,572~Wh a 0\%.
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: a frase sobre a poda por magnitude
+% com análise de sensibilidade vai para a subseção de consumo de energia da seção seguinte. Texto
+% anterior, depois de "e Delta T variou entre -1,3% e 6,1%.": "Na poda por magnitude com análise
+% de sensibilidade, com beta = 1,0 e beta = 0,5, Delta E ficou entre 3,5% e 7,1%, e Delta T,
+% entre -3,4% e 6,4%."
 
 A causa dessas reduções não pode ser determinada por este protocolo, pois há duas explicações
 possíveis, que ele não separa. A primeira é um efeito dos próprios pesos nulos.
@@ -283,41 +848,72 @@ ao longo da execução se confunde com o efeito da taxa. Verificar qual das duas
 exigiria executar as taxas em outra ordem, o que não foi feito.
 
 Qualquer que seja a causa, essas reduções fornecem uma referência para o restante da análise.
-Como ocorreram sem que
-nenhuma estrutura fosse removida, reduções de até cerca de 10\% em tempo ou energia não são
-consideradas evidência de ganho da poda. Esse valor, definido a partir desses resultados, é
-adotado como \textbf{limiar de detecção} do protocolo. Segundo esse critério, os valores da
-poda por magnitude na Tabela~\ref{tab:energia} são reportados, mas não são interpretados como
-redução de consumo decorrente da poda: na GPU Tesla T4 utilizada, sem suporte de
-\textit{hardware} ou de \textit{kernels} para esparsidade, a poda não estruturada não
-apresentou ganho de eficiência detectável.
+Como ocorreram sem que nenhuma estrutura fosse removida, adota-se, como critério deste
+trabalho, que reduções de até cerca de 10\% em tempo ou energia não são atribuídas à poda. Esse
+valor, definido a partir desses resultados, é adotado como \textbf{limiar de detecção} do
+protocolo. O limiar corresponde a um critério declarado, e não ao resultado de um teste de
+significância estatística, que exigiria repetir cada varredura em sessões diferentes, o que não
+foi feito. Segundo esse critério, os valores da poda por magnitude nas
+Tabelas~\ref{tab:tempo_sem} e~\ref{tab:energia_sem} são reportados, mas não são interpretados como
+redução de consumo decorrente da poda. Assim, na GPU Tesla T4 utilizada, sem suporte de
+\textit{hardware} ou de \textit{kernels} para esparsidade, a tendência observada nos
+experimentos foi a de que a poda não estruturada não reduziu o tempo de inferência nem o consumo
+de energia além desse limiar. Na poda estruturada, por sua vez, a redução de energia superou o
+limiar a partir de 30\% no esquema de poda não uniforme (13,5\%) e, a 90\%, foi quase seis
+vezes maior que ele.
 
-Na poda estruturada, o custo foi reduzido de forma proporcional ao número de parâmetros. Com
-90\% das estruturas removidas, no esquema de poda não uniforme, o tamanho em memória diminuiu
-61\%, os FLOPs, 62\%, a energia, 59\%, e o tempo de inferência, 56\%. Essas reduções
-acompanharam a redução de 61\% no número de parâmetros. Nesse esquema de poda, a redução de
-energia superou o limiar de detecção a 30\% (13,5\%) e, a 90\%, foi quase seis vezes
-maior que ele. Os resultados das duas estratégias respondem, em conjunto, à pergunta (A): na
-GPU Tesla T4 utilizada, a redução de parâmetros só se converteu em redução detectável de
-consumo quando a poda removeu estruturas inteiras da arquitetura, e não quando apenas anulou
-pesos.
+Os resultados das duas estratégias respondem, em conjunto, à pergunta (A). Na GPU Tesla T4
+utilizada, a redução de parâmetros converteu-se em redução de tempo de inferência e de consumo
+de energia acima do limiar de detecção apenas quando a poda removeu estruturas inteiras da
+arquitetura, e não quando apenas anulou pesos. Na poda estruturada, a partir da taxa de 50\%,
+a redução de energia correspondeu a 83\% a 101\% da redução do número de FLOPs, e a taxa de
+90\% reduziu o consumo de energia em 59\% no esquema de poda não uniforme.
 % AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 3): a conclusão ganha o escopo da T4 e do limiar.
 % Texto anterior: "a redução de parâmetros só se converte em redução de consumo quando a poda
 % remove estruturas inteiras da arquitetura, e não quando apenas as zera."
 
-Os esquemas de poda com análise de sensibilidade apresentaram o mesmo comportamento, o que era
-esperado, pois alteram a distribuição da poda entre as camadas, e não o tipo de elemento
-removido. Na poda por magnitude, $\Delta E$ permaneceu abaixo do limiar de detecção em todos os
-esquemas de poda. Na poda estruturada, os quatro esquemas de poda apresentaram valores próximos
-de $\Delta E$ em cada taxa. A 50\%, por exemplo, os valores foram de 28,6\% (não uniforme),
-34,3\% (uniforme), 32,6\% ($\beta = 1{,}0$) e 33,1\% ($\beta = 0{,}5$). A maior diferença entre
-os esquemas, de 6,3 pontos percentuais, ocorreu a 20\%. Essa diferença é da ordem da variação
-do próprio modelo base dentro de um mesmo arquivo de resultados: 1,176~Wh na varredura não
-uniforme e 1,261~Wh na uniforme, uma diferença de 7\%. O esquema de poda não uniforme registrou
-o menor $\Delta E$ em todas as taxas. Entretanto, como essa diferença não se separa da variação
-de medição, não é possível atribuir vantagem de energia a nenhum esquema de poda.
+\section{Poda com Otimização}\label{sec:res_poda_com}
 
-\section{Perfil de Sensibilidade por Camada}\label{sec:perfil_sensibilidade}
+% AJUSTE (02/12/2026, terceira rodada) — seção nova, da reorganização por etapas (AJUSTE no início
+% do capítulo). Reúne a antiga Seção do perfil de sensibilidade (sec:perfil_sensibilidade, agora
+% a primeira subseção), o que a antiga Seção de desempenho preditivo (sec:res_qualidade) dizia
+% dos esquemas com análise de sensibilidade e a comparação desses esquemas com os demais quanto ao
+% custo e à energia, antes na antiga Seção de custo. Os comentários seguintes, até a abertura,
+% vieram da antiga Seção de desempenho preditivo.
+% AJUSTE (25/11/2026) — a pergunta (B) mudou na Introdução (revisão do orientador); a retomada
+% acompanha a nova redação. Texto anterior: "se o esquema de poda com análise de sensibilidade
+% melhora o compromisso entre compressão e qualidade em relação aos esquemas de poda sem essa
+% análise."
+% AJUSTE (02/12/2026) — nota geral do orientador na Seção 6.1 (a abertura da seção não repete a
+% do capítulo, que já diz que esta seção responde à pergunta (B)): a primeira frase deixa de
+% anunciar a seção e passa a retomar a pergunta, seguida das tabelas que a respondem, como na
+% Seção sec:res_custo. Texto anterior: "Esta seção responde à pergunta (B): se o esquema [...]
+% sem essa análise. As Tabelas [...] apresentam".
+% AJUSTE (02/12/2026, segunda rodada) — o orientador pediu, na Seção 6.2, que a pergunta (A)
+% fosse retomada exatamente como na versão final definida antes no texto; pela mesma razão, a
+% pergunta (B) passa a ser retomada com as palavras da Introdução. Texto anterior: "A pergunta
+% (B) consiste em verificar se o esquema de poda com análise de sensibilidade reduz a perda de
+% desempenho preditivo, para uma mesma taxa de poda, em relação aos esquemas de poda sem essa
+% análise."
+Na pergunta (B), investiga-se se, para uma mesma taxa de poda, um esquema de poda definido a
+partir da análise de sensibilidade por camada reduz a perda de desempenho preditivo em relação
+aos esquemas de poda convencionais. Neste trabalho, os esquemas de poda convencionais são o
+uniforme e o não uniforme, que não utilizam a análise de sensibilidade. Para respondê-la, na
+Etapa~3, o perfil de sensibilidade por camada foi medido e convertido em um esquema de poda, nas
+duas fases descritas no Desenvolvimento. O perfil e o esquema de poda resultante são
+apresentados primeiro. Em seguida, os modelos podados com esse esquema são comparados aos da
+seção anterior, na mesma ordem das três dimensões de avaliação.
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: a pergunta fica com as mesmas
+% palavras, e o plano passa a ser o da seção. Texto anterior, depois da pergunta: "Para
+% respondê-la, as Tabelas [comp_magnitude] e [comp_estruturada] apresentam a perplexity dos
+% quatro esquemas de poda em cada taxa de poda. O esquema de poda com análise de sensibilidade
+% foi avaliado com as duas intensidades, beta = 1,0 e beta = 0,5, sobre o mesmo perfil. Os
+% resultados de cada estratégia são apresentados primeiro. Em seguida, apresentam-se a
+% verificação com beta = 0 e o efeito do parâmetro de intensidade. Por fim, analisam-se os casos
+% em que a perplexity diminuiu com o aumento da taxa de poda." Essas frases passam à abertura da
+% subseção de desempenho preditivo desta seção.
+
+\subsection{Perfil de Sensibilidade por Camada}\label{subsec:perfil_sensibilidade}
 
 % AJUSTE: 11/11 (3) — observação do Enzo: a Seção 6.3 repetia três vezes que o perfil de 50%
 % define os esquemas de poda e o de 30% serve de verificação, o que o Desenvolvimento já diz
@@ -326,85 +922,138 @@ de medição, não é possível atribuir vantagem de energia a nenhum esquema de
 % subsec:robustez_sonda deixam de reexplicar o desenho e a razão da segunda taxa-sonda
 % (Metodologia, passo 1), e a primeira limitação, que repetia o item "Faixa restrita de
 % taxas-sonda" de sec:limitacoes, passa a remeter a ele.
-Esta seção apresenta o perfil de sensibilidade, medido nas duas taxas-sonda definidas no
-Desenvolvimento, e o esquema de poda que dele resulta.
+% AJUSTE (02/12/2026) — nota geral do orientador na Seção 6.1: a abertura repetia a do capítulo
+% ("apresenta o perfil de sensibilidade por camada"). "E o esquema de poda que dele resulta"
+% passou à abertura do capítulo, e fica aqui a retomada do que é o perfil, em uma oração, no
+% primeiro ponto que depende dele (ESTILO, seção 5), sem anunciar a seção. Texto anterior:
+% "Esta seção apresenta o perfil de sensibilidade, medido nas duas taxas-sonda definidas no
+% Desenvolvimento, e o esquema de poda que dele resulta."
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: a antiga Seção
+% sec:perfil_sensibilidade passa a primeira subseção da poda com otimização (Fase 1 do
+% Desenvolvimento). Os títulos "Perfil Obtido", "Camadas Mais Sensíveis" e "Comparação dos
+% Perfis entre as Estratégias" saem (quarto nível de título; ver o AJUSTE no início do
+% capítulo), e o texto, que já se encadeava como primeiro, segundo e terceiro resultado, segue
+% corrido. Robustez e Limitações seguem como subseções. O esquema de poda resultante (Fase 2)
+% vem depois das limitações do perfil.
+O perfil de sensibilidade corresponde à degradação causada pela poda isolada de cada camada,
+medida nas duas taxas-sonda definidas no Desenvolvimento.
 
-\subsection{Perfil Obtido}\label{subsec:perfil_obtido}
 
 % AJUSTE: 09/11 — regra das legendas do orientador (07/11, "Deixar na tabela apenas um
 % título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
 % legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
-A Tabela~\ref{tab:perfil_sensibilidade} apresenta os perfis das duas taxas-sonda, e o
-Gráfico~\ref{fig:perfil_sensibilidade} representa o de 50\%, do qual derivam os
-esquemas de poda. Na tabela, cada valor corresponde à degradação $\Delta_{\ell}$
-(Equação~\ref{eq:delta_perfil}) da camada indicada. Entre parênteses, consta o posto da camada
-na ordenação de sensibilidade, em que 1 indica a mais sensível. No gráfico, cada painel
-corresponde a uma estratégia de poda. Em cada um, o eixo horizontal indica a camada, de 0 a 11,
-e a altura de cada barra, a degradação $\Delta_{\ell}$ causada pela poda isolada dessa camada,
-de modo que as barras mais altas correspondem às camadas mais sensíveis. As escalas verticais
-diferem entre os dois painéis. Além disso, na poda estruturada, a barra da camada 0 excede o
-eixo e está truncada, e o seu valor, 4,01, aparece acima dela.
-% AJUSTE (25/11/2026) — comentário do orientador na Figura 1, estendido por ele a todas as
-% figuras do trabalho: o parágrafo passa a dizer o que representam os painéis, os eixos e as
-% barras do gráfico, e o valor da barra truncada.
+% AJUSTE (02/12/2026, terceira rodada) — revisão escrita do orientador sobre esta subseção
+% (6.3.1 no PDF dele). (i) Na Tabela tab:perfil_sensibilidade (Tabela 10 no PDF dele): "o que
+% significa esse número", sobre o posto entre parênteses, e "O perfil de sensibilidade
+% apresentado neste trecho está diferente do formato proposto na metodologia (Tabela 1) [...]
+% Recomendo uniformizar a apresentação, mantendo nos resultados o mesmo padrão visual e as
+% mesmas métricas definidas anteriormente". A tabela passa ao formato da Tabela
+% tab:exemplo_alocacao: camadas nas colunas, coluna de média e uma linha por passo
+% (degradação, tolerância, taxas por camada dos esquemas uniforme e com análise de
+% sensibilidade). Saem os postos entre parênteses e a linha "Razão máx./mín." (a razão fica no
+% texto), e a antiga Tabela tab:alocacao_50 (Tabela 11 no PDF dele) vira as duas últimas linhas
+% de cada estratégia. A linha da taxa-sonda de 30% fica, marcada como verificação, porque a
+% subsec:robustez_sonda a usa. (ii) No Gráfico: "A disposição de dois gráficos lado a lado com
+% escalas diferentes não é uma boa prática visual [...] Recomendo uniformizar as escalas dos
+% eixos ou, caso isso prejudique a visualização de um dos conjuntos de dados, evitar
+% apresentá-los lado a lado", e, sobre a barra truncada, "Recomendo ajustar a escala do eixo
+% para que todos os resultados sejam exibidos de forma proporcional e legível". Uma escala
+% comum reduziria as barras da poda por magnitude a menos de um décimo da altura; os painéis
+% viram dois gráficos separados, um abaixo do outro, cada um com escala que abrange todos os
+% valores, sem barra truncada, e com o valor sobre cada barra. Texto anterior: "A Tabela [...]
+% apresenta os perfis das duas taxas-sonda, e o Gráfico [...] representa o de 50%, do qual
+% derivam os esquemas de poda. Na tabela, cada valor corresponde à degradação Delta_l [...] da
+% camada indicada. Entre parênteses, consta o posto da camada na ordenação de sensibilidade, em
+% que 1 indica a mais sensível. No gráfico, cada painel corresponde a uma estratégia de poda.
+% Em cada um, o eixo horizontal indica a camada, de 0 a 11, e a altura de cada barra, a
+% degradação Delta_l causada pela poda isolada dessa camada, de modo que as barras mais altas
+% correspondem às camadas mais sensíveis. As escalas verticais diferem entre os dois painéis.
+% Além disso, na poda estruturada, a barra da camada 0 excede o eixo e está truncada, e o seu
+% valor, 4,01, aparece acima dela."
+A Tabela~\ref{tab:perfil_sensibilidade} apresenta o perfil de sensibilidade e o esquema de poda
+que dele resulta, com a mesma organização da Tabela~\ref{tab:exemplo_alocacao}, que ilustrou,
+na Metodologia, os passos 1 a 3 da análise de sensibilidade. As colunas correspondem às 12
+camadas do GPT-2 \textit{small}, de 0 a 11, e à média entre elas. Para cada estratégia de
+poda, a primeira linha apresenta a degradação $\Delta_{\ell}$ (Equação~\ref{eq:delta_perfil})
+causada pela poda isolada de cada camada à taxa-sonda de 50\%, da qual derivam os esquemas de
+poda (passo 1). A segunda linha apresenta a degradação à taxa-sonda de 30\%, utilizada apenas na
+verificação da ordenação das camadas, analisada mais adiante nesta seção. A terceira apresenta
+a tolerância, o inverso da degradação à taxa-sonda de 50\% (passo 2). As duas últimas
+apresentam as taxas de poda por camada, à taxa de poda de 50\%, no esquema de poda uniforme e
+no esquema de poda com análise de sensibilidade, com $\beta = 1{,}0$ (passo 3). Essas taxas
+são analisadas mais adiante nesta seção.
 
 \begin{table}[htb]
 \centering
-\caption{Perfil de sensibilidade por camada do GPT-2 \textit{small} no WikiText-2, nas duas
-taxas-sonda.}
+\caption{Perfil de sensibilidade por camada do GPT-2 \textit{small} no WikiText-2 e esquema de
+poda resultante, à taxa de poda de 50\%.}
 \label{tab:perfil_sensibilidade}
-\small
+\footnotesize
 \input{06_capitulo/tabelas/perfil}
 \fonte{Elaboração própria.}
 \end{table}
+
+Os Gráficos~\ref{fig:perfil_magnitude} e~\ref{fig:perfil_estruturada} representam a primeira
+linha de cada estratégia na Tabela~\ref{tab:perfil_sensibilidade}, a degradação à taxa-sonda
+de 50\%. Em cada gráfico, o eixo horizontal indica a camada, de 0 a 11, e a altura de cada
+barra, a degradação $\Delta_{\ell}$ causada pela poda isolada dessa camada, cujo valor aparece
+acima da barra. As barras mais altas, portanto, correspondem às camadas mais sensíveis. As duas
+estratégias são representadas em gráficos separados, e não lado a lado, porque as suas
+degradações diferem em uma ordem de grandeza. A maior degradação foi de 0,390 na poda por
+magnitude e de 4,009 na poda estruturada, de modo que, em uma escala comum, todas as barras da
+poda por magnitude ficariam abaixo de um décimo da altura do gráfico. Em cada gráfico, a escala
+vertical abrange todos os valores, e a altura de cada barra é proporcional à degradação.
+% AJUSTE (25/11/2026) — comentário do orientador na Figura 1, estendido por ele a todas as
+% figuras do trabalho: o parágrafo passa a dizer o que representam os painéis, os eixos e as
+% barras do gráfico, e o valor da barra truncada.
 
 % AJUSTE (16/11/2026): de Figura para Gráfico (manual, item 2.6). No parágrafo acima, "e a
 % Figura [...] representa graficamente" passou a "e o Gráfico [...] representa" (o advérbio
 % ficaria redundante), "Na figura" a "No gráfico" e "os dois gráficos" a "os dois painéis".
 \begin{grafico}[htb]
 \centering
-\caption{Degradação causada pela poda isolada de cada camada, à taxa-sonda de 50\%.}
-\label{fig:perfil_sensibilidade}
-\begin{tikzpicture}[scale=0.85]
+\caption{Degradação causada pela poda isolada de cada camada na poda por magnitude, à
+taxa-sonda de 50\%.}
+\label{fig:perfil_magnitude}
+\begin{tikzpicture}
+  % Escala vertical: 0,1 de degradação = 1 cm. Espaçamento horizontal: 1,1 cm por camada.
+  \draw[->] (-0.2,0) -- (13.4,0);
+  \draw[->] (-0.2,0) -- (-0.2,4.6);
+  \foreach \y/\lab in {0/0, 1/0{,}1, 2/0{,}2, 3/0{,}3, 4/0{,}4}
+    \draw (-0.3,\y) -- (-0.2,\y) node[left,xshift=-2pt,font=\scriptsize] {\lab};
+  \foreach \c/\d/\v in {0/0.390/0{,}390, 1/0.035/0{,}035, 2/0.093/0{,}093, 3/0.043/0{,}043,
+                        4/0.202/0{,}202, 5/0.130/0{,}130, 6/0.074/0{,}074, 7/0.049/0{,}049,
+                        8/0.055/0{,}055, 9/0.061/0{,}061, 10/0.054/0{,}054, 11/0.054/0{,}054} {
+    \fill[gray!65] ({\c*1.1+0.15},0) rectangle ++(0.7,{\d*10});
+    \node[font=\scriptsize,above] at ({\c*1.1+0.5},{\d*10}) {\v};
+    \node[font=\scriptsize] at ({\c*1.1+0.5},-0.25) {\c};
+  }
+  \node[font=\scriptsize] at (6.6,-0.7) {camada};
+  \node[rotate=90,font=\scriptsize] at (-1.1,2.3) {$\Delta_{\ell}$};
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{grafico}
 
-  % ---------- painel esquerdo: magnitude ----------
-  \begin{scope}
-    \draw[->] (-0.2,0) -- (7.7,0);
-    \draw[->] (-0.2,0) -- (-0.2,4.6);
-    \foreach \y/\lab in {0/0, 1/0{,}1, 2/0{,}2, 3/0{,}3, 4/0{,}4}
-      \draw (-0.3,\y*1.0) -- (-0.2,\y*1.0) node[left,xshift=-2pt,font=\tiny] {\lab};
-    \foreach \c/\d in {0/0.390, 1/0.035, 2/0.093, 3/0.043, 4/0.202, 5/0.130,
-                       6/0.074, 7/0.049, 8/0.055, 9/0.061, 10/0.054, 11/0.054} {
-      \fill[gray!65] ({\c*0.62+0.05},0) rectangle ++(0.45,{\d*10});
-      \node[font=\tiny] at ({\c*0.62+0.275},-0.22) {\c};
-    }
-    \node[font=\small\bfseries] at (3.6,5.0) {Poda por magnitude};
-    \node[font=\tiny] at (3.6,-0.62) {camada};
-    \node[rotate=90,font=\tiny] at (-0.95,2.3) {$\Delta_{\ell}$};
-  \end{scope}
-
-  % ---------- painel direito: estruturada ----------
-  \begin{scope}[xshift=8.6cm]
-    \draw[->] (-0.2,0) -- (7.7,0);
-    \draw[->] (-0.2,0) -- (-0.2,4.6);
-    \foreach \y/\lab in {0/0, 1/0{,}2, 2/0{,}4, 3/0{,}6}
-      \draw (-0.3,\y*1.0) -- (-0.2,\y*1.0) node[left,xshift=-2pt,font=\tiny] {\lab};
-    \foreach \c/\d in {1/0.094, 2/0.173, 3/0.183, 4/0.218, 5/0.169,
-                       6/0.138, 7/0.118, 8/0.122, 9/0.093, 10/0.138, 11/0.663} {
-      \fill[gray!65] ({\c*0.62+0.05},0) rectangle ++(0.45,{\d*5});
-      \node[font=\tiny] at ({\c*0.62+0.275},-0.22) {\c};
-    }
-    % camada 0: barra truncada
-    \fill[gray!65] (0.05,0) rectangle (0.50,4.15);
-    \draw[white,line width=1.2pt] (0.02,4.0) -- (0.53,4.2);
-    \draw[white,line width=1.2pt] (0.02,3.85) -- (0.53,4.05);
-    \node[font=\tiny] at (0.275,4.45) {4,01};
-    \node[font=\tiny] at (0.275,-0.22) {0};
-    \node[font=\small\bfseries] at (3.6,5.0) {Poda estruturada};
-    \node[font=\tiny] at (3.6,-0.62) {camada};
-    \node[rotate=90,font=\tiny] at (-0.95,2.3) {$\Delta_{\ell}$};
-  \end{scope}
-
+\begin{grafico}[htb]
+\centering
+\caption{Degradação causada pela poda isolada de cada camada na poda estruturada, à taxa-sonda
+de 50\%.}
+\label{fig:perfil_estruturada}
+\begin{tikzpicture}
+  % Escala vertical: 1 de degradação = 1 cm. Espaçamento horizontal: 1,1 cm por camada.
+  \draw[->] (-0.2,0) -- (13.4,0);
+  \draw[->] (-0.2,0) -- (-0.2,4.6);
+  \foreach \y/\lab in {0/0, 1/1, 2/2, 3/3, 4/4}
+    \draw (-0.3,\y) -- (-0.2,\y) node[left,xshift=-2pt,font=\scriptsize] {\lab};
+  \foreach \c/\d/\v in {0/4.009/4{,}009, 1/0.094/0{,}094, 2/0.173/0{,}173, 3/0.183/0{,}183,
+                        4/0.218/0{,}218, 5/0.169/0{,}169, 6/0.138/0{,}138, 7/0.118/0{,}118,
+                        8/0.122/0{,}122, 9/0.093/0{,}093, 10/0.138/0{,}138, 11/0.663/0{,}663} {
+    \fill[gray!65] ({\c*1.1+0.15},0) rectangle ++(0.7,{\d});
+    \node[font=\scriptsize,above] at ({\c*1.1+0.5},{\d}) {\v};
+    \node[font=\scriptsize] at ({\c*1.1+0.5},-0.25) {\c};
+  }
+  \node[font=\scriptsize] at (6.6,-0.7) {camada};
+  \node[rotate=90,font=\scriptsize] at (-1.1,2.3) {$\Delta_{\ell}$};
 \end{tikzpicture}
 \fonte{Elaboração própria.}
 \end{grafico}
@@ -418,13 +1067,13 @@ degradou o modelo 11,3 vezes mais que a mais tolerante. Na poda estruturada, ess
 42,9. Portanto, o esquema de poda uniforme, que aplica a mesma taxa às 12 camadas, desconsidera
 uma diferença de uma ordem de grandeza na degradação causada pela poda de cada uma delas.
 
-\subsection{Camadas Mais Sensíveis}\label{subsec:camada_zero}
 
 O segundo resultado refere-se à camada 0, a mais sensível nas duas estratégias. Na poda
 estruturada, o efeito foi mais acentuado: a remoção de metade das cabeças de atenção e dos
 neurônios do MLP apenas da camada 0 elevou a \textit{perplexity} de 25,17 para 1.386,43, ou
 seja, 55 vezes o valor do modelo base. Como comparação, a poda estruturada com esquema de poda
-uniforme a 50\%, que poda as 12 camadas, resultou em \textit{perplexity} de 4.573,00. Em escala
+uniforme a 50\%, que poda as 12 camadas, resultou em \textit{perplexity} de 4.573,00
+(Tabela~\ref{tab:qualidade_sem}). Em escala
 logarítmica, a camada 0 respondeu, isoladamente, por $4{,}01/5{,}20 \approx 77\%$ da degradação
 produzida pela poda uniforme de todo o modelo.
 
@@ -460,8 +1109,18 @@ camadas intermediárias foi tolerada. Os autores interpretam a camada 0 como uma
 camada de \textit{embedding} e atribuem às camadas iniciais a integração do contexto local às
 representações dos \textit{tokens}. Segundo essa interpretação, sem a camada 0, as camadas
 seguintes passam a operar sobre representações fora da distribuição para a qual foram
-pré-treinadas. Como o perfil mede a degradação, e não o seu
-mecanismo, essa hipótese não foi testada neste trabalho.
+pré-treinadas. Essa hipótese, entretanto, não foi testada neste trabalho. O perfil de
+sensibilidade registra apenas o aumento da \textit{perplexity} causado pela poda de cada
+camada, e não o que ocorre com as representações internas do modelo. Para testá-la, seria
+necessário verificar se as representações produzidas pelas camadas seguintes à camada 0
+podada se afastam das produzidas no modelo base, por exemplo, pela comparação, camada a camada,
+das ativações dos dois modelos para os mesmos \textit{tokens}, medição que não foi realizada.
+% AJUSTE (02/12/2026, terceira rodada) — orientador, sobre a última frase do parágrafo: "não
+% ficou claro a que exatamente você se refere com o termo 'mecanismo', nem como esse mecanismo
+% poderia ser medido neste contexto. Recomendo explicitar qual é esse mecanismo e reformular a
+% frase". O mecanismo é o da hipótese (representações fora da distribuição nas camadas
+% seguintes), e a medição que o testaria passa a ser dita. Texto anterior: "Como o perfil mede
+% a degradação, e não o seu mecanismo, essa hipótese não foi testada neste trabalho."
 
 Na poda estruturada, a segunda camada mais sensível foi a camada 11, imediatamente anterior à
 cabeça de linguagem, com $\Delta_{11} = 0{,}663$, quase cinco vezes a mediana das camadas
@@ -470,7 +1129,6 @@ camadas das extremidades foram as mais sensíveis, e as intermediárias degradar
 comparativamente pouco o modelo. Esse padrão não se repetiu na poda por magnitude, em que as
 camadas mais sensíveis foram a 0 e a 4, e a camada 11 ocupou o oitavo posto.
 
-\subsection{Comparação dos Perfis entre as Estratégias}\label{subsec:perfis_divergem}
 
 % AJUSTE: 12/11 — observação do Enzo: a correlação de postos de Spearman aparecia aqui pela
 % primeira vez, sem definição. A definição passou à Seção subsec:fase1 (eq:spearman), e este
@@ -491,46 +1149,31 @@ corresponde a uma propriedade do par formado pela camada e pela estratégia de p
 camada isoladamente. Esse resultado confirma a necessidade, prevista na
 Metodologia, de medir o perfil separadamente para cada estratégia.
 
-\subsection{Esquema de Poda Resultante}\label{subsec:alocacao}
-
-O perfil de sensibilidade foi convertido em taxas de poda por camada pela
-Equação~\ref{eq:alocacao_dev}. Esta subseção apresenta as taxas
-resultantes dessa conversão.
-
-% AJUSTE: 12/11 — observação do Enzo: a frase final parecia comparar a poda estruturada
-% (estratégia) com o esquema de poda uniforme (esquema). O parágrafo não dizia que a tabela
-% traz o esquema de poda com análise de sensibilidade, uma linha por estratégia. A comparação
-% passa a ser entre os dois esquemas, e as estratégias entram como os dois casos em que ela é
-% feita, com os valores das camadas 0 e 1 nas duas linhas da tabela. "Acentuada" sai, e ficam
-% os números. Texto anterior: "A Tabela [...] apresenta as taxas de poda por camada obtidas
-% para a taxa de poda de 50pct, com $beta = 1{,}0$. [...] A diferença em relação ao esquema de
-% poda uniforme foi acentuada: na poda estruturada, a camada 0 recebeu taxa de 2pct, e a
-% camada 1, de 84pct, enquanto o esquema de poda uniforme aplicaria 50pct a ambas."
-A Tabela~\ref{tab:alocacao_50} apresenta, para cada estratégia de poda, as taxas de poda por
-camada do esquema de poda com análise de sensibilidade, à taxa de poda de 50\% e com $\beta =
-1{,}0$. Os valores correspondem às taxas efetivamente aplicadas, registradas nos resultados dos
-experimentos. Nas duas estratégias, o esquema de poda uniforme aplica 50\% a cada uma das 12
-camadas. No esquema de poda com análise de sensibilidade, por sua vez, as taxas variaram entre
-as camadas. Na poda estruturada, a camada 0 recebeu taxa de 2\%, e a camada 1, de 84\%. Na poda
-por magnitude, essas mesmas camadas receberam 8\% e 94\%.
-% AJUSTE (tab:alocacao_50): 09/11 — regra das legendas do orientador (07/11, "Deixar na tabela apenas um
-% título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
-% legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
-
-\begin{table}[htb]
-\centering
-\caption{Taxas de poda por camada aplicadas à taxa de poda de 50\%, com $\beta = 1{,}0$.}
-\label{tab:alocacao_50}
-\small
-\input{06_capitulo/tabelas/alocacao_50}
-\fonte{Elaboração própria.}
-\end{table}
+Essa divergência oferece uma explicação possível, não testada neste trabalho, para um resultado
+da poda sem otimização. O esquema de poda não uniforme foi inferior ao uniforme na poda por
+magnitude, de 30\% a 70\%, e superior a ele na poda estruturada, em todas as taxas de poda
+exceto a de 20\%. Como a magnitude do peso e a
+norma da estrutura refletem aspectos diferentes da importância de uma camada, o esquema de poda
+não uniforme, que se baseia nessas grandezas, pode obter bons resultados em uma estratégia e não
+na outra.
+% AJUSTE (03/12/2026) — intervalo alinhado ao de subsec:sem_desempenho, corrigido para 30% a
+% 70%. Texto anterior: "[...] na poda por magnitude, de 30% a 50%, e superior a ele [...]".
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: a explicação vem da antiga
+% subsec:aloc_estruturada (ver o AJUSTE de mesma data na subseção de desempenho preditivo da
+% poda sem otimização). Ela tinha saído daqui em 04/11 (AJUSTE no início do capítulo) porque o
+% perfil vinha depois do desempenho preditivo. Com a nova ordem, o resultado que ela explica já
+% foi apresentado e o perfil que a fundamenta também. O resultado explicado passa a ser dito, e
+% o dois-pontos que ligava duas ideias vira ponto (ESTILO, seção 1).
 
 \subsection{Robustez do Perfil à Taxa-Sonda}\label{subsec:robustez_sonda}
 
 Esta subseção apresenta a verificação prevista no procedimento:
 se a ordenação das camadas depende da taxa-sonda
-adotada. Para isso, os dois perfis da Tabela~\ref{tab:perfil_sensibilidade} foram comparados.
+adotada. Para isso, as duas linhas de degradação de cada estratégia na
+Tabela~\ref{tab:perfil_sensibilidade} foram comparadas.
+% AJUSTE (02/12/2026, terceira rodada) — com a nova Tabela tab:perfil_sensibilidade, os perfis
+% são linhas, e não colunas, e os postos saíram da tabela; o posto passa a ser definido aqui,
+% no primeiro uso. Texto anterior: "os dois perfis da Tabela [...] foram comparados."
 
 % AJUSTE: 11/11 (4) — dúvida do Enzo ao ler a Tabela tab:perfil_sensibilidade: se o perfil de
 % 30% confirma o de 50%, por que os postos diferem? O texto dizia que "os resultados que
@@ -564,7 +1207,8 @@ adotada. Para isso, os dois perfis da Tabela~\ref{tab:perfil_sensibilidade} fora
 % ordenação das camadas intermediárias."
 Os valores de $\Delta_{\ell}$ diferem entre as duas taxas-sonda, pois a quantidade de elementos
 removidos de cada camada é diferente. Por isso, a comparação refere-se à ordenação das camadas,
-e não aos valores. A correlação de postos de Spearman entre os dois perfis foi de $\rho =
+e não aos valores. O posto de uma camada corresponde à sua posição nessa ordenação, em que 1
+indica a camada mais sensível. A correlação de postos de Spearman entre os dois perfis foi de $\rho =
 0{,}944$ na poda por magnitude e de $\rho = 0{,}713$ na poda estruturada. As ordenações,
 portanto, não foram idênticas, e a da poda estruturada foi a menos estável.
 
@@ -593,7 +1237,7 @@ intermediárias.
 
 A mudança da camada 1 tem consequência para o esquema de poda. Com o perfil de 50\%, essa
 camada está entre as que recebem as maiores taxas de poda: 84\% à taxa de poda de 50\%
-(Tabela~\ref{tab:alocacao_50}). Com o perfil de 30\%, estaria entre as que recebem as menores.
+(Tabela~\ref{tab:perfil_sensibilidade}). Com o perfil de 30\%, estaria entre as que recebem as menores.
 Portanto, na poda estruturada, a verificação confirma a posição das duas camadas mais
 sensíveis, mas não a ordenação completa. O esquema de poda derivado do perfil de 30\% não foi
 avaliado, de modo que os resultados de desempenho preditivo referem-se ao perfil de
@@ -630,69 +1274,100 @@ de avaliar o efeito da poda separadamente daquele do pós-treinamento (critério
 mas restringe a generalidade das
 conclusões.
 
-Nenhuma dessas limitações altera o principal resultado desta seção: as camadas do GPT-2
-\textit{small} diferiram entre si em mais de uma ordem de grandeza quanto à degradação causada
-por sua poda. Os esquemas de poda uniforme e não uniforme não utilizam essa informação. A seção
-seguinte verifica se ela se converte em menor perda de desempenho preditivo para uma mesma taxa
-de poda.
+Nenhuma dessas limitações altera o principal resultado do perfil de sensibilidade: as camadas do
+GPT-2 \textit{small} diferiram entre si em mais de uma ordem de grandeza quanto à degradação
+causada por sua poda. Os esquemas de poda uniforme e não uniforme, avaliados na poda sem
+otimização, não utilizam essa informação. O esquema de poda com análise de sensibilidade a
+incorpora pela conversão do perfil em taxas de poda por camada, apresentada a seguir.
+% AJUSTE (02/12/2026, segunda rodada) — com a troca de ordem das seções (ver a abertura do
+% capítulo), a seção seguinte passou a ser a de custo computacional e consumo de energia. Texto
+% anterior: "A seção seguinte verifica se ela se converte em menor perda de desempenho preditivo
+% para uma mesma taxa de poda."
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: o perfil passou a subseção da
+% poda com otimização, seguida do esquema de poda resultante. Texto anterior: "Nenhuma dessas
+% limitações altera o principal resultado desta seção: [...] Os esquemas de poda uniforme e não
+% uniforme não utilizam essa informação. Antes de verificar se ela se converte em menor perda de
+% desempenho preditivo para uma mesma taxa de poda, a seção seguinte apresenta o custo
+% computacional e o consumo de energia dos modelos podados com os quatro esquemas de poda."
 
-\section{Desempenho Preditivo}\label{sec:res_qualidade}
+\subsection{Esquema de Poda Resultante}\label{subsec:alocacao}
 
-% AJUSTE (25/11/2026) — a pergunta (B) mudou na Introdução (revisão do orientador); a retomada
-% acompanha a nova redação. Texto anterior: "se o esquema de poda com análise de sensibilidade
-% melhora o compromisso entre compressão e qualidade em relação aos esquemas de poda sem essa
-% análise."
-Esta seção responde à pergunta (B): se o esquema de poda com análise de sensibilidade reduz a
-perda de desempenho preditivo, para uma mesma taxa de poda, em relação aos esquemas de poda
-sem essa análise. As
-Tabelas~\ref{tab:comp_magnitude} e~\ref{tab:comp_estruturada} apresentam a \textit{perplexity}
-dos quatro esquemas de poda em cada taxa de poda. O esquema de poda com análise de
-sensibilidade foi avaliado com as duas intensidades, $\beta = 1{,}0$ e $\beta = 0{,}5$, sobre o
-mesmo perfil. Os resultados de cada estratégia são apresentados primeiro. Em seguida,
-apresentam-se a verificação com $\beta = 0$ e o efeito do parâmetro de intensidade. Por fim,
-analisam-se os casos em que a \textit{perplexity} diminuiu com o aumento da taxa de poda.
+O perfil de sensibilidade foi convertido em taxas de poda por camada pela
+Equação~\ref{eq:alocacao_dev}. Esta subseção apresenta as taxas
+resultantes dessa conversão.
 
-\subsection{Poda por Magnitude}\label{subsec:aloc_magnitude}\label{sec:res_magnitude}
+% AJUSTE: 12/11 — observação do Enzo: a frase final parecia comparar a poda estruturada
+% (estratégia) com o esquema de poda uniforme (esquema). O parágrafo não dizia que a tabela
+% traz o esquema de poda com análise de sensibilidade, uma linha por estratégia. A comparação
+% passa a ser entre os dois esquemas, e as estratégias entram como os dois casos em que ela é
+% feita, com os valores das camadas 0 e 1 nas duas linhas da tabela. "Acentuada" sai, e ficam
+% os números. Texto anterior: "A Tabela [...] apresenta as taxas de poda por camada obtidas
+% para a taxa de poda de 50pct, com $beta = 1{,}0$. [...] A diferença em relação ao esquema de
+% poda uniforme foi acentuada: na poda estruturada, a camada 0 recebeu taxa de 2pct, e a
+% camada 1, de 84pct, enquanto o esquema de poda uniforme aplicaria 50pct a ambas."
+% AJUSTE (02/12/2026, terceira rodada) — a Tabela tab:alocacao_50 passou às duas últimas linhas
+% de cada estratégia na Tabela tab:perfil_sensibilidade (ver o AJUSTE da subsec:perfil_obtido),
+% e o parágrafo ganha o fator do passo 3, calculado como no exemplo da Metodologia (orientador:
+% "as mesmas métricas definidas anteriormente"). Texto anterior: "A Tabela [alocacao_50]
+% apresenta, para cada estratégia de poda, as taxas de poda por camada do esquema de poda com
+% análise de sensibilidade, à taxa de poda de 50% e com beta = 1,0. Os valores correspondem às
+% taxas efetivamente aplicadas, registradas nos resultados dos experimentos. Nas duas
+% estratégias, o esquema de poda uniforme aplica 50% a cada uma das 12 camadas. No esquema de
+% poda com análise de sensibilidade, por sua vez, as taxas variaram entre as camadas. Na poda
+% estruturada, a camada 0 recebeu taxa de 2%, e a camada 1, de 84%. Na poda por magnitude,
+% essas mesmas camadas receberam 8% e 94%."
+As duas últimas linhas de cada estratégia na Tabela~\ref{tab:perfil_sensibilidade} apresentam
+as taxas de poda por camada à taxa de poda de 50\%. Os valores do esquema de poda com análise
+de sensibilidade correspondem às taxas efetivamente aplicadas, registradas nos resultados dos
+experimentos. Nas duas estratégias, o esquema de poda uniforme aplica 50\% a cada uma das 12
+camadas. No esquema de poda com análise de sensibilidade, por sua vez, as taxas variaram entre
+as camadas, com média de 50\%. Como nenhuma camada atingiu o teto de 95\%, cada taxa
+corresponde à tolerância da camada multiplicada por um mesmo fator, obtido pela divisão da taxa
+de poda pela média das tolerâncias, como no exemplo da Metodologia. O fator foi de
+$0{,}50/15{,}33 \approx 0{,}033$ na poda por magnitude e de $0{,}50/6{,}33 \approx 0{,}079$ na
+poda estruturada. Na poda estruturada, a camada 0 recebeu taxa de 2\%, e a camada 1, de 84\%.
+Na poda por magnitude, essas mesmas camadas receberam 8\% e 94\%.
 
+\subsection{Desempenho Preditivo}\label{subsec:com_desempenho}\label{sec:res_qualidade}
+
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: abertura nova, com as frases do
+% plano que estavam na abertura da antiga Seção de desempenho preditivo (ver o AJUSTE de mesma
+% data na abertura desta seção). A Tabela tab:qualidade_com substitui, para os esquemas com
+% análise de sensibilidade, as Tabelas tab:comp_magnitude e tab:comp_estruturada. A coluna de
+% referência é justificada no texto (ESTILO: coluna escolhida, coluna justificada).
 % AJUSTE: 09/11 — regra das legendas do orientador (07/11, "Deixar na tabela apenas um
 % título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
 % legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
-A Tabela~\ref{tab:comp_magnitude} apresenta a \textit{perplexity} dos quatro esquemas de poda
-na poda por magnitude, sem pós-treinamento. O menor valor de cada taxa está em negrito. No
-esquema de poda não uniforme, a \textit{perplexity} diminuiu de 70\% a 90\%, comportamento
-analisado ao final desta seção.
+A Tabela~\ref{tab:qualidade_com} apresenta a \textit{perplexity} dos modelos podados com o
+esquema de poda com análise de sensibilidade, sem pós-treinamento, nas duas estratégias. Esse
+esquema foi avaliado com as duas intensidades, $\beta = 1{,}0$ e $\beta = 0{,}5$, sobre o mesmo
+perfil. Em cada estratégia, a primeira coluna repete, como referência, a menor
+\textit{perplexity} entre os dois esquemas de poda sem análise de sensibilidade na mesma taxa de
+poda, destacada em negrito na Tabela~\ref{tab:qualidade_sem}. Essa coluna corresponde, em cada
+taxa, ao melhor esquema de poda sem análise de sensibilidade e permite comparar o esquema de
+poda com essa análise aos dois esquemas convencionais ao mesmo tempo, pois obter
+\textit{perplexity} menor que a do melhor deles equivale a obter \textit{perplexity} menor que a
+de ambos. O menor dos três valores de cada taxa de poda está em negrito. Os resultados de cada
+estratégia são apresentados a seguir. As subseções seguintes apresentam a verificação com
+$\beta = 0$, o efeito do parâmetro de intensidade e os casos em que a \textit{perplexity}
+diminuiu com o aumento da taxa de poda.
 
 \begin{table}[htb]
 \centering
-\caption{\textit{Perplexity} da poda por magnitude, sem pós-treinamento, nos quatro esquemas de
-poda.}
-\label{tab:comp_magnitude}
+\caption{\textit{Perplexity} dos modelos podados com análise de sensibilidade, por taxa de poda.}
+\label{tab:qualidade_com}
 \small
-\input{06_capitulo/tabelas/qualidade_magnitude}
+\input{06_capitulo/tabelas/qualidade_com}
 \fonte{Elaboração própria.}
 \end{table}
 
-Nos esquemas de poda sem análise de sensibilidade, o crescimento da \textit{perplexity}
-acentuou-se em torno da taxa de 30\%. Até 20\%, o acréscimo foi de 0,2 a 2,1 pontos. A 40\%, a
-\textit{perplexity} atingiu 165,20 no esquema de poda não uniforme e 104,82 no uniforme. A
-50\%, atingiu 1.096,50 e 473,28, respectivamente. Pelo limite de 5\%,
-que corresponde a uma \textit{perplexity} de até 26,43,
-o desempenho preditivo foi preservado apenas a 10\%. A 20\%, os dois esquemas de poda já
-excederam esse limite, com 26,87 e 27,22.
-% AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 1.2): "praticamente gratuita" e "região utilizável
-% [...] até 20%" não tinham critério e contradiziam o limite de 5% (sec:res_tradeoff).
-
-A comparação entre os dois esquemas de poda sem análise de sensibilidade dependeu da taxa de
-poda. O esquema de poda não uniforme apresentou valores ligeiramente menores até 20\%, e o
-uniforme, de 30\% a 70\%. Em 80\% e 90\%, o não uniforme voltou a apresentar valores menores.
-Nessas duas taxas, entretanto, ambos os modelos apresentaram \textit{perplexity} acima de
-4.600, de modo que a comparação não tem consequência prática. Portanto, de 30\% a 50\%, o
-esquema de poda uniforme foi superior ao não uniforme. Esse resultado é contraintuitivo, pois o
-esquema de poda não uniforme distribui a poda com base na magnitude dos pesos, enquanto o
-uniforme não utiliza nenhuma medida de importância. Trata-se do primeiro indício de que a
-magnitude do peso não é, isoladamente, uma medida suficiente da importância de um parâmetro.
-
-O esquema de poda com análise de sensibilidade obteve \textit{perplexity} menor que a dos dois
+% AJUSTE (02/12/2026, terceira rodada) — os títulos "Poda por Magnitude" e "Poda Estruturada" saem
+% (quarto nível de título; ver o AJUSTE no início do capítulo), e o primeiro parágrafo de cada
+% estratégia passa a nomeá-la. Textos anteriores: "O esquema de poda com análise de
+% sensibilidade obteve perplexity menor [...]" e "O esquema de poda com análise de
+% sensibilidade, com beta = 1,0, obteve a menor perplexity [...]".
+Na poda por magnitude, o esquema de poda com análise de sensibilidade obteve \textit{perplexity}
+menor que a dos dois
 esquemas de poda sem essa análise em sete das nove taxas, de 20\% a 80\%. A 30\%, a
 \textit{perplexity} diminuiu de 36,42, valor do melhor esquema de poda sem análise de
 sensibilidade, para 31,20, uma redução de 14\%. A 40\%, diminuiu de 104,82 para 57,30, quase a
@@ -711,57 +1386,8 @@ consequência prática. A 90\%, o esquema de poda não uniforme apresentou o men
 Entretanto, como a \textit{perplexity} de todas as configurações ultrapassou 4.600, a ordenação
 entre elas também não tem consequência prática.
 
-\subsection{Poda Estruturada}\label{subsec:aloc_estruturada}\label{sec:res_estruturada}
-
-% AJUSTE: 09/11 — regra das legendas do orientador (07/11, "Deixar na tabela apenas um
-% título, a explicação deve ficar no corpo do texto, fazer isso em todas as tabelas"): a
-% legenda fica só com o título, e a explicação vem para o parágrafo que apresenta a tabela.
-A Tabela~\ref{tab:comp_estruturada} apresenta a \textit{perplexity} dos quatro esquemas de poda
-na poda estruturada, sem pós-treinamento. O menor valor de cada taxa está em negrito. Nos quatro
-esquemas de poda, a \textit{perplexity} diminuiu entre algumas taxas de poda consecutivas,
-comportamento analisado adiante.
-
-\begin{table}[htb]
-\centering
-\caption{\textit{Perplexity} da poda estruturada, sem pós-treinamento, nos quatro esquemas de
-poda.}
-\label{tab:comp_estruturada}
-\small
-\input{06_capitulo/tabelas/qualidade_estruturada}
-\fonte{Elaboração própria.}
-\end{table}
-
-Na poda estruturada, a redução de custo foi acompanhada de elevada perda de desempenho
-preditivo em regime \textit{one-shot}. Com 10\% das estruturas removidas, a \textit{perplexity}
-do esquema de poda não uniforme passou de 25,17 para 356,20, enquanto a da poda por magnitude,
-à mesma taxa, foi de 25,40. Nenhuma taxa de poda ficou dentro do limite de 5\% na poda
-estruturada sem pós-treinamento. Esse resultado é coerente com o método original de
-\citeonline{Li2017}, em que a poda por norma $L_1$ é seguida de pós-treinamento.
-
-Entre os esquemas de poda sem análise de sensibilidade, o resultado foi inverso ao da poda por
-magnitude: o esquema de poda não uniforme apresentou os menores valores em todas as taxas, com
-exceção da de 20\%. O esquema de poda uniforme, por sua vez, degradou-se fortemente em taxas
-altas, com \textit{perplexity} de 53.313 a 80\% e de 827.316 a 90\%, contra 7.620 e 5.823 do
-não uniforme. Considerados em conjunto, os resultados das duas estratégias mostram que nenhum
-dos dois esquemas de poda sem análise de sensibilidade foi superior em ambas, o que motiva a
-análise de sensibilidade. Uma explicação possível, não testada neste trabalho, decorre da
-divergência entre os perfis de sensibilidade das duas estratégias: como a magnitude do peso e a norma da estrutura refletem
-aspectos diferentes da importância de uma camada, o esquema de poda não uniforme, que se baseia
-nessas grandezas, pode obter bons resultados em uma estratégia e não na outra.
-
-A comparação entre os dois tipos de estrutura, realizada com os alvos isolados, indicou que a
-remoção de cabeças de atenção degradou menos o modelo que a remoção de neurônios do MLP. A
-única exceção foi a taxa de 10\% no esquema de poda não uniforme, com \textit{perplexity} de
-237 contra 139. Com 129 das 144 cabeças removidas (90\%), a \textit{perplexity} foi de 781,
-enquanto a remoção de neurônios do MLP à mesma taxa produziu valores acima de 3.900. Além
-disso, no esquema de poda não uniforme, a curva das cabeças não foi monotônica: apresentou
-mínimo local em torno de 30\%, com \textit{perplexity} de 162, inferior aos 237 obtidos com
-10\% das cabeças removidas. Esse resultado é compatível com a redundância das cabeças de
-atenção observada por \citeonline{Michel2019}. Por outro lado, os neurônios do MLP concentram
-cerca de dois terços dos parâmetros podáveis, de modo
-que a poda restrita às cabeças tem alcance limitado como estratégia de compressão.
-
-O esquema de poda com análise de sensibilidade, com $\beta = 1{,}0$, obteve a menor
+Na poda estruturada, o esquema de poda com análise de sensibilidade, com $\beta = 1{,}0$, obteve
+a menor
 \textit{perplexity} em todas as taxas de 10\% a 50\%. A vantagem foi máxima entre 20\% e 30\%.
 A 20\%, a \textit{perplexity} diminuiu de 1.484,89, valor do melhor esquema de poda sem análise
 de sensibilidade, para 371,07, um fator de quatro. A 30\%, diminuiu de 2.413,52 para 724,53, um
@@ -804,7 +1430,7 @@ Na poda estruturada, a reprodução foi exata. Nas 10 taxas de poda, o esquema d
 5.467,5635 a 30\%, 4.573,0020 a 50\% e 827.316,1875 a 90\%, por exemplo. Esse resultado indica
 que a conversão do perfil em taxas, a determinação do fator e a aplicação das taxas por camada
 estão implementadas corretamente. Assim, a vantagem obtida pelo esquema de poda com análise de
-sensibilidade nas seções anteriores decorre do perfil, e não de diferenças de procedimento.
+sensibilidade nas subseções anteriores decorre do perfil, e não de diferenças de procedimento.
 
 Na poda por magnitude, como previsto, a reprodução não ocorreu, pois a regra utiliza um limiar
 por camada, e a varredura uniforme, um limiar por matriz. Os dois
@@ -947,8 +1573,13 @@ estratégia não foi determinada, e sua busca constitui uma extensão deste trab
 \subsection{Redução da \textit{Perplexity} com o Aumento da Taxa de
 Poda}\label{subsec:reducao_ppl}
 
-Esta subseção analisa um comportamento das Tabelas~\ref{tab:comp_magnitude}
-e~\ref{tab:comp_estruturada} contrário ao esperado. Em nove ocasiões, a \textit{perplexity} de
+% AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas: as remissões passam às tabelas
+% das duas etapas. Textos anteriores: "Esta subseção analisa um comportamento das Tabelas
+% [comp_magnitude] e [comp_estruturada] contrário ao esperado." e "Quatro configurações da
+% Tabela [comp_estruturada] excederam essa referência: o esquema de poda uniforme a 80% e a
+% 90% e o esquema de poda com beta = 0,5 a 70% e a 80%."
+Esta subseção analisa um comportamento das Tabelas~\ref{tab:qualidade_sem}
+e~\ref{tab:qualidade_com} contrário ao esperado. Em nove ocasiões, a \textit{perplexity} de
 um esquema de poda diminuiu entre duas taxas de poda consecutivas. Na poda por magnitude, as
 reduções ocorreram exclusivamente no esquema de poda não uniforme, cuja \textit{perplexity}
 passou de 9.371,16, a 70\%, para 8.847,27, a 80\%, e para 4.612,69, a 90\%. Na poda
@@ -977,9 +1608,9 @@ pelo número de \textit{tokens}, ou seja, ao inverso da média geométrica das p
 atribuídas aos \textit{tokens} corretos \cite{Jurafsky2025}. Assim, um modelo que atribuísse a
 mesma probabilidade a cada um dos 50.257 \textit{tokens} do vocabulário,
 sem utilizar o contexto, teria \textit{perplexity} de
-50.257. Quatro configurações da Tabela~\ref{tab:comp_estruturada} excederam essa referência: o
-esquema de poda uniforme a 80\% e a 90\% e o esquema de poda com $\beta = 0{,}5$ a 70\% e a
-80\%. Um valor acima dela só é possível quando o modelo atribui aos \textit{tokens} corretos,
+50.257. Quatro configurações da poda estruturada excederam essa referência: o esquema de poda
+uniforme a 80\% e a 90\% (Tabela~\ref{tab:qualidade_sem}) e o esquema de poda com $\beta =
+0{,}5$ a 70\% e a 80\% (Tabela~\ref{tab:qualidade_com}). Um valor acima dela só é possível quando o modelo atribui aos \textit{tokens} corretos,
 em média, probabilidade inferior à da distribuição uniforme, ou seja, quando concentra a
 probabilidade em \textit{tokens} incorretos. Portanto, em modelos nessa condição, a
 \textit{perplexity} depende do grau de concentração das predições em \textit{tokens}
@@ -1022,13 +1653,108 @@ de desempenho preditivo. De 60\% a 90\%, todas as configurações apresentaram
 como indicado nas subseções anteriores. Essa leitura é coerente com o limite de 50\% adotado no
 resumo por varredura.
 
+\subsection{Custo Computacional}\label{subsec:com_custo}
+
+% AJUSTE (02/12/2026, terceira rodada) — subseção nova, da reorganização por etapas. As grandezas
+% calculadas dos esquemas com análise de sensibilidade, antes ditas só de passagem na antiga
+% Seção de custo ("os valores são os mesmos nos quatro esquemas"; "os demais esquemas removeram
+% frações que diferem dessas em até 2,1 pontos percentuais"), passam a ser ditas aqui (até 1,4
+% ponto abaixo do não uniforme, esparsidade_real dos CSVs; magnitude conferida pelo assert de
+% gerar_tabelas.py), e a Tabela tab:tempo_com traz o tempo desses esquemas, antes nas linhas
+% "Com análise de sensibilidade" da Tabela tab:tempo.
+As grandezas calculadas a partir da arquitetura dos modelos podados com análise de sensibilidade
+praticamente não diferiram das obtidas sem essa análise. Na poda por magnitude, o
+número de parâmetros não nulos, o tamanho em memória e o número de FLOPs foram os mesmos da
+Tabela~\ref{tab:custo}, na precisão da tabela, pois, em cada taxa, todos os esquemas anulam a
+mesma quantidade de pesos. Na poda estruturada, como indicado na análise do desempenho
+preditivo, os esquemas de poda com análise de sensibilidade removeram frações de parâmetros
+ligeiramente menores que as do esquema de poda não uniforme, apresentado naquela tabela. Em
+todas as taxas de poda, a diferença foi de, no máximo, 1,4 ponto percentual.
+
+A Tabela~\ref{tab:tempo_com} apresenta a redução relativa do tempo de inferência, $\Delta T$, dos
+modelos podados com análise de sensibilidade, com a mesma organização da
+Tabela~\ref{tab:tempo_sem} e uma linha para cada valor do parâmetro de intensidade.
+
+\begin{table}[htb]
+\centering
+\caption{Redução relativa do tempo de inferência dos modelos podados com análise de
+sensibilidade, por taxa de poda (\%).}
+\label{tab:tempo_com}
+\small
+\input{06_capitulo/tabelas/tempo_com}
+\fonte{Elaboração própria.}
+\end{table}
+
+Na poda estruturada, o tempo de inferência diminuiu com a taxa de poda nos dois valores de
+$\beta$, de 5,5\% a 10\% para 58,1\% a 90\%, com $\beta = 1{,}0$, e de 4,8\% para 57,5\%, com
+$\beta = 0{,}5$. A 90\%, esses valores ficaram próximos dos obtidos sem análise de
+sensibilidade, de 55,5\% e 57,6\% (Tabela~\ref{tab:tempo_sem}). Na poda por magnitude, os valores
+ficaram entre $-$3,4\% e 6,4\% e são analisados ao final da subseção seguinte, junto com os de
+energia.
+
+\subsection{Consumo de Energia}\label{subsec:com_energia}
+
+% AJUSTE (02/12/2026, terceira rodada) — subseção nova, da reorganização por etapas. O segundo
+% parágrafo vem da antiga Seção de custo, sem alteração, salvo a remissão às duas tabelas de
+% energia. O terceiro reúne a frase sobre a poda por magnitude com análise de sensibilidade,
+% antes no parágrafo da poda por magnitude daquela seção, e a aplicação do limiar de detecção a
+% esses valores. O último fecha a comparação de custo. Texto anterior do início do segundo
+% parágrafo: "Na Tabela [energia], os quatro esquemas da poda estruturada apresentaram".
+A Tabela~\ref{tab:energia_com} apresenta a redução relativa de energia, $\Delta E$, dos modelos
+podados com análise de sensibilidade, com a mesma organização da Tabela~\ref{tab:tempo_com}.
+
+\begin{table}[htb]
+\centering
+\caption{Redução relativa de energia dos modelos podados com análise de sensibilidade, por taxa
+de poda (\%).}
+\label{tab:energia_com}
+\small
+\input{06_capitulo/tabelas/energia_com}
+\fonte{Elaboração própria.}
+\end{table}
+
+Na poda estruturada, os esquemas de poda com análise de sensibilidade apresentaram o mesmo
+comportamento dos esquemas sem essa análise, o que era esperado, pois alteram a distribuição da
+poda entre as camadas, e não o tipo de elemento removido. Nas Tabelas~\ref{tab:energia_sem} e~\ref{tab:energia_com}, os
+quatro esquemas da poda estruturada apresentaram valores próximos de $\Delta E$ em cada taxa. A 50\%,
+por exemplo, os valores foram de 28,6\% (não uniforme), 34,3\% (uniforme), 32,6\% ($\beta =
+1{,}0$) e 33,1\% ($\beta = 0{,}5$). A maior diferença entre esses esquemas, de 6,3 pontos
+percentuais, ocorreu a 20\% e é da ordem da diferença de 7\% entre as medições do modelo base nas
+duas varreduras sem análise de sensibilidade. O esquema de poda não uniforme registrou o menor
+$\Delta E$ em todas as taxas. Entretanto, como essa diferença não se separa da variação das
+medições, não é possível atribuir vantagem de energia a nenhum esquema de poda.
+
+Na poda por magnitude com análise de sensibilidade, com $\beta = 1{,}0$ e $\beta = 0{,}5$, $\Delta
+E$ ficou entre 3,5\% e 7,1\%, e $\Delta T$, entre $-$3,4\% e 6,4\%. Esses valores foram da
+mesma ordem dos obtidos sem análise de sensibilidade e ficaram abaixo do limiar de detecção.
+Segundo o critério adotado na poda sem otimização, eles são reportados, mas não são
+interpretados como redução de consumo decorrente da poda.
+
+Portanto, para uma mesma taxa de poda, as grandezas calculadas dos esquemas de poda com análise
+de sensibilidade praticamente coincidiram com as dos esquemas sem essa análise, e as diferenças
+de tempo de inferência e de energia entre eles ficaram abaixo do limiar de detecção. A resposta
+à pergunta (A) vale também para esses esquemas, e o que os distinguiu foi o desempenho
+preditivo.
+% AJUSTE (02/12/2026) — decisão do Enzo sobre as afirmações de ausência de diferença sem teste
+% estatístico no Cap. 6 (ver o AJUSTE de mesma data em subsec:recuperacao): "equivalentes", no
+% parágrafo escrito na reorganização por etapas, passa à comparação com o limiar de detecção. Na
+% mesma taxa, a maior diferença entre um esquema com análise e um sem análise foi de 5,4 pontos
+% no tempo e de 5,5 na energia (poda estruturada, beta = 1,0 contra não uniforme, a 80% e a
+% 20%) e de 3,2 e 2,2 pontos na poda por magnitude. Texto anterior: "os esquemas de poda com
+% análise de sensibilidade apresentaram custo computacional e consumo de energia equivalentes aos
+% dos esquemas sem essa análise, e a resposta à pergunta (A) vale também para eles. O que os
+% distinguiu foi o desempenho preditivo."
+
 \section{\textit{Fine-tuning} de Recuperação}\label{sec:res_finetune}
 
 % AJUSTE: 03/10 — "fecha a lacuna", expressão que o orientador marcou como confusa na
 % Metodologia, reescrita aqui do mesmo modo que nos capítulos 4 e 5.
-Esta seção apresenta os resultados da Etapa~4, em que as sete configurações definidas no
-Desenvolvimento foram submetidas ao \textit{fine-tuning} de recuperação,
-com os parâmetros da Tabela~\ref{tab:finetune_protocolo}. A \textit{perplexity} de cada
+% AJUSTE (02/12/2026) — nota geral do orientador na Seção 6.1: a abertura repetia a do capítulo
+% ("apresenta os resultados do fine-tuning de recuperação") antes do conteúdo. A frase passa a
+% começar pelo experimento. Texto anterior: "Esta seção apresenta os resultados da Etapa~4, em
+% que as sete configurações definidas no Desenvolvimento foram submetidas [...]".
+Na Etapa~4, as sete configurações definidas no Desenvolvimento foram submetidas ao
+\textit{fine-tuning} de recuperação, com os parâmetros da Tabela~\ref{tab:finetune_protocolo}. A \textit{perplexity} de cada
 configuração foi medida antes e depois do pós-treinamento (Tabela~\ref{tab:finetune}).
 Diferentemente das varreduras, esse experimento foi executado integralmente em uma única
 sessão, de modo que suas medições de tempo e energia são diretamente comparáveis entre si.
@@ -1094,11 +1820,26 @@ acima dele.
 
 A relação entre as duas granularidades também se manteve após o pós-treinamento. A poda por
 magnitude a 30\% atingiu a menor \textit{perplexity} entre as configurações podadas, 20,54.
-Entretanto, essa estratégia não apresentou
-redução de memória nem redução detectável de tempo e energia. A poda estruturada a 30\%, com
-esquema de poda não uniforme, registrou 40,82~ms por janela e 1,285~Wh por avaliação completa,
-contra 50,21~ms e 1,588~Wh do modelo base pós-treinado, uma redução de aproximadamente 19\% nas
-duas grandezas.
+Entretanto, nas duas configurações dessa estratégia, o tamanho em memória permaneceu em
+474,70~MB, e as reduções de tempo de inferência e de energia em relação ao modelo base
+pós-treinado ficaram abaixo do limiar de detecção, com 1,8\% e 0,8\% a 30\% e 2,0\% e 2,2\% a
+50\%. A poda estruturada a 30\%, com esquema de poda não uniforme, registrou 40,82~ms por entrada
+e 1,285~Wh por avaliação completa, contra 50,21~ms e 1,588~Wh do modelo base pós-treinado, uma
+redução de aproximadamente 19\% nas duas grandezas, acima do limiar de detecção.
+% AJUSTE (02/12/2026) — a pedido do Enzo: "40,82~ms por janela" passa a "por entrada" (motivo no
+% AJUSTE de mesma data em sec:res_protocolo).
+% AJUSTE (02/12/2026) — item 6 das decisões do Enzo sobre a revisão do orientador: na seção de
+% custo, o orientador pediu, para "não apresentou ganho de eficiência detectável", "apresentar
+% um teste estatístico [...] Caso não seja realizado [...] suavizar a redação". Este trecho não
+% foi marcado por ele, mas faz a mesma afirmação, e o Enzo decidiu suavizá-lo ("isso,
+% suavize"). Como no restante do capítulo, a afirmação passa a ser a comparação com o limiar de
+% detecção, critério declarado sem teste de significância, e ganha os valores medidos
+% (finetune.csv, frente ao modelo base pós-treinado, na mesma sessão: magnitude 30%, 49,29 ms e
+% 1,575 Wh; magnitude 50%, 49,22 ms e 1,553 Wh; base, 50,21 ms e 1,588 Wh). "Redução de memória"
+% passa a "tamanho em memória", nome da grandeza na Tabela tab:custo. Texto anterior:
+% "Entretanto, essa estratégia não apresentou redução de memória nem redução detectável de
+% tempo e energia. A poda estruturada [...] uma redução de aproximadamente 19% nas duas
+% grandezas."
 
 \subsection{Efeito do \textit{Fine-tuning} sobre a Vantagem da Análise de
 Sensibilidade}\label{subsec:ft_corroi}
@@ -1127,10 +1868,22 @@ poda, avaliadas com uma única semente, não permitem estabelecer uma tendência
 % vantagem cai depois de 20% (4,0; 3,3; 1,9; 1,03).
 
 Esse resultado não invalida a contribuição, mas delimita o seu alcance. A 30\%, o esquema de
-poda com análise de sensibilidade manteve \textit{perplexity} aproximadamente duas vezes menor,
-com o mesmo custo computacional: 40,28~ms e 1,307~Wh, contra 40,82~ms e 1,285~Wh do esquema de
-poda não uniforme, valores equivalentes dentro da variação de medição. A 10\%, com
+poda com análise de sensibilidade manteve \textit{perplexity} aproximadamente duas vezes menor
+que a do esquema de poda não uniforme, sem diferença de tempo de inferência nem de energia acima
+do limiar de detecção. O primeiro registrou 40,28~ms por entrada e 1,307~Wh por avaliação
+completa, e o segundo, 40,82~ms e 1,285~Wh, diferenças de 1,3\% e 1,7\%. A 10\%, com
 pós-treinamento, o esquema de poda sem análise de sensibilidade foi suficiente.
+% AJUSTE (02/12/2026) — a pedido do Enzo: "40,28~ms por janela" passa a "por entrada" (motivo no
+% AJUSTE de mesma data em sec:res_protocolo).
+% AJUSTE (02/12/2026) — decisão do Enzo sobre as afirmações de ausência de diferença sem teste
+% estatístico no Cap. 6 (mesmo motivo do AJUSTE de mesma data em subsec:recuperacao): "com o
+% mesmo custo computacional [...] valores equivalentes dentro da variação de medição" passa à
+% comparação com o limiar de detecção, com as diferenças medidas (finetune.csv: tempo 1,3% menor
+% e energia 1,7% maior com análise de sensibilidade). "O mesmo custo computacional" sai também
+% porque o tamanho em memória difere (380,62 contra 377,58 MB). Texto anterior: "A 30%, o
+% esquema de poda com análise de sensibilidade manteve perplexity aproximadamente duas vezes
+% menor, com o mesmo custo computacional: 40,28 ms e 1,307 Wh, contra 40,82 ms e 1,285 Wh do
+% esquema de poda não uniforme, valores equivalentes dentro da variação de medição."
 
 \subsection{Verificações de Integridade e Custo}\label{subsec:ft_verificacoes}
 
@@ -1165,10 +1918,14 @@ deixa em aberto.
 
 \section{Compromisso entre Desempenho Preditivo e Energia}\label{sec:res_tradeoff}
 
-As seções anteriores trataram o custo e o desempenho preditivo separadamente. Esta seção
-combina as duas dimensões por meio dos indicadores definidos na
-Metodologia, apresentados na Tabela~\ref{tab:tradeoff}, em que PPL
-corresponde à \textit{perplexity}. Sem pós-treinamento, cada linha corresponde ao resumo de uma
+% AJUSTE (02/12/2026) — nota geral do orientador na Seção 6.1: "Esta seção combina as duas
+% dimensões por meio dos indicadores definidos na Metodologia" repetia a abertura do capítulo.
+% Quem combina passa a ser a tabela. Texto anterior: "Esta seção combina as duas dimensões por
+% meio dos indicadores definidos na Metodologia, apresentados na Tabela [...], em que PPL
+% corresponde à perplexity."
+As seções anteriores trataram o custo e o desempenho preditivo separadamente. A
+Tabela~\ref{tab:tradeoff} combina as duas dimensões por meio dos indicadores definidos na
+Metodologia. Nela, PPL corresponde à \textit{perplexity}. Sem pós-treinamento, cada linha corresponde ao resumo de uma
 varredura nas taxas de 10\% a 50\%, e o limite de 5\% do ponto de eficiência corresponde a uma
 \textit{perplexity} de 26,43. Após o \textit{fine-tuning}, cada linha corresponde a uma
 configuração, a referência é o modelo base pós-treinado, e o limite de 5\% corresponde a 19,62.
@@ -1203,10 +1960,20 @@ apenas a \textit{perplexity} e variações abaixo desse limiar.
 
 Em cada estratégia, o esquema de poda com análise de sensibilidade apresentou o maior $\eta$:
 0,470 contra 0,393 na poda por magnitude ($\beta = 0{,}5$ contra o esquema de poda uniforme) e
-0,049 contra 0,018 na poda estruturada ($\beta = 1{,}0$ contra o não uniforme). Como $\Delta E$
-foi equivalente entre os esquemas de poda, essa diferença decorreu
-da \textit{perplexity}. Portanto, a redução da perda de desempenho preditivo obtida com a
-análise de sensibilidade não teve custo adicional de energia. Após o \textit{fine-tuning}, a
+0,049 contra 0,018 na poda estruturada ($\beta = 1{,}0$ contra o não uniforme). Como as
+diferenças de $\Delta E$ entre esses esquemas, de 1,0 ponto percentual na poda por magnitude e
+de 3,7 na poda estruturada, ficaram abaixo do limiar de detecção, a diferença de $\eta$ é
+atribuída à \textit{perplexity}, e não à energia. Portanto, segundo esse critério, a redução da
+perda de desempenho preditivo obtida com a análise de sensibilidade não teve custo adicional de
+energia.
+% AJUSTE (02/12/2026) — decisão do Enzo sobre as afirmações de ausência de diferença sem teste
+% estatístico no Cap. 6 (ver o AJUSTE de mesma data em subsec:recuperacao): "Como Delta E foi
+% equivalente entre os esquemas de poda" passa à comparação com o limiar de detecção, com as
+% diferenças da Tabela tab:tradeoff (4,0 contra 3,0 e 18,0 contra 14,3). Texto anterior: "Como
+% Delta E foi equivalente entre os esquemas de poda, essa diferença decorreu da perplexity.
+% Portanto, a redução da perda de desempenho preditivo obtida com a análise de sensibilidade
+% não teve custo adicional de energia."
+Após o \textit{fine-tuning}, a
 vantagem em $\eta$ se manteve a 30\% (0,405 contra 0,220) e desapareceu a 10\% (0,744 contra
 0,773), acompanhando a \textit{perplexity}.
 
@@ -1224,7 +1991,10 @@ desempenho a análise de sensibilidade preserva em cada taxa.
 \section{Síntese dos Resultados}\label{sec:res_sintese}
 
 % AJUSTE: 20/11/2026 — as perguntas (A) e (B) foram para a Introdução; remissão atualizada.
-Esta seção sintetiza os resultados do capítulo em relação às perguntas (A) e (B).
+% AJUSTE (02/12/2026) — nota geral do orientador na Seção 6.1: a abertura repetia a do capítulo
+% ("Por fim, a Seção [...] sintetiza os resultados") e sai. A seção começa pela pergunta (A).
+% Texto anterior: "Esta seção sintetiza os resultados do capítulo em relação às perguntas (A) e
+% (B)."
 
 % AJUSTE: 04/11 — a pedido do Enzo, "qualquer efeito distinguível do ruído de medição do
 % próprio ambiente" passa a "qualquer efeito acima do limiar de detecção do protocolo",
@@ -1246,10 +2016,16 @@ quando incorporada à distribuição da poda entre as camadas. Na poda estrutura
 que reduziu o consumo, o esquema de poda com análise de sensibilidade obteve a menor
 \textit{perplexity} em todas as taxas de 10\% a 50\%: por fatores de 2,9 a 4 entre 10\% e 30\%,
 de 1,9 a 40\% e de forma marginal a 50\%. Na média geométrica dessa faixa, o fator foi de 2,5,
-sem diferença de energia distinguível da variação de medição. Três limites delimitam essa
+e as diferenças de energia em relação aos esquemas de poda sem análise de sensibilidade ficaram
+abaixo do limiar de detecção. Três limites delimitam essa
 conclusão: o esquema de poda deixa de diferenciar as camadas em taxas de poda a partir de 60\%;
 o perfil de sensibilidade precisa ser medido separadamente para cada estratégia de poda; e a
 vantagem diminui com o pós-treinamento.
+% AJUSTE (02/12/2026) — decisão do Enzo sobre as afirmações de ausência de diferença sem teste
+% estatístico no Cap. 6 (ver o AJUSTE de mesma data em subsec:recuperacao): "sem diferença de
+% energia distinguível da variação de medição" passa à comparação com o limiar de detecção (na
+% mesma taxa, a diferença de Delta E entre o esquema com análise e os esquemas sem análise da
+% poda estruturada foi de no máximo 5,5 pontos, a 20%, contra o não uniforme).
 
 Os indicadores combinados delimitam esse resultado. Nenhuma varredura e nenhuma configuração
 pós-treinada superou o modelo base em eficiência relativa, e nenhuma configuração de poda

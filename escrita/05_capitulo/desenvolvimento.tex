@@ -249,12 +249,16 @@ Tamanho do vocabulário & 50.257 \\
 Janela de contexto máxima & 1.024 \textit{tokens} \\
 Total de parâmetros & 124.439.808 \\
 Tamanho em memória & 474,70 MB \\
-FLOPs por janela de 512 \textit{tokens} & 126,6 G \\
+FLOPs por entrada de 512 \textit{tokens} & 126,6 G \\
 Perplexity no WikiText-2 (teste) & 25,17 \\
 \hline
 \end{tabular}
 \fonte{Elaboração própria.}
 \end{table}
+% AJUSTE (02/12/2026) — a pedido do Enzo: "FLOPs por janela de 512 tokens" passa a "por
+% entrada de 512 tokens". Os FLOPs e o tempo são medidos sobre uma única entrada de 512 tokens
+% (eval.py, inference_seq_len), e "janela" designa, neste capítulo, a janela deslizante da
+% perplexity (1.024 tokens, passo de 512). Texto anterior: "FLOPs por janela de 512 tokens".
 
 \subsection{Seleção da Base de Dados}\label{sec:dataset}
 
@@ -921,11 +925,15 @@ resultado não é um modelo esparso, mas uma arquitetura menor e densa.
 % AJUSTE: 24/10 (2) — os alvos isolados aparecem, sim, nos Resultados (comparação cabeças ×
 % neurônios, Seção res_estruturada); a frase passa a dizer isso. "Bloco" → "camada", e
 % "poda de camadas" sai, pois com camada = bloco leria-se como remoção de blocos inteiros.
+% AJUSTE (03/12/2026) — decisão do Enzo: a comparação entre cabeças e neurônios saiu dos
+% Resultados (AJUSTE de mesma data em subsec:sem_desempenho). A frase mantém que a implementação
+% admite os alvos isolados, sem anunciar a comparação. Texto anterior: "Os resultados deste
+% trabalho empregam os dois alvos simultâneos, com a mesma taxa aplicada a cada tipo de
+% estrutura; os alvos isolados aparecem apenas na comparação entre cabeças e neurônios
+% apresentada nos Resultados."
 A implementação admite três alvos: apenas cabeças, apenas neurônios do MLP, ou ambos
-simultaneamente. Os resultados deste trabalho empregam os dois alvos
-simultâneos, com a mesma taxa aplicada a cada tipo de estrutura; os alvos isolados
-aparecem apenas na comparação entre cabeças e neurônios apresentada
-nos Resultados. Uma salvaguarda impede que qualquer camada fique sem
+simultaneamente. Neste trabalho, a poda estruturada remove os dois tipos de estrutura em
+conjunto, com a mesma taxa aplicada a cada um deles. Uma salvaguarda impede que qualquer camada fique sem
 nenhuma cabeça ou sem nenhum neurônio: sem ela, a poda deixaria de remover estruturas e
 passaria a remover subcamadas inteiras --- a atenção ou o MLP de uma camada ---,
 granularidade mais grossa que a adotada e fora do escopo deste trabalho.
@@ -1014,12 +1022,14 @@ As dez taxas de poda definidas na Metodologia, de
 0\% a 90\%, foram aplicadas às duas estratégias selecionadas, cada uma com os dois
 esquemas de poda, o que resultou em quatro varreduras: a uniforme e a não uniforme da poda por
 magnitude e a uniforme e a não uniforme da poda estruturada. Nesta última, a taxa conta
-cabeças de atenção e neurônios do MLP, e não pesos,
-e as mesmas taxas foram aplicadas também aos alvos isolados, apenas cabeças ou apenas
-neurônios, usados na comparação entre os dois tipos de estrutura. A verificação prevista
+cabeças de atenção e neurônios do MLP, e não pesos. A verificação prevista
 para a taxa de 0\% foi satisfeita em todas as varreduras, inclusive nas da Etapa~3: o
 modelo base reproduziu, com todos os dígitos registrados, a \textit{perplexity} de 25,17
 medida na Etapa~1.
+% AJUSTE (03/12/2026) — decisão do Enzo: sem a comparação entre cabeças e neurônios nos
+% Resultados, sai a menção às varreduras dos alvos isolados. Texto anterior: "[...] e não
+% pesos, e as mesmas taxas foram aplicadas também aos alvos isolados, apenas cabeças ou apenas
+% neurônios, usados na comparação entre os dois tipos de estrutura."
 
 % AJUSTE: 12/10 — reunião com o orientador: a motivação da técnica (nenhum método da
 % Etapa 2 mede a sensibilidade das camadas) e a descrição do procedimento passaram para a
@@ -1802,13 +1812,19 @@ produziriam resultados idênticos e não acrescentariam informação. A semente 
 o resultado no \textit{fine-tuning}, a única etapa estocástica do trabalho.
 
 O segundo é que as medições de \textbf{tempo e energia dependem da sessão}. O mesmo modelo
-base, sem qualquer poda, registrou tempos de inferência de 40,5, 54,0 e 46,3~ms por janela
-em três sessões diferentes, e consumos de energia entre 1,176 e 1,616~Wh por avaliação
+base, sem qualquer poda, registrou tempos de inferência de 40,5, 54,0 e 46,3~ms por entrada
+em três sessões diferentes, e consumos de energia entre 1,176 e 1,613~Wh por avaliação
 completa do conjunto de teste. A variação é atribuída às
 diferenças entre as máquinas físicas alocadas a cada sessão e à carga concorrente nelas.
 Por essa razão, comparações de custo entre varreduras executadas em sessões distintas
 foram sempre feitas em termos relativos ao modelo base da própria sessão, nunca em valores
 absolutos.
+% AJUSTE (02/12/2026) — a pedido do Enzo: "ms por janela" passa a "ms por entrada", pelo mesmo
+% motivo da Tabela tab:gpt2_config (o tempo é medido sobre uma entrada de 512 tokens, não sobre
+% a janela deslizante). Texto anterior: "46,3~ms por janela".
+% AJUSTE (03/12/2026) — sem as varreduras dos alvos isolados, a faixa de energia do modelo base
+% passa a ser a das dez varreduras dos Resultados (Tabela tab:modelo_base): o máximo vai de
+% 1,616 Wh (estruturada, só MLP, uniforme) a 1,613 Wh. Texto anterior: "entre 1,176 e 1,616~Wh".
 
 % AJUSTE: 30/10 — pedido do Enzo: a síntese das decisões, antes na abertura do capítulo
 % (sob o título "Discussão das Decisões Metodológicas", retirado em 30/10), passa para
