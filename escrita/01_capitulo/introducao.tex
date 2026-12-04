@@ -253,13 +253,26 @@
 % improvável no curto prazo. O exemplo mostra que o consumo de cada execução de um modelo,
 % multiplicado pelo número de solicitações atendidas, pode atingir a escala do consumo de um
 % país."
+% AJUSTE (04/12/2026) — revisão final do orientador (reunião de 28/11/2026: "Quanto [...] tem
+% usado de energia elétrica com IA?"; D-21): os 485~TWh e os 950~TWh são de todos os centros de
+% dados, e o texto passa a dizê-lo ("do conjunto dos centros de dados"), para que não sejam lidos
+% como o consumo da IA. Entra o consumo dos centros de dados voltados à IA em 2030, o único valor
+% que a IEA2026 dá só para a IA (p. 25: "the electricity consumption of these AI-focused data
+% centres increases by more than threefold to 2030, reaching around 465 TWh by 2030"), com a sua
+% parcela no total (465 de 950~TWh, perto da metade). A fonte não dá o valor de 2025 só para a
+% IA, e ele não é estimado. Texto anterior: "[...] Em 2025, o consumo de eletricidade dos centros
+% de dados cresceu 17\%, [...] e o dos centros de dados voltados à IA cresceu 50\%
+% \cite{IEA2026}. Segundo a mesma fonte, esse consumo deve praticamente dobrar até 2030, chegando
+% a cerca de 950~TWh, aproximadamente 3\% da demanda mundial."
 A expansão da inteligência artificial (IA) tem elevado o consumo de energia elétrica em escala
 mundial. Esse consumo concentra-se em centros de dados, instalações que reúnem os servidores em
-que os modelos de IA são desenvolvidos e executados. Em 2025, o consumo de eletricidade dos centros
-de dados cresceu 17\%, chegando a cerca de 485~TWh, pouco mais de 1,5\% da demanda mundial de
-eletricidade, e o dos centros de dados voltados à IA cresceu 50\% \cite{IEA2026}. Segundo a
-mesma fonte, esse consumo deve praticamente dobrar até 2030, chegando a cerca de 950~TWh,
-aproximadamente 3\% da demanda mundial.
+que os modelos de IA são desenvolvidos e executados. Em 2025, o consumo de eletricidade do
+conjunto dos centros de dados cresceu 17\%, chegando a cerca de 485~TWh, pouco mais de 1,5\% da
+demanda mundial de eletricidade, e o dos centros de dados voltados à IA cresceu 50\%
+\cite{IEA2026}. Segundo a mesma fonte, o consumo do conjunto dos centros de dados deve
+praticamente dobrar até 2030, chegando a cerca de 950~TWh, aproximadamente 3\% da demanda
+mundial. No mesmo período, o consumo dos centros de dados voltados à IA deve mais que triplicar
+e chegar a cerca de 465~TWh, perto da metade desse total.
 % AJUSTE (28/11/2026, terceira rodada) — a pedido do Enzo, a contextualização é encurtada ("não
 % precisa de tantos exemplos do mundo"): fica o dado mundial da IEA2026, que atende ao pedido do
 % orientador ("se achar algum dado do mundo ou do país"), e saem os dois países. Texto que saiu:
@@ -326,12 +339,40 @@ Models} --- LLMs), redes neurais profundas capazes de realizar tarefas como trad
 perguntas e geração de textos. Esses modelos são de grande escala tanto pelo volume de texto
 utilizado no seu pré-treinamento, o treinamento inicial do modelo, realizado por quem o
 desenvolve, quanto pelo número de parâmetros, isto é, de pesos ajustados nessa etapa, que vai de
-menos de um bilhão a vários trilhões \cite{Jurafsky2025}. Os LLMs são baseados na arquitetura
-\textit{Transformer}, proposta por \citeonline{Vaswani2017}. Antes dela, os modelos de linguagem
-baseavam-se em redes recorrentes, que processam o texto sequencialmente, um elemento de cada
-vez. O \textit{Transformer} substituiu esse processamento por um mecanismo de atenção, que
-relaciona entre si todos os elementos da sequência ao mesmo tempo, o que permitiu paralelizar
-os cálculos.
+menos de um bilhão a vários trilhões \cite{Jurafsky2025}. Em geral, o termo LLM designa modelos
+com centenas de bilhões de parâmetros ou mais, mas não há consenso sobre o número mínimo de
+parâmetros, porque a capacidade do modelo está relacionada também ao volume de dados e à
+quantidade de computação utilizados no pré-treinamento \cite{Zhao2023}. Segundo o número de
+parâmetros, \citeonline{Minaee2024} classificam os LLMs em pequenos (menos de 1 bilhão), médios
+(de 1 a 10 bilhões), grandes (de 10 a 100 bilhões) e muito grandes (mais de 100 bilhões).
+
+% AJUSTE (04/12/2026) — revisão final do orientador. (i) Critério de LLM (reunião de 28/11/2026:
+% "o que define o modelo grande? [...] buscar isso na literatura, para que o leitor
+% identifique"; D-20 (b)): a faixa de Jurafsky2025 dizia a extensão do termo, mas não um
+% critério. Entram o critério usual de Zhao2023, com a ressalva de consenso que a própria fonte
+% faz (seção 2.1: "Typically, large language models (LLMs) refer to Transformer language models
+% that contain hundreds of billions (or more) of parameters"; nota 4: "there is no formal
+% consensus on the minimum parameter scale for LLMs, since the model capacity is also related to
+% data size and total compute"), e a classificação por número de parâmetros de Minaee2024
+% (Tabela IV e Figura 43, "LLM categorizations": small < 1B, medium 1B a 10B, large 10B a 100B,
+% very large > 100B), que a Metodologia usa para situar o modelo base. (ii) O parágrafo passa a
+% dois, cada um com uma ideia: os LLMs e a sua escala (acima); a arquitetura Transformer
+% (este). (iii) "Os LLMs são baseados" generalizava: passa a "em sua maioria", como em Minaee2024
+% ("Large language models (LLMs) mainly refer to transformer-based PLMs"). (iv) A atenção não
+% relaciona "todos os elementos da sequência": nos modelos autorregressivos, como o GPT-2, cada
+% posição acessa só as anteriores e a própria posição (correção do orientador na Fundamentação,
+% 25/11/2026; ESTILO.md, seção 4). A frase passa a dizer o que vale para as duas formas: cada
+% elemento acessa diretamente outros elementos, sem a dependência sequencial das redes
+% recorrentes. Texto anterior: "[...] \cite{Jurafsky2025}. Os LLMs são baseados na arquitetura
+% \textit{Transformer}, proposta por \citeonline{Vaswani2017}. [...] O \textit{Transformer}
+% substituiu esse processamento por um mecanismo de atenção, que relaciona entre si todos os
+% elementos da sequência ao mesmo tempo, o que permitiu paralelizar os cálculos."
+Os LLMs são, em sua maioria, baseados na arquitetura \textit{Transformer} \cite{Minaee2024},
+proposta por \citeonline{Vaswani2017}. Antes dela, os modelos de linguagem baseavam-se em redes
+recorrentes, que processam o texto sequencialmente, um elemento de cada vez. O
+\textit{Transformer} substituiu esse processamento por um mecanismo de atenção, no qual cada
+elemento da sequência acessa diretamente outros elementos, o que permitiu paralelizar os
+cálculos.
 
 % AJUSTE (28/11/2026) — reunião com o orientador: o Transformer é apresentado como a
 % arquitetura que trouxe um conceito novo para esses modelos ("falar do artigo do Transformers
@@ -396,14 +437,28 @@ milhões de parâmetros \cite{Devlin2019}, e, no ano seguinte, o GPT-3 atingiu 1
 \cite{Brown2020}, cerca de 500 vezes mais. Esse crescimento decorre da relação observada entre a
 escala dos modelos e o seu desempenho. \citeonline{Kaplan2020} verificaram que o erro de
 predição dos modelos de linguagem diminui de forma previsível à medida que aumentam o número de
-parâmetros, o volume de dados e a quantidade de computação utilizada no pré-treinamento. O
-aumento da escala também elevou o custo computacional desses modelos. Denomina-se custo
-computacional a quantidade de operações aritméticas, de memória e de tempo de processamento
-necessária para pré-treinar e executar um modelo. \citeonline{Schwartz2020} relatam que a
-computação utilizada nos maiores experimentos de pré-treinamento de modelos de IA aumentou cerca
-de 300.000 vezes entre 2012 e 2018. Como cada operação executada pelo \textit{hardware} consome
-energia elétrica, o aumento do custo computacional se reflete no consumo de energia. O
-pré-treinamento do GPT-3, por exemplo, consumiu cerca de 1.287~MWh \cite{Patterson2021}.
+parâmetros, o volume de dados e a quantidade de computação utilizada no pré-treinamento.
+
+% AJUSTE (04/12/2026) — revisão final do orientador ("deixar clara a ideia central"; D-01): o
+% parágrafo único da escala e do custo, de 28/11/2026 (terceira rodada), volta a ser dois, cada
+% um com a sua ideia na primeira frase: o crescimento dos modelos e a sua causa (acima); o custo
+% computacional e o seu reflexo no consumo de energia (este). O custo computacional passa a ser
+% definido na frase em que aparece pela primeira vez, e não na seguinte (coesão referencial;
+% D-07 (ii)). Na frase de Schwartz2020, "pré-treinamento" passa a "treinamento", como na redação
+% do orientador, porque a série da fonte vai do AlexNet ao AlphaZero e não se restringe ao
+% pré-treinamento de modelos de linguagem (D-07 (i)). Texto anterior: "O aumento da escala também
+% elevou o custo computacional desses modelos. Denomina-se custo computacional a quantidade de
+% operações aritméticas, de memória e de tempo de processamento necessária para pré-treinar e
+% executar um modelo. \citeonline{Schwartz2020} relatam que a computação utilizada nos maiores
+% experimentos de pré-treinamento de modelos de IA aumentou cerca de 300.000 vezes entre 2012 e
+% 2018. [...]"
+O aumento da escala também elevou o custo computacional desses modelos, isto é, a quantidade de
+operações aritméticas, de memória e de tempo de processamento necessária para pré-treinar e
+executar um modelo. \citeonline{Schwartz2020} relatam que a computação utilizada nos maiores
+experimentos de treinamento de modelos de IA aumentou cerca de 300.000 vezes entre 2012 e 2018.
+Como cada operação executada pelo \textit{hardware} consome energia elétrica, o aumento do custo
+computacional se reflete no consumo de energia. O pré-treinamento do GPT-3, por exemplo,
+consumiu cerca de 1.287~MWh \cite{Patterson2021}.
 
 % AJUSTE (25/11/2026) — comentário do orientador ao antigo 2º parágrafo: o dado do BLOOM (914
 % kWh em 18 dias) ficava isolado, sem permitir dimensionar se o gasto é alto ou moderado, e ele
@@ -590,15 +645,24 @@ na inferência, já que as outras duas técnicas também podem reduzi-lo.
 % a diminuir quando restava cerca de um terço das conexões da rede. Com o retreinamento, a queda
 % só ocorreu quando restava cerca de um décimo delas, e o número de parâmetros pôde ser reduzido
 % em nove vezes, preservando aproximadamente a acurácia original."
+% AJUSTE (04/12/2026) — revisão final do orientador. (i) A taxa de poda volta a ser a fração dos
+% "parâmetros podáveis", como na versão que ele leu (22/11/2026: "A fração dos parâmetros
+% podáveis a remover do modelo é denominada taxa de poda"), porque a Metodologia a define em
+% relação ao conjunto podável, e não ao total de parâmetros (D-08). (ii) As cabeças de atenção e
+% os neurônios do MLP passam a exemplos de estruturas ("como"), porque a Fundamentação inclui
+% também camadas inteiras (Lad2025), exemplo pedido pelo orientador em 25/11/2026 (D-11). Textos
+% anteriores: "A fração dos parâmetros do modelo removida pela poda denomina-se taxa de poda." e
+% "[...] \cite{Li2017}, que, na arquitetura \textit{Transformer}, correspondem às cabeças de
+% atenção e aos neurônios do perceptron multicamadas (MLP)."
 A poda parte de um modelo pré-treinado e remove os parâmetros considerados menos importantes
 segundo um critério de poda, que atribui uma pontuação a cada elemento do modelo. A fração dos
-parâmetros do modelo removida pela poda denomina-se taxa de poda. As estratégias de poda
-diferem quanto ao tipo de elemento removido, e duas delas representam os extremos de
+parâmetros podáveis do modelo removida pela poda denomina-se taxa de poda. As estratégias de
+poda diferem quanto ao tipo de elemento removido, e duas delas representam os extremos de
 granularidade da técnica. Na poda não estruturada, pesos individuais são zerados. Na poda
-estruturada, são removidas estruturas inteiras da rede \cite{Li2017}, que, na arquitetura
-\textit{Transformer}, correspondem às cabeças de atenção e aos neurônios do perceptron
-multicamadas (MLP). Em qualquer das estratégias, a remoção de parâmetros reduz o desempenho
-preditivo do modelo, e essa redução aumenta com a taxa de poda \cite{Frantar2023}.
+estruturada, são removidas estruturas inteiras da rede \cite{Li2017}, como, na arquitetura
+\textit{Transformer}, as cabeças de atenção e os neurônios do perceptron multicamadas (MLP).
+Em qualquer das estratégias, a remoção de parâmetros reduz o desempenho preditivo do modelo, e
+essa redução aumenta com a taxa de poda \cite{Frantar2023}.
 % AJUSTE (28/11/2026, quarta rodada) — sai o exemplo do OPT-175B, a pedido do Enzo; Frantar2023
 % fica como fonte da frase anterior (relação entre taxa de poda e degradação, ponto da lista do
 % orientador). Texto que saiu: "Em um LLM de 175 bilhões de parâmetros, por exemplo,
@@ -659,18 +723,27 @@ quanto podar de cada camada do modelo. Esses dois aspectos são discutidos a seg
 % convolucionais fica, porque é a lacuna deste aspecto. Texto anterior: "\citeonline{Li2017},
 % por exemplo, reduziram em 34\% as operações de uma rede convolucional, com redução semelhante
 % do tempo de inferência."
-O primeiro aspecto é o efeito de cada estratégia de poda sobre o custo da inferência. Na poda não estruturada, os pesos são anulados, e não removidos.
-Dessa forma, as matrizes de pesos conservam suas dimensões, e o \textit{hardware} de propósito
-geral, limitado na computação com matrizes esparsas, continua a executar as operações com os
-pesos nulos. Por essa razão, \citeonline{Han2015} direcionam a poda não estruturada a
+% AJUSTE (04/12/2026) — revisão final do orientador (D-11). (i) "Anulados" e "nulos" passam a
+% "zerados", o termo dele (25/11/2026), já usado no parágrafo da poda. (ii) Li2017 mediram o tempo
+% de inferência (redução de 40,7\% na VGG-16, como registra a resenha do Capítulo 3), e a frase
+% seguinte dizia que os dois trabalhos expressaram os resultados só em número de parâmetros e de
+% operações. A lacuna comum aos dois é a energia, que nenhum deles mediu; a frase de Blalock2020
+% passa a nomear as duas medidas, que perderam o antecedente. Textos anteriores: "[...] os pesos
+% são anulados, e não removidos. [...] com os pesos nulos." e "Entretanto, os dois trabalhos
+% avaliaram redes convolucionais e expressaram os resultados em número de parâmetros e de
+% operações, sem medir o consumo de energia. Segundo \citeonline{Blalock2020}, essas duas medidas
+% são aproximações imprecisas do custo da inferência."
+O primeiro aspecto é o efeito de cada estratégia de poda sobre o custo da inferência. Na poda
+não estruturada, os pesos são zerados, e não removidos. Dessa forma, as matrizes de pesos
+conservam suas dimensões, e o \textit{hardware} de propósito geral, limitado na computação com
+matrizes esparsas, continua a executar as operações com os pesos zerados. Por essa razão, \citeonline{Han2015} direcionam a poda não estruturada a
 \textit{hardware} especializado. Na poda estruturada, por sua vez, as matrizes tornam-se
 menores e permanecem densas. Nesse caso, \citeonline{Li2017} observaram redução do tempo de
 inferência semelhante à redução do número de operações. Portanto, a redução
 do número de parâmetros não implica, necessariamente, redução do tempo de inferência e do
-consumo de energia. Entretanto, os dois trabalhos avaliaram redes convolucionais e expressaram
-os resultados em número de parâmetros e de operações, sem medir o consumo de energia. Segundo
-\citeonline{Blalock2020}, essas duas medidas são aproximações imprecisas do custo da
-inferência. Dessa lacuna decorre a necessidade
+consumo de energia. Entretanto, os dois trabalhos avaliaram redes convolucionais e não mediram
+o consumo de energia. Segundo \citeonline{Blalock2020}, o número de parâmetros e o de operações
+são aproximações imprecisas do custo da inferência. Dessa lacuna decorre a necessidade
 de medir, durante a execução dos modelos podados, em que medida a redução de parâmetros obtida
 por cada estratégia se converte em redução do tempo de inferência e do consumo de energia.
 
@@ -705,26 +778,41 @@ por cada estratégia se converte em redução do tempo de inferência e do consu
 % uniforme remove a mesma fração das camadas sensíveis e das tolerantes. De fato,
 % \citeonline{Blalock2020} observaram que a poda à mesma taxa em todas as camadas tende a
 % apresentar resultado inferior ao das distribuições que diferenciam as camadas."
+% AJUSTE (04/12/2026) — revisão final do orientador (D-40): "esquemas de poda convencionais"
+% passa a "esquemas de poda clássicos", o termo dele ("poda clássica"), definido no fim do
+% parágrafo da proposta.
 O segundo aspecto é a distribuição da poda entre as camadas do modelo. Para uma mesma taxa de
 poda, é necessário definir quanto remover de cada camada. O conjunto de taxas de poda por
 camada adotado para atingir a taxa de poda do modelo denomina-se esquema de poda. O esquema de
 poda distingue-se, portanto, da estratégia de poda. A estratégia define o tipo de elemento
 removido e o critério de poda, enquanto o esquema define quanto é removido de cada camada.
 Duas formas de definir o esquema de poda são usuais e são denominadas, neste trabalho,
-esquemas de poda convencionais \cite{Blalock2020}. No esquema de poda uniforme, todas as
+esquemas de poda clássicos \cite{Blalock2020}. No esquema de poda uniforme, todas as
 camadas recebem a mesma taxa de poda. No esquema de poda não uniforme, os elementos de todas
 as camadas são ordenados conjuntamente pelo critério de poda, e a taxa de cada camada resulta
 dessa ordenação. Ao revisar a literatura, os mesmos autores observaram que a poda à mesma taxa
 em todas as camadas tende a apresentar resultado inferior ao das distribuições que diferenciam
-as camadas. Os dois esquemas de poda convencionais compartilham uma limitação. Nenhum deles
-mede o efeito da poda de cada camada sobre o desempenho preditivo do modelo. Contudo, as
-camadas podem diferir quanto à tolerância à remoção de parâmetros. Denominam-se sensíveis as
-camadas cuja poda provoca grande degradação do desempenho preditivo e tolerantes aquelas cuja
-poda provoca pouca degradação. Em modelos \textit{Transformer}, por exemplo,
+as camadas.
+
+% AJUSTE (04/12/2026) — revisão final do orientador (D-10 (ii)): o parágrafo do segundo aspecto
+% tinha 17 frases e passa a dois, o esquema e os esquemas clássicos (acima) e a limitação deles
+% (este). A limitação vinha antes da sua razão ("Os dois esquemas [...] compartilham uma
+% limitação. Nenhum deles mede [...]. Contudo, as camadas podem diferir [...]"), e o "Contudo"
+% não expressava contraste. Agora a razão vem primeiro (as camadas diferem quanto à tolerância,
+% com o exemplo de Michel2019), e a limitação, depois, ligada a ela por "entretanto", que
+% expressa o contraste entre a diferença das camadas e esquemas que não a medem. Texto anterior:
+% "Os dois esquemas de poda clássicos compartilham uma limitação. Nenhum deles mede o efeito da
+% poda de cada camada sobre o desempenho preditivo do modelo. Contudo, as camadas podem diferir
+% quanto à tolerância à remoção de parâmetros. [...] Nesse cenário, o esquema de poda uniforme
+% remove a mesma fração das camadas sensíveis e das tolerantes. [...]"
+As camadas de um modelo podem diferir quanto à tolerância à remoção de parâmetros. Denominam-se
+sensíveis as camadas cuja poda provoca grande degradação do desempenho preditivo e tolerantes
+aquelas cuja poda provoca pouca degradação. Em modelos \textit{Transformer}, por exemplo,
 \citeonline{Michel2019} verificaram que grande parte das cabeças de atenção pode ser removida
-sem impacto significativo no desempenho, mas que essa tolerância varia entre as camadas. Nesse
-cenário, o esquema de poda uniforme remove a mesma fração das camadas sensíveis e das
-tolerantes. O esquema de poda não uniforme, por sua vez, diferencia as camadas,
+sem impacto significativo no desempenho, mas que essa tolerância varia entre as camadas. Os dois
+esquemas de poda clássicos, entretanto, não medem o efeito da poda de cada camada sobre o
+desempenho preditivo do modelo. O esquema de poda uniforme remove a mesma fração das camadas
+sensíveis e das tolerantes. O esquema de poda não uniforme, por sua vez, diferencia as camadas,
 mas infere a importância de cada uma a partir dos pesos. Essa inferência fornece uma
 aproximação, e não uma medida direta do efeito da poda sobre o desempenho preditivo.
 
@@ -758,13 +846,18 @@ preditivo do modelo é medida, o que permite identificar as camadas sensíveis e
 % dois trabalhos"), passa a citá-los. Texto que saiu: "\citeonline{Han2015} e \citeonline{Li2017}
 % já utilizaram essa análise, mas escolheram as taxas de poda por camada com base nos seus
 % resultados, sem descrever um procedimento que as calcule para uma taxa de poda do modelo."
+% AJUSTE (04/12/2026) — revisão final (D-40): "convencionais" passa a "clássicos", e uma frase
+% define a poda clássica e a poda com análise de sensibilidade, as duas formas de poda que o
+% problema e as alíneas b) e d) comparam.
 Neste trabalho, propõe-se um
 esquema de poda em que as taxas de poda por camada são calculadas a partir da análise de
 sensibilidade, de modo que as camadas tolerantes recebam taxas maiores e as sensíveis, taxas
 menores, mantida a taxa de poda do modelo. Com esse esquema, busca-se um equilíbrio entre a
 redução de parâmetros e a preservação do desempenho preditivo, isto é, uma perda de desempenho
-preditivo menor que a dos esquemas de poda convencionais para a mesma taxa de poda. Além
-disso, como o pós-treinamento do modelo podado, isto é, um novo ajuste dos seus parâmetros depois da
+preditivo menor que a dos esquemas de poda clássicos para a mesma taxa de poda. Denomina-se,
+neste trabalho, poda clássica a aplicação de uma estratégia de poda com um dos esquemas de
+poda clássicos, e poda com análise de sensibilidade, a aplicação da mesma estratégia com o
+esquema proposto. Além disso, como o pós-treinamento do modelo podado, isto é, um novo ajuste dos seus parâmetros depois da
 poda, denominado \textit{fine-tuning} de recuperação,
 reverte parte da degradação causada pela poda \cite{Han2015,Li2017}, avalia-se também o efeito
 desse pós-treinamento sobre os modelos podados.
@@ -781,32 +874,31 @@ desse pós-treinamento sobre os modelos podados.
 % convencionais", definidos no parágrafo do segundo aspecto; "compromisso entre compressão e
 % qualidade" passa a "reduz a perda de desempenho preditivo [...] para uma mesma taxa de
 % poda", que é o que a comparação pareada mede. Texto anterior do problema e das perguntas:
-% "Diante desses dois aspectos, o problema de pesquisa deste trabalho é formulado na seguinte
-% pergunta: em que medida a poda reduz o consumo de energia medido na inferência de um LLM, e
-% em que medida um esquema de poda, isto é, um conjunto de taxas de poda por camada, definido
-% por uma regra explícita reduz a perda de desempenho preditivo decorrente dessa poda?" /
-% "(A) Em que medida a redução \textit{teórica} de parâmetros se converte em redução
-% \textit{real} de tempo de inferência e de consumo de energia, e como essa conversão depende
-% da granularidade da poda?" / "(B) Um esquema de poda definido por uma regra explícita
-% melhora o compromisso entre compressão e qualidade em relação aos esquemas de poda
-% tradicionais?"
-Diante desses dois aspectos, o problema de pesquisa deste trabalho é formulado na seguinte
-pergunta: como a poda pode reduzir o consumo de energia na inferência de um modelo de
-linguagem baseado na arquitetura \textit{Transformer} com a menor perda de desempenho
-preditivo? Não se pretende demonstrar que a poda comprime modelos, resultado já consolidado na
-literatura \cite{Blalock2020}. Em vez disso, essa pergunta central é desdobrada em duas
-perguntas secundárias, de natureza empírica e comparativa, respondidas sob condições
-controladas e reprodutíveis. A pergunta (A) corresponde ao primeiro aspecto, e a pergunta (B),
-ao segundo:
-
-\begin{enumerate}
-    \item[(A)] Em que medida a redução do número de parâmetros obtida pela poda não
-          estruturada e pela poda estruturada se converte em redução do tempo de inferência e
-          do consumo de energia?
-    \item[(B)] Para uma mesma taxa de poda, um esquema de poda definido a partir da análise de
-          sensibilidade por camada reduz a perda de desempenho preditivo em relação aos
-          esquemas de poda convencionais?
-\end{enumerate}
+% "% AJUSTE (04/12/2026) — revisão final do orientador (reunião de 03/12/2026: objetivo único, com
+% (A) e (B) como objetivos específicos): saem o problema em forma de pergunta e as perguntas (A)
+% e (B). O parágrafo passa a dizer o problema (o consumo de energia na inferência), a técnica
+% estudada (a poda) e o que cada aspecto avalia, com a poda clássica e a poda com análise de
+% sensibilidade definidas no parágrafo anterior. O conteúdo de (A) e (B) vai para as alíneas b)
+% e d). Texto anterior: "Diante desses dois aspectos, o problema de pesquisa deste trabalho é
+% formulado na seguinte pergunta: como a poda pode reduzir o consumo de energia na inferência
+% de um modelo de linguagem baseado na arquitetura \textit{Transformer} com a menor perda de
+% desempenho preditivo? Não se pretende demonstrar que a poda comprime modelos, resultado já
+% consolidado na literatura \cite{Blalock2020}. Em vez disso, essa pergunta central é
+% desdobrada em duas perguntas secundárias, de natureza empírica e comparativa, respondidas sob
+% condições controladas e reprodutíveis. A pergunta (A) corresponde ao primeiro aspecto, e a
+% pergunta (B), ao segundo:" / "(A) Em que medida a redução do número de parâmetros obtida pela
+% poda não estruturada e pela poda estruturada se converte em redução do tempo de inferência e
+% do consumo de energia?" / "(B) Para uma mesma taxa de poda, um esquema de poda definido a
+% partir da análise de sensibilidade por camada reduz a perda de desempenho preditivo em relação
+% aos esquemas de poda convencionais?"
+Diante desses dois aspectos, o problema tratado neste trabalho é o consumo crescente de energia
+na inferência dos LLMs, e a técnica estudada para reduzi-lo é a poda. No primeiro aspecto,
+avalia-se a redução do tempo de inferência e do consumo de energia que a poda clássica
+efetivamente produz. No segundo, avalia-se se a poda com análise de sensibilidade, proposta
+neste trabalho, reduz a perda de desempenho preditivo em relação à poda clássica. Não se
+pretende demonstrar que a poda comprime modelos, resultado já consolidado na literatura
+\cite{Blalock2020}, e sim verificar, sob condições controladas e reprodutíveis, os efeitos dessa
+compressão sobre o consumo de energia e sobre o desempenho preditivo.
 
 % AJUSTE (25/11/2026) — comentários do orientador:
 % (i) trecho após as perguntas: havia dois propósitos desconectados (responder às perguntas e,
@@ -848,12 +940,19 @@ ao segundo:
 % que medida elas reduzem o consumo de energia na inferência, e verificar se um esquema de poda
 % definido a partir da análise de sensibilidade por camada reduz a perda de desempenho
 % preditivo decorrente dessa poda."
-O objetivo geral deste trabalho é, portanto, verificar em que medida a poda reduz o consumo de
-energia na inferência de um modelo de linguagem baseado na arquitetura \textit{Transformer} e
-se um esquema de poda definido a partir da análise de sensibilidade por camada reduz a perda de
-desempenho preditivo decorrente dessa poda. Para isso, duas estratégias de poda, uma não
-estruturada e uma estruturada, são implementadas e avaliadas, desenvolve-se esse esquema de
-poda, e os resultados são comparados aos dos esquemas de poda convencionais.
+% AJUSTE (04/12/2026) — revisão final do orientador (reunião de 03/12/2026): objetivo geral
+% único, com um objeto (a poda) e uma finalidade (reduzir o consumo de energia na inferência);
+% "com a menor perda de desempenho preditivo" é a condição e retoma a motivação. O "Para isso"
+% sai, porque os objetivos específicos fazem esse papel. Texto anterior: "O objetivo geral deste
+% trabalho é, portanto, verificar em que medida a poda reduz o consumo de energia na inferência
+% de um modelo de linguagem baseado na arquitetura \textit{Transformer} e se um esquema de poda
+% definido a partir da análise de sensibilidade por camada reduz a perda de desempenho preditivo
+% decorrente dessa poda. Para isso, duas estratégias de poda, uma não estruturada e uma
+% estruturada, são implementadas e avaliadas, desenvolve-se esse esquema de poda, e os
+% resultados são comparados aos dos esquemas de poda convencionais."
+O objetivo geral deste trabalho é, portanto, estudar a poda como forma de reduzir o consumo de
+energia na inferência de um modelo de linguagem baseado na arquitetura \textit{Transformer}, com
+a menor perda de desempenho preditivo.
 
 % AJUSTE (25/11/2026) — comentários do orientador às alíneas: a) "critérios explícitos" soava
 % estranho: passa a "requisitos definidos antes da seleção", que é o que os critérios C1 a C6 e
@@ -872,21 +971,29 @@ poda, e os resultados são comparados aos dos esquemas de poda convencionais.
 % desempenho preditivo e consumo de energia de todos os modelos podados, com e sem
 % \textit{fine-tuning}, por meio de indicadores definidos com base em recomendações da
 % literatura."
+% AJUSTE (04/12/2026) — revisão final: b) e d) recebem o conteúdo das perguntas (A) e (B), com o
+% verbo "verificar" do orientador e a "poda clássica"; o "melhor do que a poda clássica" vira
+% critério objetivo (menor perda de desempenho preditivo para a mesma estratégia e a mesma taxa).
+% a) volta a "critérios", o termo da Metodologia (C1 a C6 e D1 a D4), sem o "explícitos" que ele
+% apontou. Textos anteriores: a) "[...] a partir de requisitos definidos antes da seleção [...]";
+% b) "Aplicar ao modelo base uma estratégia de poda não estruturada e uma estratégia de poda
+% estruturada, com os esquemas de poda uniforme e não uniforme, e verificar [...]"; d) "Comparar,
+% para as mesmas taxas de poda, o desempenho preditivo obtido com o esquema de poda definido a
+% partir da análise de sensibilidade e com os esquemas de poda convencionais."
 Para alcançar o objetivo geral, foram definidos os objetivos específicos listados a seguir.
 
 \begin{itemize}
-    \item Selecionar o modelo base e a base de dados a partir de requisitos definidos antes da
+    \item Selecionar o modelo base e a base de dados a partir de critérios definidos antes da
           seleção, definir as métricas de desempenho preditivo, de custo computacional e de
           consumo de energia e medir o modelo base segundo essas métricas.
-    \item Aplicar ao modelo base uma estratégia de poda não estruturada e uma estratégia de
-          poda estruturada, com os esquemas de poda uniforme e não uniforme, e verificar em que
-          medida a redução do número de parâmetros se converte em redução do tempo de
-          inferência e do consumo de energia.
+    \item Aplicar a poda clássica ao modelo base, com uma estratégia de poda não estruturada e
+          uma estratégia de poda estruturada, e verificar em que medida a redução do número de
+          parâmetros se converte em redução do tempo de inferência e do consumo de energia.
     \item Desenvolver, para cada estratégia de poda, um esquema de poda em que as taxas de poda
           por camada sejam calculadas a partir da análise de sensibilidade por camada.
-    \item Comparar, para as mesmas taxas de poda, o desempenho preditivo obtido com o esquema
-          de poda definido a partir da análise de sensibilidade e com os esquemas de poda
-          convencionais.
+    \item Verificar se, para uma mesma estratégia de poda e uma mesma taxa de poda, a poda com
+          análise de sensibilidade reduz a perda de desempenho preditivo em relação à poda
+          clássica.
     \item Avaliar o efeito do \textit{fine-tuning} de recuperação sobre o desempenho preditivo
           de modelos podados selecionados a partir dos resultados obtidos sem pós-treinamento.
     \item Analisar conjuntamente o desempenho preditivo e o consumo de energia de todos os
