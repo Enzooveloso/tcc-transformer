@@ -101,12 +101,19 @@ atenção.
 % de atenção") e uma frase que nomeia a máscara causal (Jurafsky2025, Cap. 7; Vaswani2017,
 % Seção 3.1). "Palavras intermediárias" passa a "tokens intermediários".
 
+% AJUSTE (04/12/2026) — revisão final (FUN-N15; D-17): "estado oculto" não estava definido e
+% passa a "resumo", o termo da subseção anterior para o que a RNN carrega de um token ao outro.
+% "Eliminando o risco de o gradiente desaparecer pelo caminho" exagerava, porque a atenção de
+% Bahdanau2015 funciona sobre uma RNN; fica o que ela faz: dá acesso direto ao termo distante.
+% Texto anterior: "Em vez de comprimir toda a frase em um único estado oculto [...] eliminando o
+% risco de o gradiente desaparecer pelo caminho."
 O passo seguinte dessa evolução foi o mecanismo de atenção (\textit{attention
 mechanism}), introduzido por \citeonline{Bahdanau2015} no contexto da tradução automática.
-Em vez de comprimir toda a frase em um único estado oculto, a atenção permite que o modelo
+Em vez de comprimir toda a frase em um único resumo, a atenção permite que o modelo
 ``olhe'' de volta e foque seletivamente em partes específicas da entrada. No exemplo
 anterior, ela pode consultar diretamente o termo ``Inglaterra'', independentemente de quão
-distante ele esteja da lacuna, eliminando o risco de o gradiente desaparecer pelo caminho.
+distante ele esteja da lacuna, sem depender de que essa informação atravesse todas as
+atualizações do resumo.
 
 Para operacionalizar essa ideia, o mecanismo utiliza três conceitos: a consulta
 (\textit{query}), a chave (\textit{key}) e o valor (\textit{value}). Uma analogia útil é a
@@ -130,6 +137,18 @@ limitações das RNNs de uma só vez: as dependências de longo alcance tornam-s
 de capturar quanto as de curto alcance, e o cálculo passa a ser paralelizável, tornando
 as arquiteturas baseadas em RNN e LSTM obsoletas para muitas tarefas modernas.
 
+% AJUSTE (04/12/2026) — revisão final (FUN-N09; D-15): o texto dizia que o Transformer processa
+% os tokens em paralelo e, no parágrafo acima, que os modelos autorregressivos geram o texto um
+% token por vez, sem dizer em que situação vale cada coisa. Fonte: Jurafsky2025, Cap. 7 ("the
+% attention vector can be very efficiently computed in parallel for training"; "at inference
+% time, we iteratively generate the next tokens one at a time"; o modelo também pode "assign a
+% probability to a given text"). Qual dos dois casos é medido neste trabalho fica na Metodologia.
+Esse paralelismo vale quando a sequência inteira já está disponível, como no pré-treinamento ou
+no cálculo das probabilidades de um texto existente: todas as posições são calculadas de uma só
+vez, cada uma restrita às anteriores pela máscara causal. Na geração de texto, ao contrário, os
+\textit{tokens} são produzidos um por vez, e cada novo \textit{token} depende dos que foram
+gerados antes \cite{Jurafsky2025}.
+
 \subsection{Autoatenção e Atenção Multi-Cabeça}\label{subsec:autoatencao}
 % AJUSTE (25/11/2026) — comentário do orientador ao 1º parágrafo: os pesos de atenção não são
 % determinados pela função gramatical das palavras, e nada garante que o sujeito receba o maior
@@ -143,17 +162,24 @@ as arquiteturas baseadas em RNN e LSTM obsoletas para muitas tarefas modernas.
 % ``telhado'' ou ``no'' recebem pesos baixos, pois são menos relevantes para determinar quem
 % dormiu."
 
+% AJUSTE (04/12/2026) — revisão final (FUN-N01; D-12): "cada token verifica quais tokens da
+% própria sequência são relevantes" passa a dizer quais ele pode consultar (nos modelos
+% autorregressivos, os anteriores e ele próprio), na redação do orientador de 25/11/2026; no
+% exemplo, "dormiu" é o último token, e por isso todos os demais o precedem. Sai "durante o
+% treinamento" (FUN-N13; "treinamento" solto), e a frase volta à redação do comentário dele
+% ("os valores dependem das representações aprendidas, da camada, da cabeça e do contexto").
 A variante do mecanismo de atenção utilizada no \textit{Transformer} é chamada de
 autoatenção (\textit{self-attention}). O prefixo ``auto'' indica que a consulta, a chave
 e o valor são todos derivados da mesma sequência de entrada. Ou seja, ao processar uma
 sequência, cada \textit{token} verifica quais \textit{tokens} da própria sequência são
-relevantes para a sua interpretação. Exemplo: ``O gato que estava no telhado dormiu''. Ao
-processar o \textit{token} ``dormiu'', o mecanismo de autoatenção calcula um peso para cada
-\textit{token} da frase. Uma distribuição possível, apenas ilustrativa, atribuiria peso alto a
+relevantes para a sua interpretação, entre aqueles que pode consultar: nos modelos
+autorregressivos, como o GPT-2, os anteriores e ele próprio. Exemplo: ``O gato que estava no
+telhado dormiu''. Ao processar o \textit{token} ``dormiu'', o último da frase, o mecanismo de
+autoatenção calcula um peso para cada \textit{token} da frase. Uma distribuição possível, apenas ilustrativa, atribuiria peso alto a
 ``gato'', sujeito do verbo, e pesos baixos a ``telhado'' e ``no'', menos relevantes para
 determinar quem dormiu. Esses pesos, entretanto, não são determinados diretamente pela função
 gramatical das palavras, e não há garantia de que o sujeito receba o maior peso. Os valores
-dependem das representações aprendidas durante o treinamento, da camada, da cabeça de
+dependem das representações aprendidas, da camada, da cabeça de
 atenção, apresentada a seguir, e do contexto.
 
 Na prática, esses pesos são calculados da seguinte forma, a partir de cada representação
@@ -173,32 +199,51 @@ produto escalar escalado) e é definida formalmente por \cite{Vaswani2017}:
     \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
 \]
 
+% AJUSTE (04/12/2026) — revisão final (FUN-N01; D-12): a representação de cada posição é
+% contextualizada pelos tokens que ela pode consultar, e não por "o restante da sequência".
 Em termos intuitivos, o produto $QK^\top$ mede a compatibilidade entre todas as consultas e
 todas as chaves de uma só vez; a divisão por $\sqrt{d_k}$ (a dimensão das chaves) é um fator
 de escala que estabiliza o treinamento; a \textit{softmax} converte essas pontuações em
 pesos que somam 1; e a multiplicação por $V$ produz, para cada posição, uma média ponderada
-dos valores, isto é, sua representação já contextualizada pelo restante da sequência.
+dos valores, isto é, sua representação já contextualizada pelos \textit{tokens} que ela pode
+consultar.
 
+% AJUSTE (04/12/2026) — revisão final (FUN-N06; D-15): como no exemplo do "gato" (corrigido pelo
+% orientador em 25/11/2026), a analogia passa a possibilidade ilustrativa: "relações
+% gramaticais" passa a "relações entre os tokens", os exemplos vêm da própria frase do exemplo
+% (o "telhado do vizinho" não estava nela) e entra a ressalva, com Jurafsky2025, Cap. 7 ("heads
+% might be specialized to represent different linguistic relationships"). Texto anterior: "[...]
+% em busca de relações gramaticais, a atenção multi-cabeça é como $h$ leitores independentes,
+% cada um procurando um tipo diferente de relação. Um leitor pode focar em concordância verbal
+% (``gato''/``dormiu''), outro em relações de posse (``telhado do vizinho''), outro em
+% referências pronominais, e assim por diante."
 Uma única operação de atenção, porém, captura apenas um tipo de relação entre os
 \textit{tokens} de cada vez. Para superar essa limitação, \citeonline{Vaswani2017} propõem a atenção
 multi-cabeça (\textit{multi-head attention}). A analogia é a seguinte: se a atenção
-simples é como um único leitor relendo a frase em busca de relações gramaticais, a atenção
-multi-cabeça é como $h$ leitores independentes, cada um procurando um tipo diferente de
-relação. Um leitor pode focar em concordância verbal (``gato''/``dormiu''), outro em
-relações de posse (``telhado do vizinho''), outro em referências pronominais, e assim por
-diante. O GPT-2 \textit{small}, por exemplo, utiliza 12 cabeças de atenção por bloco.
+simples é como um único leitor relendo a frase em busca de relações entre os \textit{tokens}, a
+atenção multi-cabeça é como $h$ leitores independentes, cada um podendo se concentrar em um tipo
+diferente de relação. No exemplo anterior, um leitor poderia focar na concordância entre
+``gato'' e ``dormiu'', outro na referência do pronome ``que'' a ``gato'', e assim por
+diante. Assim como no exemplo da autoatenção, essa divisão é apenas ilustrativa: as cabeças
+podem se especializar em diferentes relações linguísticas entre os \textit{tokens}
+\cite{Jurafsky2025}, mas não há garantia de que cada uma capture um tipo definido de relação. O
+GPT-2 \textit{small}, por exemplo, utiliza 12 cabeças de atenção por bloco.
 
+% AJUSTE (04/12/2026) — pelo mesmo motivo (FUN-N06): "subespaços semânticos e sintáticos" passa a
+% "subespaços de representação", o termo de Vaswani2017 ("different representation subspaces").
 Na prática, cada uma das $h$ cabeças executa a operação \textit{Scaled Dot-Product
 Attention} de forma independente, com suas próprias matrizes de projeção aprendíveis para
 $Q$, $K$ e $V$. As saídas das $h$ cabeças são depois concatenadas e projetadas por uma
 matriz linear aprendível, produzindo a representação final de cada posição. Desse modo,
-o modelo pode simultaneamente capturar relações em diferentes subespaços semânticos e
-sintáticos, sem custo adicional expressivo em relação à atenção simples.
+o modelo pode simultaneamente capturar relações em diferentes subespaços de representação,
+sem custo adicional expressivo em relação à atenção simples.
 
 Sob a perspectiva da compressão de modelos, as cabeças de atenção constituem unidades
-podáveis naturais para a poda estruturada: estudos da literatura demonstram que nem todas
-as cabeças são igualmente úteis, e que algumas podem ser removidas inteiramente sem
-degradação significativa da qualidade das predições \cite{Michel2019}. 
+podáveis naturais para a poda estruturada: \citeonline{Michel2019} verificaram que nem todas
+as cabeças são igualmente úteis e que algumas podem ser removidas inteiramente sem
+degradação significativa da qualidade das predições.
+% AJUSTE (04/12/2026) — revisão final (FUN-N15; D-17): "estudos da literatura demonstram" vinha
+% com uma só referência; passa a atribuir o resultado a ela. 
 % Essa propriedade
 % é explorada diretamente nos experimentos deste trabalho.
 
@@ -222,7 +267,10 @@ primeira bancada, os \textit{tokens} trocam informações entre si por meio da a
 multi-cabeça. Cada \textit{token} atualiza sua representação consultando os \textit{tokens}
 anteriores e sua própria posição. Na segunda bancada, cada \textit{token} refina
 individualmente sua própria representação, de forma independente dos outros, por meio de uma
-pequena rede totalmente conectada. Esse par de operações se repete em cada bloco, e os blocos
+rede totalmente conectada.
+% AJUSTE (04/12/2026) — revisão final (FUN-N11; D-17): sai "pequena", porque o MLP reúne 45,5\%
+% dos parâmetros do modelo, o dobro da atenção (Tabela tab:distribuicao_parametros).
+Esse par de operações se repete em cada bloco, e os blocos
 são empilhados, fazendo com que as representações dos \textit{tokens} se tornem
 progressivamente mais ricas e abstratas a cada andar.
 
@@ -235,9 +283,20 @@ aplicado de forma idêntica e independente a cada posição. Esse MLP é compost
 transformações lineares com uma função de ativação não linear entre elas: \modificado{a função GELU
 (\textit{Gaussian Error Linear Unit}) \cite{Hendrycks2016} nos modelos GPT, ou ReLU em outras variantes.
 \adicionadomarcelo{Diferentemente da ReLU \cite{Nair2010}, que simplesmente zera valores negativos, a
-GELU faz uma transição suave em torno da origem. Na prática, essa suavidade evita o problema dos
-``neurônios mortos'' (\textit{dying ReLU}), em que unidades deixam de aprender por receberem gradiente
-nulo, e por isso \citeonline{Radford2019} a adotaram como ativação padrão na família GPT.}} A
+GELU faz uma transição suave em torno da origem.}} A GELU foi adotada no primeiro modelo GPT
+\cite{Radford2018} e mantida no GPT-2, que segue em grande parte os detalhes desse modelo
+\cite{Radford2019}.
+% AJUSTE (04/12/2026) — revisão final (D-18 (1), conferida nas fontes em 04/12/2026; decisão do
+% Enzo: manter o que está correto e trocar só o que está errado). Fica a frase do orientador
+% sobre o contraste com a ReLU, que Hendrycks2016 sustenta ("a way to smooth a ReLU"). Sai a
+% frase seguinte, também dele, porque as fontes não a sustentam: o artigo do GPT-2 não menciona a
+% GELU e diz que o modelo "largely follows the details of the OpenAI GPT model (Radford et al.,
+% 2018)"; o do primeiro GPT a adota sem dar motivo ("For the activation function, we used the
+% Gaussian Error Linear Unit (GELU)"); e Hendrycks2016 não fala em neurônios mortos. Texto que
+% saiu: "Na prática, essa suavidade evita o problema dos ``neurônios mortos'' (\textit{dying
+% ReLU}), em que unidades deixam de aprender por receberem gradiente nulo, e por isso
+% \citeonline{Radford2019} a adotaram como ativação padrão na família GPT."
+A
 dimensão intermediária desse MLP é tipicamente quatro vezes maior do que a dimensão
 do modelo --- no GPT-2 \textit{small}, a dimensão do modelo é 768 e a dimensão
 intermediária é 3.072 --- o que confere ao bloco grande capacidade de representação antes
@@ -314,11 +373,16 @@ parâmetros aprendidos e estabiliza o treinamento.
 % um sinal de pontuação ou um espaço. [...] Repetida bilhões de vezes sobre textos variados,
 % essa tarefa aparentemente simples força o modelo a aprender gramática, fatos sobre o mundo,
 % raciocínio básico e muito mais \cite{Radford2019}."
-Denomina-se modelo de linguagem o modelo que prevê as próximas palavras de um texto. Mais
-precisamente, dado um contexto, um modelo de linguagem atribui uma probabilidade a cada palavra
-que pode vir a seguir e pode também atribuir uma probabilidade a uma sequência inteira
-\cite{Jurafsky2025}. Nos modelos atuais, essas unidades são \textit{tokens}, e não palavras
-completas. Dada a sequência ``O aluno abriu o'', um modelo de linguagem bem treinado atribuiria
+% AJUSTE (04/12/2026) — revisão final (FUN-N19; D-17): pela regra do orientador (25/11/2026),
+% "palavra" fica só nos exemplos; a definição passa a usar tokens, como Jurafsky2025, Cap. 7
+% ("predict output tokens one by one by conditioning on the prior context"), e sai a frase que
+% corrigia "palavras" para tokens. Texto anterior: "[...] prevê as próximas palavras de um
+% texto. [...] atribui uma probabilidade a cada palavra que pode vir a seguir [...]. Nos
+% modelos atuais, essas unidades são \textit{tokens}, e não palavras completas."
+Denomina-se modelo de linguagem o modelo que prevê os próximos \textit{tokens} de um texto. Mais
+precisamente, dado um contexto, um modelo de linguagem atribui uma probabilidade a cada
+\textit{token} que pode vir a seguir e pode também atribuir uma probabilidade a uma sequência
+inteira \cite{Jurafsky2025}. Dada a sequência ``O aluno abriu o'', um modelo de linguagem bem treinado atribuiria
 alta probabilidade a \textit{tokens} como ``livro'', ``caderno'' ou ``computador'', e baixa
 probabilidade a \textit{tokens} como ``foguete'' ou ``plutônio''.
 
@@ -326,11 +390,13 @@ Os modelos de linguagem de grande escala (\textit{Large Language Models} --- LLM
 correspondem a modelos de linguagem construídos com redes neurais profundas, em particular com
 a arquitetura \textit{Transformer}. Eles são de grande escala tanto por possuírem muitas
 camadas e muitos parâmetros quanto por serem pré-treinados sobre grandes volumes de texto
-\cite{Jurafsky2025}. O pré-treinamento desses modelos,
-consiste em aprender a prever o próximo \textit{token}, repetidamente, ao longo desse texto.
-Repetida bilhões de vezes sobre textos variados, essa tarefa aparentemente simples leva o
-modelo a adquirir conhecimento sobre a língua, sobre conceitos e sobre o mundo
-\cite{Jurafsky2025}.
+\cite{Jurafsky2025}. O pré-treinamento desses modelos consiste em aprender a prever o próximo
+\textit{token}, repetidamente, ao longo desse texto. Segundo os mesmos autores, repetida bilhões
+de vezes sobre textos variados, essa tarefa aparentemente simples leva o modelo a adquirir
+conhecimento sobre a língua, sobre conceitos e sobre o mundo.
+% AJUSTE (04/12/2026) — revisão final (FUN-N10; D-17): sai a vírgula entre o sujeito e o verbo
+% ("O pré-treinamento desses modelos, consiste"). Jurafsky2025 era citado duas vezes no
+% parágrafo (ESTILO.md, seção 6), e a segunda citação passa à anáfora "os mesmos autores".
 
 Os LLMs diferem dos modelos de aprendizado de máquina em geral em três aspectos. O primeiro é a
 escala. Os LLMs reúnem de menos de um bilhão a vários trilhões de parâmetros

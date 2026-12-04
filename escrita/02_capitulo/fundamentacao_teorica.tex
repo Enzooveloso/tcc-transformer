@@ -19,7 +19,12 @@
 % em geral ele pediu no comentário a este parágrafo. Texto anterior do trecho: "Inicialmente,
 % são introduzidos fundamentos de aprendizado profundo e redes neurais artificiais, seguidos
 % pelo processo de treinamento dessas redes e pela arquitetura \textit{Transformer}."
-\adicionadomarcelo{Este capítulo apresenta os conceitos necessários para a compreensão do trabalho. Inicialmente, são introduzidos os fundamentos de redes neurais artificiais e de aprendizado profundo, seguidos pelo processo de treinamento dessas redes, pela arquitetura \textit{Transformer} e pelos modelos de linguagem baseados nela. Em seguida, discute-se o problema do consumo energético em modelos de \textit{Deep Learning} e, por fim, são apresentadas as técnicas de compressão de modelos, com destaque para a poda neural (\textit{pruning}), que é o foco deste trabalho.}
+% AJUSTE (04/12/2026) — revisão final (FUN-N12; D-17): "Deep Learning" (aqui, no item das camadas
+% ocultas e na seção Compressão de Modelos) convivia com "aprendizado profundo". Fica o termo em
+% português, com a equivalência na definição, na subseção Aprendizado Profundo, como no título
+% dessa subseção na versão da main ("Aprendizado Profundo (Deep Learning)"). Texto anterior: "em
+% modelos de \textit{Deep Learning}".
+\adicionadomarcelo{Este capítulo apresenta os conceitos necessários para a compreensão do trabalho. Inicialmente, são introduzidos os fundamentos de redes neurais artificiais e de aprendizado profundo, seguidos pelo processo de treinamento dessas redes, pela arquitetura \textit{Transformer} e pelos modelos de linguagem baseados nela. Em seguida, discute-se o problema do consumo energético em modelos de aprendizado profundo e, por fim, são apresentadas as técnicas de compressão de modelos, com destaque para a poda neural (\textit{pruning}), que é o foco deste trabalho.}
 
 % AJUSTE (25/11/2026) — comentário do orientador ao 2.1.1: começar diretamente pelas redes
 % neurais artificiais e levar o aprendizado profundo para mais adiante, numa progressão mais
@@ -41,12 +46,18 @@
 % models [...]" (o modelo como a função com arquitetura e parâmetros); na Seção 6.4, "The word
 % architecture refers to the overall structure of the network: how many units it should have
 % and how these units should be connected to each other" (a arquitetura, frase seguinte).
+% AJUSTE (04/12/2026) — revisão final (FUN-N13; D-15): "treinamento" aparecia aqui, no exemplo da
+% comissão e na frase dos pesos antes de ser definido, no início da seção Treinamento de Redes
+% Neurais, e sem dizer a etapa. As três frases passam a falar no ajuste dos parâmetros a partir
+% dos dados, que é a própria definição de treinamento adotada adiante. Texto anterior: "Os
+% parâmetros são números ajustados a partir dos dados durante o treinamento. A inferência, por
+% sua vez, corresponde ao uso do modelo já treinado para produzir saídas para novas entradas."
 Em aprendizado de máquina, denomina-se modelo a estrutura computacional completa que produz
 uma saída a partir de uma entrada, incluindo a arquitetura, os parâmetros e as operações
 necessárias para realizar inferências \cite{Goodfellow2016}. A arquitetura define quais
 operações são executadas e como elas se encadeiam. Os parâmetros são números ajustados a
-partir dos dados durante o treinamento. A inferência, por sua vez, corresponde ao uso do modelo
-já treinado para produzir saídas para novas entradas.
+partir dos dados. A inferência, por sua vez, corresponde ao uso do modelo, com os parâmetros já
+ajustados, para produzir saídas para novas entradas.
 
 \modificado{A rede neural artificial é um modelo computacional inspirado na estrutura do cérebro humano, que busca imitar a forma como neurônios se conectam e processam sinais para aprender a partir de dados, identificando padrões e tomando decisões. Um exemplo clássico é o perceptron multicamadas (MLP), um modelo composto por funções matemáticas que mapeiam valores de entrada em valores de saída \cite{Goodfellow2016}.}
 % AJUSTE: 20/11/2026 — sai o exemplo de visão computacional ("milhões de imagens de um objeto
@@ -62,8 +73,11 @@ emprego, e emite um parecer. Esses pareceres não têm todos o
 mesmo valor, pois a comissão confia mais em uns avaliadores do que em outros, e a decisão
 final combina todos eles, ponderados por essa confiança. Em uma rede neural, cada nó é um
 desses avaliadores e o peso de cada conexão é exatamente a confiança depositada naquele
-parecer. A diferença essencial é que a rede não recebe essas confianças prontas, ela as
-descobre sozinha, por tentativa e erro, ao longo do treinamento.
+parecer. A diferença essencial é que a rede não recebe essas confianças prontas: ela as
+descobre sozinha, por tentativa e erro, a partir dos dados.
+% AJUSTE (04/12/2026) — pelo mesmo motivo (FUN-N13): "ao longo do treinamento" passa a "a partir
+% dos dados", e a vírgula entre as duas orações passa a dois-pontos. Texto anterior: "[...]
+% confianças prontas, ela as descobre sozinha, por tentativa e erro, ao longo do treinamento."
 
 % AJUSTE (25/11/2026) — comentários do orientador a este parágrafo e aos itens B e C: a
 % definição descrevia só a rede totalmente conectada, e não as demais arquiteturas (CNNs têm
@@ -84,7 +98,10 @@ rede totalmente conectada, ou densa, os elementos da rede são os seguintes:
 \begin{itemize}
     \item \textbf{Nó (neurônio):} É uma unidade computacional que calcula uma soma ponderada das entradas, acrescida de um viés (\textit{bias}), e passa o resultado através de uma função de ativação, produzindo uma saída. O viés é um parâmetro aprendível de cada neurônio, não ligado a nenhuma entrada, que desloca o ponto a partir do qual o neurônio é ativado \cite{NielsenNNDL2015}.
     \item \textbf{Camada de Entrada (Input Layer):} É onde o processo é iniciado e os dados são introduzidos na rede. Na representação convencional de uma rede totalmente conectada, o número de nós nessa camada corresponde ao número de características dos dados de entrada. Em outras arquiteturas, a entrada tem outra forma. Nos modelos \textit{Transformer}, por exemplo, cada \textit{token} da entrada é representado por um vetor, denominado \textit{embedding}, cuja dimensão não corresponde necessariamente ao número de características originais, como se apresenta mais adiante neste capítulo.
-    \item \textbf{Camadas Ocultas (Hidden Layers):} São camadas intermediárias entre a entrada e a saída. Em uma rede totalmente conectada, cada nó de uma camada oculta está conectado a todos os nós das camadas anterior e seguinte. É nelas que ocorre a maior parte do processamento e do aprendizado; a saída de uma camada oculta é utilizada como entrada da próxima, e, a cada camada, a rede passa a detectar características mais complexas e abstratas. Redes com múltiplas camadas ocultas são as chamadas redes de \textit{Deep Learning}.
+    \item \textbf{Camadas Ocultas (Hidden Layers):} São camadas intermediárias entre a entrada e a saída. Em uma rede totalmente conectada, cada nó de uma camada oculta está conectado a todos os nós das camadas anterior e seguinte. É nelas que ocorre a maior parte do processamento e do aprendizado; a saída de uma camada oculta é utilizada como entrada da próxima, e, a cada camada, a rede passa a detectar características mais complexas e abstratas. Redes com múltiplas camadas ocultas caracterizam o aprendizado profundo, apresentado ao final desta seção.
+% AJUSTE (04/12/2026) — FUN-N12 (ver o comentário da abertura do capítulo): "as chamadas redes de
+% \textit{Deep Learning}" passa ao termo em português; como a subseção do aprendizado profundo foi
+% para o fim desta seção (comentário do orientador ao 2.1.1, 25/11/2026), a frase remete a ela.
     \item \textbf{Camada de Saída (Output Layer):} Camada final da rede, onde o resultado é produzido.
 \end{itemize}
 % AJUSTE: 20/11/2026 — o viés (bias), que tinha subseção própria, passa a ser definido em uma
@@ -93,7 +110,9 @@ rede totalmente conectada, ou densa, os elementos da rede são os seguintes:
 % Desenvolvimento (ESTILO.md, seção 4). Na camada de saída, sai a estrutura por tarefa
 % (regressão, classificação binária e multiclasse), que nenhum capítulo usa.
 
-\modificado{Cada conexão entre nós possui um peso associado, que determina a sua importância relativa. Pesos altos amplificam o sinal de entrada, enquanto pesos próximos de zero tornam a conexão pouco influente. Os pesos são inicializados com valores aleatórios e ajustados durante o treinamento \cite{Goodfellow2016}.}
+\modificado{Cada conexão entre nós possui um peso associado, que determina a sua importância relativa. Pesos altos amplificam o sinal de entrada, enquanto pesos próximos de zero tornam a conexão pouco influente. Os pesos são inicializados com valores aleatórios e ajustados a partir dos dados \cite{Goodfellow2016}.}
+% AJUSTE (04/12/2026) — pelo mesmo motivo (FUN-N13): "ajustados durante o treinamento" passa a
+% "ajustados a partir dos dados".
 
 % AJUSTE (28/11/2026) — reunião do Enzo com o orientador: quando um conceito vale para a rede
 % totalmente conectada, mas não exatamente para o Transformer, o texto faz uma ressalva ("Eu
@@ -166,7 +185,9 @@ mais adiante neste capítulo, na estrutura do bloco \textit{Transformer}.
 % depois do conceito geral de rede neural, explica que as arquiteturas organizam suas unidades
 % e operações de maneiras distintas, com os exemplos que ele deu (CNN, RNN, Transformer).
 \subsection{Aprendizado Profundo}
-O Aprendizado Profundo é um campo especializado de aprendizado de máquina \adicionadomarcelo{\cite{Goodfellow2016,LeCun2015}}, \modificado{caracterizado pelo uso de redes neurais artificiais com múltiplas camadas, o que permite aprender e extrair informações complexas a partir de grandes volumes de dados}.
+% AJUSTE (04/12/2026) — FUN-N12: entra a equivalência com o termo em inglês, e "Aprendizado
+% Profundo" passa a minúsculas no corpo do texto.
+O aprendizado profundo (\textit{deep learning}) é um campo especializado de aprendizado de máquina \adicionadomarcelo{\cite{Goodfellow2016,LeCun2015}}, \modificado{caracterizado pelo uso de redes neurais artificiais com múltiplas camadas, o que permite aprender e extrair informações complexas a partir de grandes volumes de dados}.
 
 \modificado{Em cada camada, as ativações produzidas determinam as ativações da camada seguinte. De camada em camada, esses padrões tornam-se progressivamente mais complexos e abstratos, até que a camada de saída produz o resultado final. Assim, camadas iniciais aprendem características simples, enquanto camadas mais profundas combinam essas características para representar conceitos de alto nível \cite{LeCun2015}.}
 
@@ -358,7 +379,17 @@ vezes até que os ajustes se estabilizem.
 % atualização é feita pelo algoritmo de otimização.
 \modificado{No pré-treinamento, o modelo é alimentado com grandes volumes de dados e tem seus parâmetros ajustados por algoritmos de otimização, utilizando gradientes calculados pelo \textit{backpropagation}. Esse processo é computacionalmente intenso e geralmente requer \textit{hardware} especializado (GPUs ou TPUs), muitas vezes organizado em \textit{clusters} com centenas ou milhares de aceleradores \cite{Patterson2021,Schwartz2020}.}
 
-\modificado{Na inferência, o modelo já pré-treinado é utilizado para gerar predições. O custo de uma única predição é relativamente baixo; contudo, em contextos de larga escala --- como os modelos de IA generativa servindo milhões de requisições diárias --- o custo energético agregado é expressivo \cite{Luccioni2022}.}
+\modificado{Na inferência, o modelo já pré-treinado é utilizado para gerar predições. O custo de uma única predição é relativamente baixo; contudo, em contextos de larga escala, o custo energético agregado é expressivo \cite{Luccioni2024}.}
+% AJUSTE (04/12/2026) — revisão final (FUN-N05; D-14 (ii); D-18 (3), conferido na fonte em
+% 04/12/2026): Luccioni2022 não fala em "milhões de requisições diárias" (o BLOOM implantado
+% recebeu em média 558 requisições por hora, 230.768 em cerca de 18 dias, seção 4.4) nem afirma
+% que o custo agregado da inferência seja expressivo em larga escala. Sai o aposto, e a citação
+% passa a Luccioni2024, que a Introdução já usa para a mesma ideia e que a sustenta (conferida em
+% 25/11/2026: cerca de 0,004 kWh por consulta no BLOOM e, mesmo com uma consulta por usuário, a
+% inferência do ChatGPT superaria o seu pré-treinamento após semanas ou meses de operação). O
+% resto do argumento da inferência fica (D-14). Texto anterior: "[...] em contextos de larga
+% escala --- como os modelos de IA generativa servindo milhões de requisições diárias --- o custo
+% energético agregado é expressivo \cite{Luccioni2022}."
 
 A diferença entre as duas etapas é de natureza, não apenas de grandeza. O pré-treinamento é um
 gasto concentrado e único, comparável ao custo de construir uma ponte; a inferência é um
@@ -376,7 +407,16 @@ razão que este trabalho concentra-se na eficiência da inferência.
 % 2010 (resumo do artigo), como diz a Introdução desde 25/11/2026. Texto anterior: "os modelos
 % de IA vêm dobrando em tamanho a cada poucos anos \cite{Sevilla2022}. Modelos de alta
 % performance costumam ser otimizados exclusivamente para acurácia, resultando".
-\modificado{Com o crescimento do \textit{Deep Learning}, a computação utilizada no pré-treinamento dos modelos de IA passou a dobrar aproximadamente a cada seis meses \cite{Sevilla2022}. Modelos de alta performance costumam ser otimizados priorizando desempenho e qualidade das previsões, frequentemente em detrimento da eficiência computacional, resultando em redes com grande quantidade de parâmetros, que ocupam muito espaço de armazenamento e demandam um elevado número de operações em ponto flutuante (FLOPs) para serem executadas. Isso é particularmente problemático em contextos de uso em larga escala, nos quais o custo energético se torna significativo.}
+% AJUSTE (04/12/2026) — revisão final (FUN-N14 e N12; D-17): (i) Sevilla2022 mede a computação de
+% treinamento dos sistemas de aprendizado de máquina de referência, de várias áreas, e não o
+% pré-treinamento dos modelos de IA em geral: passa a "treinamento dos modelos de referência da
+% área", pelo mesmo motivo da frase de Schwartz2020 na Introdução (INT-01; D-07 (i)). (ii) Entra
+% uma frase de ligação entre a computação do treinamento e o custo de execução, de que trata a
+% frase seguinte (INT-02, replicado). (iii) "Deep Learning" passa a "aprendizado profundo".
+% Texto anterior: "Com o crescimento do \textit{Deep Learning}, a computação utilizada no
+% pré-treinamento dos modelos de IA passou a dobrar [...] \cite{Sevilla2022}. Modelos de alta
+% performance [...]".
+\modificado{Com o crescimento do aprendizado profundo, a computação utilizada no treinamento dos modelos de referência da área passou a dobrar aproximadamente a cada seis meses \cite{Sevilla2022}.} A demanda computacional, entretanto, não se encerra no treinamento. \modificado{Modelos de alta performance costumam ser otimizados priorizando desempenho e qualidade das previsões, frequentemente em detrimento da eficiência computacional, resultando em redes com grande quantidade de parâmetros, que ocupam muito espaço de armazenamento e demandam um elevado número de operações em ponto flutuante (FLOPs) para serem executadas. Isso é particularmente problemático em contextos de uso em larga escala, nos quais o custo energético se torna significativo.}
 % AJUSTE: 20/11/2026 — sai "em dispositivos com capacidade limitada, como smartphones e sistemas
 % embarcados, e também": o trabalho não trata desses dispositivos.
 
@@ -438,23 +478,39 @@ esquerda, a rede é densa, pois todas as conexões possíveis estão presentes. 
 poda, as conexões de menor peso foram removidas, e a rede tornou-se esparsa, com menos conexões
 e, portanto, menos pesos. O terceiro nó da camada oculta, representado por um círculo
 tracejado, perdeu todas as suas conexões e deixou de contribuir para a saída, o que equivale à
-remoção do nó inteiro.
+remoção do nó inteiro. Nos modelos \textit{Transformer}, as projeções do mecanismo de atenção e as
+camadas do MLP são camadas totalmente conectadas desse tipo, e cada elemento das suas matrizes de
+pesos corresponde a uma das conexões representadas na figura.
 
+% AJUSTE (04/12/2026) — revisão final (FUN-N08; D-15): o segundo parágrafo da figura tinha nove
+% frases e quatro ideias e passa a dois: a cadeia do custo e o propósito da poda (este); a
+% ressalva do hardware, com as duas formas de poda (o seguinte). A frase que liga a figura ao
+% Transformer vai para o fim do parágrafo anterior, que diz o que a figura representa. A condição
+% de que a rede podada mantenha um desempenho próximo ao da rede densa passa da redução de energia
+% ao propósito da poda, como na fala do orientador na reunião de 28/11/2026 ("Se ela conseguir ter
+% o mesmo. Que é o que você quer fazer"). Pela regra dele de 25/11/2026 (FUN-N07), conexões
+% isoladas são zeradas, e não removidas: "conexões removidas" passa a "conexões podadas", e "a
+% remoção de conexões individuais", a "zeram conexões individuais". Texto anterior: "[...] e,
+% consequentemente, menor seria o consumo de energia, desde que a rede esparsa mantenha um
+% desempenho preditivo próximo ao da rede densa. Esse é o propósito da poda: remover as conexões
+% e as estruturas que pouco contribuem para a saída, reduzindo o custo de cada inferência. A
+% redução de cálculos [...] correspondentes às conexões removidas. [...] Assim, a figura antecipa
+% as duas formas de poda apresentadas na seção seguinte, a remoção de conexões individuais e a
+% remoção de estruturas inteiras da rede, e a diferença entre elas quanto ao custo da inferência.
+% Nos modelos \textit{Transformer}, [...] representadas na figura."
 Cada conexão corresponde a uma multiplicação e a uma adição na execução da rede. Por isso,
 quanto menos conexões, menos cálculos seriam necessários para produzir a saída e,
-consequentemente, menor seria o consumo de energia, desde que a rede esparsa mantenha um
-desempenho preditivo próximo ao da rede densa. Esse é o propósito da poda: remover as conexões
-e as estruturas que pouco contribuem para a saída, reduzindo o custo de cada inferência. A
-redução de cálculos, entretanto, só se concretiza se o \textit{hardware} deixar de executar as
-operações correspondentes às conexões removidas. Quando conexões isoladas são zeradas, as
+consequentemente, menor seria o consumo de energia. Esse é o propósito da poda: remover as
+conexões e as estruturas que pouco contribuem para a saída, de forma a reduzir o custo de cada
+inferência e manter um desempenho preditivo próximo ao da rede densa.
+
+A redução de cálculos, entretanto, só se concretiza se o \textit{hardware} deixar de executar as
+operações correspondentes às conexões podadas. Quando conexões isoladas são zeradas, as
 matrizes de pesos conservam suas dimensões, e o \textit{hardware} de propósito geral pode
 continuar a executar essas operações. Quando um nó inteiro é removido, como o nó tracejado da
 figura, a matriz de pesos diminui, e a redução de cálculos é direta. Assim, a figura antecipa as
-duas formas de poda apresentadas na seção seguinte, a remoção de conexões individuais e a
-remoção de estruturas inteiras da rede, e a diferença entre elas quanto ao custo da inferência.
-Nos modelos \textit{Transformer}, as projeções do mecanismo de atenção e as camadas do MLP são
-camadas totalmente conectadas desse tipo, e cada elemento das suas matrizes de pesos
-corresponde a uma das conexões representadas na figura.
+duas formas de poda apresentadas na seção seguinte, que zeram conexões individuais ou removem
+estruturas inteiras da rede, e a diferença entre elas quanto ao custo da inferência.
 
 \begin{figure}[htb]
 \centering
@@ -509,11 +565,14 @@ corresponde a uma das conexões representadas na figura.
 \end{figure}
 
 \section{Poda Neural (\textit{Pruning})}\label{sec:pruning}
-\modificado{A poda neural é uma técnica de compressão que visa reduzir o tamanho do modelo e o custo computacional da inferência por meio da remoção de parâmetros que pouco contribuem para o resultado final. O processo mais comum parte de um modelo previamente treinado, cujo objetivo inicial foi aprender padrões a partir dos dados, sendo posteriormente submetido à poda \cite{Blalock2020,Han2015}.}
+\modificado{A poda neural é uma técnica de compressão que visa reduzir o tamanho do modelo e o custo computacional da inferência por meio da remoção de parâmetros que pouco contribuem para o resultado final. O processo mais comum parte de um modelo pré-treinado, cujo objetivo inicial foi aprender padrões a partir dos dados, sendo posteriormente submetido à poda \cite{Blalock2020,Han2015}.}
 % AJUSTE (25/11/2026) — comentário do orientador: o treinamento de LLMs não é orientado
 % exclusivamente à acurácia (no pré-treinamento, minimiza-se uma função de perda ligada à
 % previsão do próximo token). Correção na redação dele. Texto anterior: "cujo foco inicial foi
 % exclusivamente a acurácia, e aplica a poda como uma etapa posterior".
+% AJUSTE (04/12/2026) — revisão final (FUN-N13; D-15): "previamente treinado" passa a
+% "pré-treinado", pela regra do orientador de 28/11/2026 ("Essa palavra treinamento solto. Eu
+% eliminaria ela"), como na Introdução ("A poda parte de um modelo pré-treinado").
 
 % O termo é emprestado da jardinagem, e a metáfora é precisa: podar uma árvore consiste em
 % cortar os galhos que consomem seiva sem produzir frutos, de modo que a planta fique mais
@@ -530,8 +589,12 @@ corresponde a uma das conexões representadas na figura.
 % estruturas inteiras, como neurônios, filtros ou canais convolucionais, o que implica a
 % remoção completa de detectores de características."
 \modificado{Na literatura, duas categorias principais de poda são consideradas \cite{Blalock2020}:}
+% AJUSTE (04/12/2026) — revisão final (FUN-N07; D-15): pela regra do orientador de 25/11/2026, na
+% poda não estruturada os pesos são zerados, e não removidos, como diz o parágrafo da Figura
+% fig:nao_estruturada_vs_estruturada. Texto anterior do primeiro item: "remoção de pesos
+% individuais, independentemente da sua posição na matriz de pesos."
 \begin{itemize}
-    \item \textbf{Poda não estruturada:} remoção de pesos individuais, independentemente da sua posição na matriz de pesos. Esta abordagem oferece maior flexibilidade e, geralmente, taxas de compressão elevadas com perda reduzida de acurácia. Entretanto, \adicionadomarcelo{do ponto de vista do custo de inferência, a poda não estruturada apresenta uma limitação importante: processadores e GPUs convencionais não são eficientes em pular multiplicações por zero espalhadas de forma aleatória na matriz de pesos. Assim, embora o modelo tenha muitos zeros, as operações ainda são executadas, e o ganho prático de velocidade e energia tende a ser marginal, a menos que se utilize \textit{hardware} especializado ou formatos de armazenamento esparso.}
+    \item \textbf{Poda não estruturada:} pesos individuais são zerados, independentemente da sua posição na matriz de pesos. Esta abordagem oferece maior flexibilidade e, geralmente, taxas de compressão elevadas com perda reduzida de acurácia. Entretanto, \adicionadomarcelo{do ponto de vista do custo de inferência, a poda não estruturada apresenta uma limitação importante: processadores e GPUs convencionais não são eficientes em pular multiplicações por zero espalhadas de forma aleatória na matriz de pesos. Assim, embora o modelo tenha muitos zeros, as operações ainda são executadas, e o ganho prático de velocidade e energia tende a ser marginal, a menos que se utilize \textit{hardware} especializado ou formatos de armazenamento esparso.}
     \item \textbf{Poda estruturada:} remoção de estruturas inteiras da rede. Em modelos \textit{Transformer}, essas estruturas podem ser as cabeças de atenção \cite{Michel2019}, as dimensões intermediárias do MLP, que correspondem aos seus neurônios, e até camadas inteiras \cite{Lad2025}. Como o resultado é uma matriz menor e ainda densa, há um ganho direto de velocidade e eficiência em \textit{hardware} convencional. O custo dessa abordagem é uma potencial perda maior de acurácia para uma mesma taxa de compressão.
 \end{itemize}
 
@@ -620,10 +683,18 @@ experimentalmente.
 
 \adicionadomarcelo{Cabe mencionar também a chamada esparsidade estruturada (por exemplo, padrões 2:4), em que o algoritmo é forçado a zerar, a cada bloco de quatro pesos, exatamente dois. Como o \textit{hardware} sabe previamente quantos e em que formato os zeros aparecem, a matriz pode ser comprimida de maneira determinística, permitindo acelerações reais em GPUs modernas que suportam esse padrão \cite{NVIDIA2020Ampere}.}
 
-\modificado{Assim, a poda estruturada é a que apresenta benefícios mais imediatos em termos de FLOPs e consumo de energia em \textit{hardware} convencional \cite{Li2017}, razão pela qual ela recebe destaque neste trabalho.}
+\modificado{Assim, a poda estruturada é a que apresenta benefícios mais imediatos em termos de número de FLOPs e de tempo de inferência em \textit{hardware} convencional \cite{Li2017}.} Esses autores, entretanto, não mediram o consumo de energia, que este trabalho mede para as duas categorias de poda.
+% AJUSTE (04/12/2026) — revisão final (FUN-N02; D-12): Li2017 mediram o número de FLOPs e o tempo
+% de inferência (redução de 40,7\% na VGG-16), mas não o consumo de energia (Capítulo 3: "O
+% consumo de energia não é medido"); e este trabalho não dá destaque à poda estruturada, porque
+% compara uma estratégia de cada categoria. Sai o benefício de energia atribuído a Li2017, entra o
+% tempo de inferência, que eles mediram, e a frase final passa a dizer a lacuna que o trabalho
+% cobre. "FLOPs" passa a "número de FLOPs" (ESTILO.md, legendas e texto com os mesmos termos).
+% Texto anterior: "[...] em termos de FLOPs e consumo de energia em \textit{hardware} convencional
+% \cite{Li2017}, razão pela qual ela recebe destaque neste trabalho."
 
 \subsection{Poda por Magnitude}
-\modificado{A técnica mais simples e amplamente estudada é a poda por magnitude. Nela, considera-se que pesos cujos valores absolutos são próximos de zero contribuem pouco para a saída do modelo e, portanto, podem ser removidos. Define-se um limiar (ou uma taxa de esparsidade desejada) e todos os pesos abaixo desse limiar são zerados, criando redes esparsas \cite{Han2015}.} A Figura~\ref{fig:poda_magnitude} resume o \textit{pipeline} clássico do método: pré-treinamento do modelo denso, remoção dos pesos de menor magnitude e pós-treinamento (\textit{fine-tuning}) dos pesos remanescentes. Os três blocos da figura correspondem a essas etapas, na ordem em que são executadas. A seta tracejada, que retorna do pós-treinamento ao início do ciclo, indica que poda e pós-treinamento podem ser repetidos em etapas graduais, removendo uma parte dos pesos em cada etapa. Os mesmos autores verificaram que essa repetição preserva melhor a acurácia do que remover todos os pesos de uma só vez.
+\modificado{A técnica mais simples e amplamente estudada é a poda por magnitude. Nela, considera-se que pesos cujos valores absolutos são próximos de zero contribuem pouco para a saída do modelo e, portanto, podem ser zerados. Define-se um limiar (ou uma taxa de esparsidade desejada) e todos os pesos abaixo desse limiar são zerados, criando redes esparsas \cite{Han2015}.} A Figura~\ref{fig:poda_magnitude} resume o \textit{pipeline} clássico do método: o pré-treinamento do modelo denso, a poda, em que os pesos de menor magnitude são zerados, e o pós-treinamento (\textit{fine-tuning}) dos pesos remanescentes. Os três blocos da figura correspondem a essas etapas, na ordem em que são executadas. A seta tracejada, que retorna do pós-treinamento ao início do ciclo, indica que poda e pós-treinamento podem ser repetidos em etapas graduais, zerando uma parte dos pesos em cada etapa. Os mesmos autores verificaram que essa repetição preserva melhor a acurácia do que aplicar toda a poda de uma só vez.
 % AJUSTE (26/11/2026) — citação repetida (ESTILO.md, seção 6; apontado pelo Enzo): Han2015,
 % citado na primeira frase do parágrafo, não volta a ser citado; "\citeonline{Han2015}
 % verificaram" passa a "Os mesmos autores verificaram".
@@ -631,6 +702,11 @@ experimentalmente.
 % Figura fig:poda_magnitude vem para a frase acima, que passa a citar a figura.
 % AJUSTE (25/11/2026) — comentário do orientador na Figura 1, estendido por ele a todas as
 % figuras: entram as duas frases que explicam os blocos e a seta tracejada da figura.
+% AJUSTE (04/12/2026) — revisão final (FUN-N07; D-15): pela mesma regra, os pesos de menor
+% magnitude são zerados, e não removidos, como já dizia a segunda frase e como diz o bloco 2 da
+% figura ("zerar os pesos de menor magnitude"). Textos anteriores: "podem ser removidos";
+% "pré-treinamento do modelo denso, remoção dos pesos de menor magnitude e pós-treinamento";
+% "removendo uma parte dos pesos em cada etapa"; "do que remover todos os pesos de uma só vez".
 
 \begin{figure}[htb]
 \centering
@@ -701,8 +777,16 @@ A Figura~\ref{fig:alocacao_sensibilidade} ilustra, de forma esquemática, duas f
 atingir a mesma taxa de poda, de 30\%, nas camadas de uma rede. À esquerda, o esquema de
 poda uniforme ignora qualquer medida de importância; à direita, o esquema de poda com análise
 de sensibilidade poupa as camadas mais sensíveis e compensa nas mais tolerantes à poda.
-Ambos removem a mesma fração total de parâmetros: a linha tracejada indica a taxa de poda do
-modelo, que é a média das taxas por camada nos dois casos.
+Ambos removem a mesma fração dos parâmetros podáveis: a linha tracejada indica a taxa de poda do
+modelo, que, em camadas com o mesmo número de parâmetros podáveis, como as da figura,
+corresponde à média das taxas por camada nos dois casos.
+% AJUSTE (04/12/2026) — revisão final (FUN-N17; D-17): a taxa de poda é a fração dos parâmetros
+% podáveis (Introdução e Metodologia), e não do total de parâmetros; e ela só é a média das taxas
+% por camada quando as camadas têm o mesmo número de parâmetros podáveis, o que passa a ser dito.
+% A frase do primeiro parágrafo da subseção ("removem a mesma quantidade de parâmetros") fica,
+% porque, para a mesma taxa de poda, a quantidade removida é a mesma. Texto anterior: "Ambos
+% removem a mesma fração total de parâmetros: [...] que é a média das taxas por camada nos dois
+% casos."
 
 % AJUSTE: 26/10 — "robustas"/"robustez" passam a "tolerantes à poda"/"tolerância" (motivo
 % no comentário da definição, na Metodologia, Seção "O Problema: Quanto Podar em Cada
@@ -758,16 +842,32 @@ número de camadas.
 % doze avaliações do modelo, sem nenhum treinamento envolvido" passa a descrever o conceito, e
 % não o procedimento do trabalho, que está na Metodologia.
 
-Há evidência consolidada de que essa desigualdade entre partes da rede existe e é
-substancial. \citeonline{Denil2013} mostram que uma fração pequena dos parâmetros de uma
-rede é suficiente para predizer todos os demais, o que indica redundância distribuída de
-forma desigual. Em \textit{Transformers} especificamente, \citeonline{Michel2019}
-verificam que a maioria das cabeças de atenção pode ser removida após o treinamento com
-perda pequena de desempenho, enquanto algumas poucas são indispensáveis --- e que quais
-delas são indispensáveis não é previsível a partir de propriedades dos pesos. Se a
-importância fosse aproximadamente uniforme, a distribuição da poda entre as camadas seria irrelevante e a
-poda uniforme seria ótima por construção; é precisamente porque não é uniforme que existe
-espaço para distribuir melhor a poda entre as camadas.
+% AJUSTE (04/12/2026) — revisão final (FUN-N15 e N13; D-18 (2), conferido em Michel2019 em
+% 04/12/2026; D-17). (i) "Há evidência consolidada" exagerava, com duas referências, e "essa
+% desigualdade" retomava uma ideia distante; a primeira frase passa a dizer o que as duas fontes
+% sustentam. (ii) Denil2013 mostram que os parâmetros são previsíveis entre si, o que indica
+% redundância, e não "redundância distribuída de forma desigual". (iii) Em Michel2019, "a large
+% percentage of attention heads can be removed at test time without significantly impacting
+% performance": "a maioria" passa a "grande parte"; sai "após o treinamento", que usava o termo
+% solto; sai a afirmação de que as cabeças indispensáveis não são previsíveis a partir dos
+% pesos, que o artigo não faz nem testa; e "algumas poucas são indispensáveis" passa ao que o
+% artigo mostra entre as camadas ("some layers can even be reduced to a single head"; "some
+% layers do require multiple attention heads"). Texto anterior: "Há evidência consolidada de
+% que essa desigualdade entre partes da rede existe e é substancial. [...] o que indica
+% redundância distribuída de forma desigual. Em \textit{Transformers} especificamente,
+% \citeonline{Michel2019} verificam que a maioria das cabeças de atenção pode ser removida após
+% o treinamento com perda pequena de desempenho, enquanto algumas poucas são indispensáveis ---
+% e que quais delas são indispensáveis não é previsível a partir de propriedades dos pesos.
+% [...]"
+Há evidências de que as redes neurais têm muitos parâmetros redundantes e de que, em modelos
+\textit{Transformer}, a tolerância à remoção varia entre as camadas. \citeonline{Denil2013}
+mostram que uma fração pequena dos parâmetros de uma rede é suficiente para predizer todos os
+demais. \citeonline{Michel2019} verificaram que grande parte das cabeças de atenção pode ser
+removida com perda pequena de desempenho e que algumas camadas podem ser reduzidas a uma única
+cabeça, enquanto outras exigem várias. Se a importância fosse aproximadamente uniforme, a
+distribuição da poda entre as camadas seria irrelevante e a poda uniforme seria ótima por
+construção; é precisamente porque não é uniforme que existe espaço para distribuir melhor a
+poda entre as camadas.
 
 % AJUSTE: 20/11/2026 — saem as duas ressalvas (a sensibilidade de uma camada por vez não
 % captura interações entre camadas; o perfil depende da estratégia de poda), que a Metodologia,

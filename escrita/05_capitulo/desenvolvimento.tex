@@ -63,9 +63,13 @@
 % tinham ficado no corpo do texto ("é apresentada/discutida na Seção X", "(Seção X)"). Os
 % parênteses saem; quando a frase precisa dizer onde está o conteúdo, passa a nomear o capítulo
 % (nos Resultados, no Desenvolvimento, na Metodologia). Fica só a abertura do capítulo.
+% AJUSTE (04/12/2026) — revisão final (D-39; D-43 (1)): as perguntas (A) e (B) passam aos objetivos
+% específicos, e a primeira etapa ao nome dela na Introdução e no título da Seção 5.1. Texto
+% anterior: "[...] com o objetivo de responder às perguntas (A) e (B). [...] escolha do modelo base
+% e da base de dados".
 Este capítulo descreve a implementação do experimento e as decisões técnicas decorrentes da
-aplicação da metodologia, com o objetivo de responder às perguntas (A) e (B). O capítulo
-organiza-se segundo as quatro etapas metodológicas: escolha do modelo base e da base de dados
+aplicação da metodologia aos objetivos específicos apresentados na Introdução. O capítulo
+organiza-se segundo as quatro etapas metodológicas: definição do modelo base
 (Seção~\ref{sec:etapa1}), aplicação da poda sem otimização (Seção~\ref{sec:metodos_poda}),
 aplicação da poda com otimização (Seção~\ref{sec:estrategia_otimizada}) e aplicação do
 \textit{fine-tuning} de recuperação (Seção~\ref{sec:finetuning}). As seções finais abordam
@@ -76,7 +80,9 @@ decisões de implementação e as limitações do estudo.
 % AJUSTE: 30/10 — a síntese das decisões (Tabela tab:decisoes_metodologicas) foi para
 % a Seção sec:sintese_decisoes, no fim do capítulo.
 
-\section{Modelo Base}\label{sec:etapa1}
+% AJUSTE (04/12/2026) — revisão final (D-43 (1)): título como o da Seção 4.1 e o da Etapa 1 na Introdução.
+% Título anterior: "Modelo Base".
+\section{Definição do Modelo Base}\label{sec:etapa1}
 
 % AJUSTE: 09/11 — revisão do orientador (07/11): "Está estranho começar já falando qual
 % modelo foi escolhido. Eu descreveria primeiro todo o processo de escolha do modelo e
@@ -134,8 +140,6 @@ verificado, por ter sido o candidato eliminado por outro. A coluna Mem.\ FT traz
 mínima para o \textit{fine-tuning} completo, a 16 bytes por parâmetro (critério C3), e a
 coluna Downl., os \textit{downloads} acumulados na plataforma Hugging Face, em milhões,
 indicador complementar de adoção que não integra os critérios.
-\todo[inline]{Avaliar a inclusão de modelos pequenos posteriores a 2023 (por exemplo,
-SmolLM2, Qwen2.5-0.5B, Llama 3.2 1B), que a banca pode questionar.}
 
 \begin{table}[htb]
 \centering
@@ -212,6 +216,21 @@ custo proporcional ao número de parâmetros, coerente com a contagem de FLOPs d
 (cerca de duas operações por parâmetro por \textit{token}), o mesmo conjunto levaria cerca de
 1,5 hora com o \textit{medium} e 3,2 horas com o \textit{large}, estimativas, e não
 medições. A escolha recaiu, portanto, sobre o GPT-2 \textit{small}.
+
+% AJUSTE (04/12/2026) — revisão final (D-43 (2); dados conferidos na plataforma em 04/12/2026, seção 7.4
+% do REVISAO_FINAL): o \todo sobre modelos pequenos posteriores a 2023 (SmolLM2, Qwen2.5-0.5B,
+% Llama 3.2 1B) se resolve com os critérios que já existem. C3 a 16 bytes por parâmetro: 1,23 x 16
+% = 19,7 GB, na mesma conta da Tabela tab:candidatos_modelo.
+Modelos de pequeno porte publicados depois de 2023 também não alteram a escolha. O Llama 3.2
+1B, com 1,23 bilhão de parâmetros, não atende a C2, pois o acesso a seus pesos na plataforma
+Hugging Face também é condicionado, como o do Llama 2 7B; nem a C3, pois exigiria cerca de
+19,7~GB para o \textit{fine-tuning} completo; nem a C4, pois foi obtido por poda estruturada do
+Llama 3.1 8B seguida de destilação de conhecimento. O SmolLM2-135M, com 135 milhões de
+parâmetros, e o Qwen2.5-0.5B, com cerca de 490 milhões, têm pesos sob licença Apache 2.0, e
+nenhum dos dois declara ter passado por poda ou destilação. Ainda que atendessem a todos os
+critérios, ambos perderiam no desempate para o GPT-2 \textit{small}, que tem menos parâmetros.
+Os dados desses três modelos foram obtidos na plataforma Hugging Face, com acesso em 4 dez.
+2026.
 
 % AJUSTE: 09/11 — revisão do orientador (07/11): acréscimo dele, "com arquitetura transformes";
 % grafado "com arquitetura \textit{Transformer} e", com o "e" para coordenar com "com esse
@@ -365,7 +384,7 @@ foi acionado nas execuções deste trabalho.
 
 Essa separação estrita importa: como as varreduras \textit{one-shot} não realizaram
 pós-treinamento algum, elas não tiveram contato com o conjunto de pós-treinamento, e a perplexity de
-teste é uma medida limpa do dano causado pela poda. A ressalva cabe ao esquema de poda com
+teste é uma medida limpa da degradação causada pela poda. A ressalva cabe ao esquema de poda com
 análise de sensibilidade, cujas taxas por camada derivam de medições feitas nessa mesma
 partição.
 % AJUSTE: 11/11 — decisão do Enzo: o texto passa a declarar que o perfil de sensibilidade foi
@@ -416,16 +435,16 @@ computação; o passo adotado é o compromisso usual na literatura
 % podado, ambas abaixo das do modelo de referência.
 O número de parâmetros remanescentes foi reportado em duas contagens: o total, que reflete o
 que existe na arquitetura, e a de não nulos, que reflete o que sobrou após a poda. Na poda não
-estruturada, as duas divergem, pois os pesos anulados continuam na arquitetura; na poda
+estruturada, as duas divergem, pois os pesos zerados continuam na arquitetura; na poda
 estruturada, as duas contagens do modelo podado coincidem e ficam abaixo das do modelo base,
 pois as estruturas removidas deixam de existir. Essa divergência evidencia a diferença entre
 compressão contábil e compressão física. A esparsidade real, derivada dessas contagens, foi
-calculada sobre o conjunto podável: na poda por magnitude, é a fração de pesos anulados nas
+calculada sobre o conjunto podável: na poda por magnitude, é a fração de pesos zerados nas
 48 matrizes podáveis; na poda estruturada, a fração de parâmetros que deixaram de existir
 nas mesmas projeções, vieses incluídos, já que a remoção de uma estrutura elimina também o
-viés que lhe corresponde. O tamanho do modelo foi calculado pela soma dos \textit{bytes}
+viés que lhe corresponde. O tamanho em memória foi calculado pela soma dos \textit{bytes}
 ocupados pelos parâmetros, todos em precisão simples, com 4 \textit{bytes} cada; por isso, na
-poda por magnitude, ele permanece em 474,70 MB, pois os pesos anulados ocupam o mesmo espaço
+poda por magnitude, ele permanece em 474,70 MB, pois os pesos zerados ocupam o mesmo espaço
 que os demais.
 
 % AJUSTE: 21/10 — o parágrafo dos FLOPs era vago ("camadas lineares não convencionais")
@@ -505,7 +524,7 @@ Perplexity & Qualidade da modelagem da linguagem; quanto menor, melhor & --- & P
 Parâmetros totais & Parâmetros existentes na arquitetura & unidades & PyTorch \\
 Parâmetros não nulos & Parâmetros efetivamente diferentes de zero & unidades & PyTorch \\
 Esparsidade real & Fração de parâmetros podáveis eliminados & \% & PyTorch \\
-Tamanho do modelo & Memória ocupada pelos parâmetros & MB & PyTorch \\
+Tamanho em memória & Memória ocupada pelos parâmetros & MB & PyTorch \\
 FLOPs & Operações de ponto flutuante por inferência & FLOPs & \texttt{thop} \\
 Tempo de inferência & Tempo médio de uma passagem direta & ms & \texttt{perf\_counter} \\
 \addlinespace
@@ -551,11 +570,15 @@ aplicadas a esse modelo.
 % descreve o que cada um faz; (v) "alocação por sensibilidade" passa a "esquema de poda com
 % análise de sensibilidade" e "caem em P1/P2" a "não atendem a P1/P2", como nas seleções do
 % modelo e da base de dados. Texto anterior na main (commit 1c735f0).
+% AJUSTE (04/12/2026) — revisão final (D-40): "as duas estratégias clássicas" chocava com o termo poda
+% clássica, definido na Introdução (uma estratégia com um dos esquemas clássicos); passa a dizer o
+% que as distingue das outras quatro candidatas: são anteriores ao Transformer (Han2015, 2015;
+% Li2017, 2017), e as outras foram propostas para ele.
 Na seleção das estratégias, aplicaram-se os critérios P1 a P3
 a seis estratégias candidatas,
 pré-selecionadas na revisão de \citeonline{Cheng2024}, que organiza em uma taxonomia as
-estratégias de poda de redes neurais profundas: as duas estratégias clássicas, a poda por
-magnitude e a poda estruturada por norma $L_1$, e quatro alternativas propostas para modelos
+estratégias de poda de redes neurais profundas: duas estratégias anteriores ao
+\textit{Transformer}, a poda por magnitude e a poda estruturada por norma $L_1$, e quatro alternativas propostas para modelos
 \textit{Transformer}, o SparseGPT, o Wanda, a \textit{movement pruning} \cite{Sanh2020} e a
 poda de cabeças por gradiente. A Tabela~\ref{tab:candidatos_poda} resume a verificação de P1
 e P2, que se aplicam a cada estratégia; P3 refere-se ao conjunto e é tratado na conclusão. A
@@ -645,12 +668,12 @@ as taxas de poda avaliadas.
 % "critério de importância" passa a "critério de poda".
 O primeiro método, de poda não estruturada, segue o método de
 \citeonline{Han2015}. O critério de poda é o valor absoluto do peso: assume-se que pesos
-próximos de zero contribuem pouco para a saída e podem ser anulados. Dada uma taxa de poda,
+próximos de zero contribuem pouco para a saída e podem ser zerados. Dada uma taxa de poda,
 ordenaram-se os pesos por $|w|$, tomou-se como limiar o valor de $|w|$ na posição
 correspondente à taxa e zeraram-se os pesos com $|w|$ igual ou inferior a ele. A
 Figura~\ref{fig:metodo_magnitude} ilustra o procedimento em uma matriz hipotética de 16
 pesos, à taxa de poda de 50\%: o limiar é o oitavo menor valor de $|w|$, 0,15, e os oito
-pesos com $|w|$ até esse valor são anulados. A matriz conserva suas dimensões, e os zeros
+pesos com $|w|$ até esse valor são zerados. A matriz conserva suas dimensões, e os zeros
 ficam espalhados pelas posições em que estavam os pesos de menor valor absoluto.
 
 \begin{figure}[htb]
@@ -947,8 +970,13 @@ granularidade mais grossa que a adotada e fora do escopo deste trabalho.
 % vem do arredondamento das cabeças (uniforme 10%: 1 de 12 cabeças, real 9,44%).
 Convém registrar que a taxa de poda, neste método, é expressa como fração de
 \textbf{estruturas} removidas, não de parâmetros. Duas razões fazem a fração de parâmetros
-efetivamente eliminada divergir da taxa solicitada, e por isso ela é reportada
-separadamente em todas as tabelas. A primeira é que cabeças e neurônios têm custos
+efetivamente eliminada divergir da taxa solicitada, e por isso ela é apresentada nos
+Resultados, como número de parâmetros na Tabela~\ref{tab:custo} e como fração dos parâmetros
+podáveis no texto que a acompanha.
+% AJUSTE (04/12/2026) — revisão final (D-31): "reportada separadamente em todas as tabelas" não é
+% o que as tabelas fazem; a fração aparece na tab:custo, como número de parâmetros, e no texto que
+% a apresenta (9,90\% a 10\% e 89,84\% a 90\%).
+ A primeira é que cabeças e neurônios têm custos
 diferentes em parâmetros, já que cada estrutura é removida com todos os pesos que lhe
 pertencem, e uma cabeça de atenção reúne muito mais pesos que um neurônio do MLP
 (Figura~\ref{fig:parametros_podaveis}). Cada cabeça ocupa 192 colunas de
@@ -1078,8 +1106,8 @@ ponto tratado entre as limitações.
 % cabeças e int(0,5 x 3.072) = 1.536 neurônios (prune_structured_per_layer).
 Adotou-se a taxa-sonda de 50\%, o limite superior admitido pelo procedimento,
 e o perfil foi levantado separadamente para cada
-estratégia. À mesma taxa-sonda, as duas estratégias causam a uma camada danos de natureza
-diferente. A poda por magnitude anula metade dos pesos podáveis da camada, escolhidos um a
+estratégia. À mesma taxa-sonda, as duas estratégias causam a uma camada efeitos de natureza
+diferente. A poda por magnitude zera metade dos pesos podáveis da camada, escolhidos um a
 um entre os de menor valor absoluto, de modo que as 12 cabeças e os 3.072 neurônios
 continuam em operação, cada um com parte de seus pesos. A poda estruturada remove 6 das 12
 cabeças e 1.536 dos 3.072 neurônios, cada um com todos os seus pesos, e mantém intactos os
@@ -1218,7 +1246,8 @@ tolerância entre duas camadas: uma camada que quase não degrada o modelo teria
 muito alta e concentraria praticamente toda a poda. O segundo é que o perfil é uma medição
 aproximada. Obtido com cada camada podada isoladamente, a uma única taxa-sonda, ele é mais
 confiável quanto à ordem das camadas do que quanto à proporção exata entre elas, pois a
-degradação de camadas podadas em conjunto supera a soma de suas degradações individuais. Valores de $\beta$ entre 0 e 1 preservam a ordem
+degradação de camadas podadas em conjunto difere da soma de suas degradações individuais: é
+maior na poda por magnitude e menor na poda estruturada. Valores de $\beta$ entre 0 e 1 preservam a ordem
 medida e atenuam a proporção. Avaliaram-se $\beta = 1$ e $\beta = 0{,}5$ sobre o mesmo
 perfil, sem repetir a fase 1, a de maior custo. O valor 0,5 é o ponto intermediário entre
 os dois extremos em escala multiplicativa: com ele, a razão entre as taxas extremas é a
@@ -1258,7 +1287,7 @@ acionada: a menor degradação foi de 0,0346, mais de 300 vezes esse valor míni
 % "alocação" passam a "esquema de poda" nesta seção, como no restante do texto.
 
 As Etapas 2 e 3 operaram em regime \textit{one-shot}, isto é, podaram e avaliaram sem
-pós-treinamento, de modo a isolar o dano causado pela poda. Esse regime, porém, não
+pós-treinamento, de modo a isolar o efeito da poda. Esse regime, porém, não
 corresponde ao procedimento da literatura: tanto o método de \citeonline{Han2015}
 quanto o de \citeonline{Li2017} submetem o modelo a um pós-treinamento após podá-lo. Na quarta
 etapa, esse pós-treinamento
@@ -1316,13 +1345,13 @@ A terceira é em quais taxas de poda realizar o pós-treinamento. Na poda estrut
 permite compará-los também depois do pós-treinamento, e ambas estão na faixa de 10\% a 50\%
 em que, em regime \textit{one-shot}, o esquema de poda com análise de sensibilidade obteve
 \textit{perplexity} menor que o não uniforme. Na poda por
-magnitude, escolheram-se duas taxas com danos de intensidades diferentes: 30\%, a primeira
+magnitude, escolheram-se duas taxas com degradações de intensidades diferentes: 30\%, a primeira
 taxa acima das de até 20\%, em que o acréscimo de \textit{perplexity} é de até 2,1 pontos, e
 % AJUSTE: 04/11 — a pedido do Enzo: sai "região utilizável", sem critério e em conflito com o
 % limite de 5%, que a 20% já é excedido (sec:res_magnitude).
 50\%, em que a degradação já é severa, com
 \textit{perplexity} de 473,28. Com isso, o pós-treinamento é
-observado tanto sobre um dano moderado quanto sobre um dano severo.
+observado tanto sobre uma degradação moderada quanto sobre uma degradação severa.
 
 \subsection{Procedimento}\label{subsec:ft_procedimento}
 
@@ -1339,7 +1368,7 @@ Cada configuração passou pelo mesmo procedimento, implementado no módulo
     % AJUSTE: 26/10 — pedido do Enzo: primeira ocorrência de "máscara binária" no texto;
     % ganha uma definição curta, e o funcionamento fica na Seção ft_validade.
     \item na poda não estruturada, registrou-se a \textbf{máscara binária} do modelo
-          podado, que marca com 1 os pesos que permaneceram e com 0 os que foram anulados,
+          podado, que marca com 1 os pesos que permaneceram e com 0 os que foram zerados,
           para mantê-los em zero durante o pós-treinamento;
     \item o modelo foi pós-treinado sobre a partição de treino do WikiText-2, com os
           parâmetros da Tabela~\ref{tab:finetune_protocolo};
@@ -1372,7 +1401,7 @@ compartilha os pesos com o \textit{embedding} de \textit{token}, precisa readapt
 representações que recebe da última camada, o que só é possível se esse
 \textit{embedding} também for atualizado. Atualizar todos os parâmetros, por outro lado, não desfaz a poda: na poda
 estruturada, as estruturas removidas deixaram de existir, e, na poda por magnitude, os
-pesos anulados foram mantidos em zero por uma máscara.
+pesos zerados foram mantidos em zero por uma máscara.
 
 O modelo avaliado é o obtido ao final
 do último passo do otimizador: a partição de validação não foi utilizada, e não houve
@@ -1400,7 +1429,8 @@ pós-treinamento sobre textos do domínio em que ele será aplicado
 estilo e estrutura próprios: pós-treinado sobre eles, o modelo aprende essas regularidades e
 passa a prever melhor o conjunto de teste, formado pelo mesmo tipo de texto. Sem essa linha
 de controle, seria
-impossível separar a recuperação do dano da poda da mera adaptação à base de dados. O modelo
+impossível separar a recuperação da degradação causada pela poda da mera adaptação à base de
+dados. O modelo
 base foi, portanto, pós-treinado pelo mesmo número de passos e avaliado junto às demais
 configurações.
 
@@ -1421,13 +1451,13 @@ podados não são removidos, e sim zerados: continuam ocupando suas posições n
 Para o otimizador, um peso zerado é um parâmetro
 como outro qualquer. Seu gradiente, que indica em que direção alterar o peso para reduzir a
 perda, em geral não é nulo, e o otimizador o alteraria já no primeiro passo. Ao final do
-pós-treinamento, os pesos anulados teriam voltado a valores diferentes de zero, o modelo
+pós-treinamento, os pesos zerados teriam voltado a valores diferentes de zero, o modelo
 estaria novamente denso, e o resultado deixaria de medir a recuperação de um modelo podado.
 
 Para evitar isso, usou-se uma \textbf{máscara binária fixa}, como em
 \citeonline{Han2015}. A máscara é uma matriz do mesmo tamanho de cada matriz de pesos
 podável, com valor 1 nas posições dos pesos que permaneceram após a poda e 0 nas posições
-dos pesos anulados. Ela é capturada uma única vez, logo após a poda, e não muda durante o
+dos pesos zerados. Ela é capturada uma única vez, logo após a poda, e não muda durante o
 pós-treinamento, razão pela qual é chamada de fixa. Depois de cada passo do otimizador, cada
 matriz de pesos é multiplicada, elemento a elemento, por sua máscara: os pesos nas posições
 de valor 1 conservam o valor que o otimizador acabou de lhes atribuir, e os pesos nas
@@ -1638,12 +1668,12 @@ pré-treinados. Os 15 testes foram aprovados.
 % código não é entregue com a monografia (motivo no comentário da Seção sec:ambiente).
 O teste central é o de \textbf{equivalência
 numérica}. Remover fisicamente um conjunto de cabeças de atenção, ou de neurônios do MLP,
-deve produzir as mesmas saídas que apenas anular os pesos correspondentes no modelo de
+deve produzir as mesmas saídas que apenas zerar os pesos correspondentes no modelo de
 dimensões originais, a menos de diferenças de arredondamento (tolerância absoluta de
-$10^{-5}$ e relativa de $10^{-4}$). As duas operações têm de ser equivalentes: anular as
+$10^{-5}$ e relativa de $10^{-4}$). As duas operações têm de ser equivalentes: zerar as
 fatias de consulta, chave e valor de uma cabeça zera seu vetor de valores, de modo que sua
 contribuição à saída da atenção se anula qualquer que seja a distribuição de atenção
-calculada; e anular os pesos de entrada e o viés de um neurônio do MLP zera sua ativação,
+calculada; e zerar os pesos de entrada e o viés de um neurônio do MLP zera sua ativação,
 pois a função GELU vale zero em zero. Por isso, qualquer erro de indexação na reconstrução
 das matrizes, como remover a linha ou a coluna errada, quebraria a equivalência e seria
 detectado pelo teste.
@@ -1775,7 +1805,11 @@ Como indica a linha tracejada da figura, todos os modelos podados foram avaliado
 \textit{one-shot}, isto é, logo após a poda, sem pós-treinamento; apenas sete
 configurações passaram também pelo
 \textit{fine-tuning} antes de uma nova avaliação. Essa bifurcação é o que permite separar,
-nos resultados, o dano causado pela poda daquilo que o pós-treinamento consegue recuperar.
+nos resultados, a degradação causada pela poda daquilo que o pós-treinamento consegue recuperar.
+% AJUSTE (04/12/2026) — revisão final (D-24): "dano", o termo que o orientador marcou nos Resultados,
+% passa, nas oito ocorrências deste capítulo, a "degradação" ou a "efeito da poda", conforme o
+% sentido. Pela regra dele de 25/11/2026, "anulados" passa a "zerados" no sentido de poda em todo
+% o capítulo (13 ocorrências); ficam "anularia" e "se anula", que têm outro sentido.
 
 \section{Ambiente de Execução e Reprodutibilidade}\label{sec:ambiente}
 
@@ -1878,7 +1912,10 @@ Regime de poda
   como etapa separada e mensurável. \\
 
 Estratégia otimizada
-& Taxas dinâmicas, variação do momento da poda, destilação de conhecimento, quantização
+& Taxas dinâmicas, poda durante ou antes do pré-treinamento, destilação de conhecimento, quantização
+% AJUSTE (04/12/2026) — revisão final (FUN-N18; D-17): com a retirada do 2.6.4, pedida pelo orientador,
+% "variação do momento da poda" ficou sem antecedente e passa a dizer as alternativas que o 2.6.4
+% apresentava, a poda durante ou antes do pré-treinamento.
 & \textbf{Sensibilidade por camada}
 % AJUSTE: 11/11 — a justificativa citava os critérios O1 a O3, comentados na Metodologia
 % desde 14/10. Passa a dizer o que eles diziam: o que a técnica altera e por que as
@@ -1948,11 +1985,18 @@ resultados:
     % significa, sem nomeá-lo; "em escala logarítmica" explicita a unidade de 1,238 e 2,934.
     \item \textbf{Sensibilidade medida em isolamento.} A taxa-sonda é aplicada a uma camada
           por vez, o que ignora as interações entre camadas. A degradação de camadas
-          podadas em conjunto
-          supera a soma de suas degradações individuais: na poda por magnitude, em escala
-          logarítmica, a soma das degradações das camadas podadas uma a uma é 1,238,
-          enquanto a poda simultânea de todas elas a 50\% produz degradação de 2,934, mais
-          que o dobro. O perfil deve, por isso, ser lido como uma ordenação das camadas por
+          podadas em conjunto difere da soma de suas degradações individuais. Em escala
+          logarítmica, na poda por magnitude, a soma das degradações das camadas podadas
+          uma a uma é 1,238, enquanto a poda simultânea de todas elas a 50\% produz
+          degradação de 2,934, mais que o dobro; na poda estruturada, a soma é 6,119, e a
+          poda simultânea produz 5,202, cerca de 15\% a menos.
+% AJUSTE (04/12/2026) — revisão final (D-34): a degradação conjunta é superaditiva só na poda
+% por magnitude; na estruturada, é subaditiva (sensibilidade_perfil.csv, soma dos Delta a 50%:
+% 6,119; estruturada.csv, uniforme a 50%: PPL 4.573,00, ln(4.573,00/25,17) = 5,202). O mesmo na
+% frase do beta (Subseção da fase 2). A conclusão prática, o perfil lido como ordenação, fica.
+% Texto anterior: "A degradação de camadas podadas em conjunto supera a soma de suas degradações
+% individuais: na poda por magnitude [...] mais que o dobro."
+          O perfil deve, por isso, ser lido como uma ordenação das camadas por
           sensibilidade, e não como uma estimativa da \textit{perplexity} do modelo com
           várias camadas podadas.
 
@@ -2009,5 +2053,7 @@ resultados:
     %       ordem de grandeza.
 \end{itemize}
 
-Apesar dessas limitações, o desenho descrito é suficiente para responder às duas perguntas
-de pesquisa, objeto do capítulo seguinte.
+Apesar dessas limitações, o desenho descrito é suficiente para atender aos objetivos
+específicos, cujos resultados são apresentados no capítulo seguinte.
+% AJUSTE (04/12/2026) — revisão final (D-39): "responder às duas perguntas de pesquisa" passa aos
+% objetivos específicos.

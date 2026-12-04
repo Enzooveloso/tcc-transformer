@@ -43,7 +43,14 @@
 % parênteses saem; quando a frase precisa dizer onde está o conteúdo, passa a nomear o capítulo
 % (nos Resultados, no Desenvolvimento, na Metodologia). Fica só a abertura do capítulo.
 % O teto, ainda não definido nesse ponto, fica com "definido mais adiante neste capítulo".
-Este capítulo apresenta a metodologia adotada neste trabalho. A Seção~\ref{sec:metodologia_modelo} descreve os procedimentos utilizados para selecionar o modelo base, as bases de dados e as métricas empregadas na avaliação dos modelos. A Seção~\ref{sec:metodologia_poda_sem} apresenta as estratégias clássicas de poda aplicadas ao modelo base. A Seção~\ref{sec:metodologia_poda_com} descreve a estratégia de poda otimizada proposta neste trabalho, baseada na definição de taxas de poda variáveis para as diferentes camadas do modelo. Por fim, a Seção~\ref{sec:metodologia_finetuning} apresenta a estratégia de pós-treinamento dos modelos podados, com o objetivo de avaliar em que medida a degradação de desempenho decorrente da poda pode ser revertida.
+% AJUSTE (04/12/2026) — revisão final (D-40): "estratégias clássicas" e "estratégia de poda otimizada" passam
+% aos termos definidos na Introdução: poda clássica (uma estratégia com um dos esquemas
+% clássicos) e poda com análise de sensibilidade (a mesma estratégia com o esquema proposto). A
+% proposta é um esquema de poda, e não uma estratégia. Texto anterior: "[...] apresenta as
+% estratégias clássicas de poda aplicadas ao modelo base. [...] descreve a estratégia de poda
+% otimizada proposta neste trabalho, baseada na definição de taxas de poda variáveis para as
+% diferentes camadas do modelo."
+Este capítulo apresenta a metodologia adotada neste trabalho. A Seção~\ref{sec:metodologia_modelo} descreve os procedimentos utilizados para selecionar o modelo base, as bases de dados e as métricas empregadas na avaliação dos modelos. A Seção~\ref{sec:metodologia_poda_sem} apresenta a poda clássica, isto é, a aplicação das estratégias de poda ao modelo base com os esquemas de poda clássicos. A Seção~\ref{sec:metodologia_poda_com} descreve a poda com análise de sensibilidade, proposta neste trabalho, em que as taxas de poda por camada são calculadas a partir da sensibilidade de cada camada. Por fim, a Seção~\ref{sec:metodologia_finetuning} apresenta a estratégia de pós-treinamento dos modelos podados, com o objetivo de avaliar em que medida a degradação de desempenho decorrente da poda pode ser revertida.
 
 Este capítulo se limita à descrição metodológica das estratégias adotadas, apresentando os procedimentos gerais e os critérios que orientam as decisões. As escolhas específicas de implementação, incluindo o modelo base, as bases de dados, as configurações de poda e os parâmetros de pós-treinamento, são detalhadas no Capítulo~\ref{chap:desenvolvimento}, que segue a mesma estrutura deste capítulo. Essa divisão tem como finalidade distinguir as decisões metodológicas, que definem os procedimentos e critérios da investigação, das decisões de implementação, que especificam como esses procedimentos são concretizados.
 
@@ -61,8 +68,16 @@ Este capítulo se limita à descrição metodológica das estratégias adotadas,
 % consolidado pela literatura \cite{Blalock2020, Han2015, Li2017}, mas responder, sob
 % condições controladas e reprodutíveis, às seguintes questões:" seguido da lista com (A) e
 % (B); e "Responder a essas duas perguntas exige [...]".
-A metodologia foi definida para responder às perguntas (A) e (B).
-Responder a essas perguntas exige que modelos comprimidos por
+% AJUSTE (04/12/2026) — revisão final (D-39): as perguntas (A) e (B) deram lugar aos objetivos específicos
+% na Introdução, e a abertura passa a dizer qual etapa atende a qual objetivo, que é o que o
+% orientador confere na leitura dinâmica. Texto anterior: "A metodologia foi definida para
+% responder às perguntas (A) e (B). Responder a essas perguntas exige [...]".
+A metodologia organiza-se em quatro etapas, cada uma voltada a objetivos específicos
+apresentados na Introdução. A Etapa~1, definição do modelo base, atende ao objetivo a); a
+Etapa~2, poda sem otimização, ao objetivo b); a Etapa~3, poda com otimização, aos objetivos c)
+e d); e a Etapa~4, \textit{fine-tuning} de recuperação, ao objetivo e). O objetivo f) é atendido
+pelos indicadores definidos na Etapa~1, aplicados aos modelos podados das Etapas~2 a~4.
+Atender a esses objetivos exige que modelos comprimidos por
 estratégias distintas sejam avaliados exatamente pelo mesmo conjunto de métricas, na mesma
 base de dados e no mesmo
 \textit{hardware}. Essa simetria de avaliação é condição necessária para que qualquer
@@ -73,7 +88,10 @@ comparação seja interpretável e orienta todas as etapas descritas a seguir.
 % etapa depende: modelo, base de dados (antes na seção de métricas) e métricas (antes a
 % quinta etapa). Abertura segundo o esboço do orientador.
 %\section{Etapa 1 --- Modelo Base}\label{sec:metodologia_modelo}
-\section{Modelo Base, Base de Dados e Métricas}\label{sec:metodologia_modelo}
+% AJUSTE (04/12/2026) — revisão final (D-43 (1)): o título passa a "Definição do Modelo Base", o nome da
+% Etapa 1 na lista de etapas da Introdução, como o da Seção 5.1. Título anterior: "Modelo Base,
+% Base de Dados e Métricas".
+\section{Definição do Modelo Base}\label{sec:metodologia_modelo}
 % -------------------------------------------------------
 
 % AJUSTE: 31/10 — abertura da seção escrita pelo orientador (revisão de 29/10).
@@ -86,9 +104,13 @@ Esta seção apresenta os procedimentos adotados para a seleção do modelo base
 % sobre a comparação dos modelos podados com o modelo base sai daqui ("ficará mais
 % adequada no momento que estiver falando sobre os modelos podados") e passa para a
 % abertura da Etapa 2 (sec:metodologia_poda_sem), onde os modelos podados aparecem.
+% AJUSTE (04/12/2026) — revisão final (D-20 (c)): o modelo base fica abaixo da escala que, em geral,
+% caracteriza os LLMs (Zhao2023), e deixa de ser chamado de LLM; a frase que liga o C1 e o C3 ao
+% porte do modelo vem depois da lista de critérios. Texto anterior: "[...] que é a versão
+% original de um modelo de linguagem de grande escala (\textit{Large Language Model} --- LLM),
+% antes de qualquer processo de poda."
 Nesta primeira etapa, seleciona-se o modelo base (\textit{baseline}), que é a versão
-original de um modelo de linguagem de grande escala (\textit{Large Language Model} ---
-LLM), antes de qualquer processo de poda. O modelo é executado e
+original do modelo de linguagem a ser podado, antes de qualquer processo de poda. O modelo é executado e
 avaliado sobre uma base de dados, registrando-se métricas de desempenho preditivo, de custo
 computacional e de consumo de energia. Os valores obtidos constituem o referencial de
 comparação de todo o trabalho.
@@ -158,6 +180,15 @@ Para a seleção do modelo base, foram adotados os seguintes critérios:
 % que ele escreveu. No segundo, "varreduras experimentais" mantém a referência à subseção que
 % define o termo (primeira menção, ajuste de 30/10), que a versão proposta não trazia. Os
 % textos substituídos nesta rodada estão na main (commit 1c735f0).
+% AJUSTE (04/12/2026) — revisão final (D-20 (c)): entra a frase que liga o C1 e o C3 ao porte do modelo,
+% com o critério da Introdução (Zhao2023; Minaee2024, Tabela IV).
+Em conjunto, os critérios C1 e C3 conduzem a um modelo de linguagem de pequeno porte com a
+mesma arquitetura dos LLMs. O C1 exige a arquitetura dos LLMs generativos, e o C3 limita o
+modelo a menos de cerca de 1 bilhão de parâmetros, faixa abaixo das centenas de bilhões de
+parâmetros que, em geral, caracterizam os LLMs \cite{Zhao2023} e que \citeonline{Minaee2024}
+classificam como a dos LLMs pequenos. Por essa razão, o modelo base é tratado neste trabalho
+como um modelo de linguagem de pequeno porte, e não como um LLM.
+
 Nota-se que o critério C5 depende da seleção da base de dados de avaliação. Além disso, a
 seleção da base de dados também depende do modelo, conforme descrito a seguir.
 Dessa forma, a seleção do modelo e da base de dados são
@@ -264,7 +295,16 @@ O custo computacional é avaliado por meio de quatro indicadores complementares,
 seguir:
 
 \begin{itemize}
-    \item \textbf{Número de parâmetros remanescentes:} contagem dos elementos não nulos dos
+% AJUSTE (04/12/2026) — revisão final (D-32, D-26 e FUN-N09). (i) Os nomes das métricas passam aos dos
+% Resultados: "Número de parâmetros remanescentes" a "Número de parâmetros", "Tamanho do modelo" a
+% "Tamanho em memória". (ii) O tempo deixa de ser medido sobre uma "entrada representativa", termo
+% vago, e passa a dizer o caso medido, a passagem direta sobre uma sequência inteira, que a
+% Fundamentação distingue da geração token a token (E-05); o Desenvolvimento a registra como
+% "Tempo médio de uma passagem direta". (iii) Entra a unidade do tamanho em memória: o código
+% divide os bytes por 1024² (eval.py, model_size_mb). Textos anteriores: "tempo decorrido durante
+% o processamento de uma entrada representativa, medido empiricamente [...]"; "memória necessária
+% para armazenar os parâmetros, calculada pelo produto [...] para representar cada um."
+    \item \textbf{Número de parâmetros:} contagem dos elementos não nulos dos
           tensores de pesos, no caso da poda não estruturada, ou dos parâmetros existentes
           após a remoção de estruturas, no caso da poda estruturada;
     \item \textbf{Operações de ponto flutuante (FLOPs):} contagem das operações matemáticas
@@ -275,14 +315,18 @@ seguir:
           Módulos não contemplados exigem regras de contagem próprias, caso contrário, são
           ignorados. O tratamento desses módulos no modelo adotado e as omissões
           remanescentes são detalhados no Desenvolvimento;
-    \item \textbf{Tempo de inferência:} tempo decorrido durante o processamento de uma
-          entrada representativa, medido empiricamente em condições controladas de
+    \item \textbf{Tempo de inferência:} tempo de uma passagem direta do modelo, isto é, do
+          processamento de uma sequência de entrada de uma só vez, com as probabilidades de
+          todas as posições calculadas em paralelo, como no cálculo da \textit{perplexity}.
+          Não se mede, portanto, a geração de texto, em que os \textit{tokens} são
+          produzidos um por vez. O tempo é medido empiricamente em condições controladas de
           \textit{hardware}. Para reduzir os efeitos da variabilidade natural da execução,
           são realizadas múltiplas medições, cujos resultados são expressos por meio da
           média e do desvio-padrão;
-    \item \textbf{Tamanho do modelo:} memória necessária para armazenar os parâmetros,
+    \item \textbf{Tamanho em memória:} memória necessária para armazenar os parâmetros,
           calculada pelo produto entre o número de parâmetros e a quantidade de
-          \textit{bytes} utilizada para representar cada um.
+          \textit{bytes} utilizada para representar cada um, expressa em MB, com
+          1~MB~=~2\textsuperscript{20}~\textit{bytes}.
 \end{itemize}
 % AJUSTE: 05/10 — o tamanho do modelo era descrito em duas dimensões (disco e memória
 % durante a inferência, por profiling), que o experimento não mediu: codigo/eval.py
@@ -396,6 +440,13 @@ em que $E$ representa a energia consumida pelo modelo podado e $E_0$, a energia 
 pelo modelo base na mesma sessão de execução. Essa referência é necessária porque o consumo
 energético de um mesmo modelo pode variar entre sessões do ambiente de execução. Por essa
 razão, a comparação é realizada em termos relativos, e não por meio de valores absolutos.
+Pelo mesmo motivo, o tempo de inferência é expresso pela redução relativa $\Delta T$,
+calculada pela Equação~\ref{eq:delta_e} com o tempo médio de inferência no lugar da energia.
+No caso do tempo, a variação das medições dentro de uma mesma sessão é estimada pelo
+desvio-padrão das execuções do modelo base.
+% AJUSTE (04/12/2026) — revisão final (D-30): $\Delta T$, usado nos Resultados, passa a ser definido aqui,
+% ao lado de $\Delta E$, com a comparação pela redução relativa e o papel do desvio-padrão, como
+% nos Resultados (o desvio das 20 execuções do modelo base dentro de cada varredura).
 
 \textbf{Eficiência relativa ($\eta$):} relaciona o desempenho preditivo à energia
 consumida. Como valores menores de \textit{perplexity} indicam melhor desempenho, a razão
@@ -461,8 +512,10 @@ pareada, em cada taxa avaliada.
 % AJUSTE: 09/11 — revisão do orientador (06/11): o parágrafo passa à versão que ele escreveu.
 % A versão proposta termina antes da frase trazida em 31/10, também a pedido dele; como ela
 % não se repete em outro lugar, foi mantida no fim do parágrafo.
-Na segunda etapa, aplicam-se estratégias clássicas de poda ao modelo base, sem o uso de
-técnicas de otimização. Cada estratégia é aplicada independentemente para cada taxa de poda,
+% AJUSTE (04/12/2026) — revisão final (D-40): "aplicam-se estratégias clássicas de poda [...] sem o uso de
+% técnicas de otimização" passa ao termo definido na Introdução, poda clássica.
+Na segunda etapa, aplica-se a poda clássica ao modelo base, isto é, cada estratégia de poda é
+aplicada com um dos esquemas de poda clássicos, sem análise de sensibilidade. Cada estratégia é aplicada independentemente para cada taxa de poda,
 sempre a partir do modelo base original, e não de modelos previamente podados. Dessa forma,
 os resultados de cada configuração não dependem da aplicação das estratégias anteriores. Os
 modelos podados são avaliados pelas mesmas métricas e sobre a mesma base de dados da
@@ -574,10 +627,12 @@ Ficam fora do conjunto podável os demais parâmetros, cada grupo por uma razão
           dos \textit{embeddings}, ela efetua multiplicação de matrizes, mas também não
           contém as unidades da poda estruturada: cada uma de suas linhas corresponde a um
           \textit{token}. Além disso, em modelos que reutilizam na cabeça a matriz de
-          \textit{embedding} de \textit{token}, como o GPT-2, um peso anulado na cabeça
-          seria anulado também no \textit{embedding}, e a poda alteraria simultaneamente a
+          \textit{embedding} de \textit{token}, como o GPT-2, um peso zerado na cabeça
+          seria zerado também no \textit{embedding}, e a poda alteraria simultaneamente a
           entrada e a saída do modelo, o que impediria atribuir seu efeito a uma única
           camada, premissa da análise de sensibilidade por camada;
+% AJUSTE (04/12/2026) — revisão final: "um peso anulado na cabeça seria anulado também no
+% embedding" passa a "zerado" (regra do orientador de 25/11/2026; ESTILO.md, seção 4).
     \item os vieses e os parâmetros de normalização de camada. São uma fração ínfima do
           modelo --- menos de 0,1\% no GPT-2 \textit{small} --- e efetuam apenas somas e
           produtos elemento a elemento, de custo desprezível diante das multiplicações de
@@ -738,7 +793,7 @@ três critérios:
 O critério P3 se justifica pelas vantagens contrastantes oferecidas pelas duas
 granularidades (Figura~\ref{fig:nao_estruturada_vs_estruturada}). De um lado, a poda de
 granularidade fina geralmente alcança taxas de compressão elevadas com perda reduzida de
-desempenho preditivo \cite{Blalock2020}. Entretanto, os pesos removidos são apenas anulados:
+desempenho preditivo \cite{Blalock2020}. Entretanto, os pesos são apenas zerados:
 as matrizes conservam suas dimensões, e o \textit{hardware} convencional continua a
 executar multiplicações por zero. Assim, a redução do número de parâmetros não se traduz
 necessariamente em redução do tempo de inferência ou do consumo de energia. Por sua vez, a
@@ -748,8 +803,14 @@ perda de desempenho preditivo para uma mesma taxa de compressão \cite{Blalock20
 Portanto, enquanto a primeira tende a preservar melhor o desempenho preditivo, a segunda
 permite converter a compressão em economia efetiva de tempo e energia. Avaliar ambas sob as
 mesmas condições permite quantificar essa relação de compromisso (\textit{trade-off}), que
-não poderia ser caracterizada pela análise isolada de cada granularidade e constitui uma das
-questões centrais deste trabalho, a pergunta (A).
+não poderia ser caracterizada pela análise isolada de cada granularidade. A conversão da
+redução do número de parâmetros em redução do tempo de inferência e do consumo de energia
+corresponde ao objetivo b), e a análise conjunta do desempenho preditivo e do consumo de
+energia, ao objetivo f).
+% AJUSTE (04/12/2026) — revisão final (D-27): a pergunta (A) passa aos objetivos, com as palavras deles:
+% o b) trata do tempo e da energia, e o compromisso é o f). "Os pesos removidos são apenas
+% anulados" passa a "os pesos são apenas zerados" (regra do orientador de 25/11/2026). Texto
+% anterior: "[...] e constitui uma das questões centrais deste trabalho, a pergunta (A)."
 % AJUSTE: 20/11/2026 — "apresentada no início deste capítulo" passa a "formulada no
 % Capítulo~\ref{capitulo1}": as perguntas (A) e (B) foram para a Introdução.
 
@@ -1163,9 +1224,14 @@ As Etapas 2 e 3 adotam uma abordagem \textit{one-shot}, na qual a poda é seguid
 imediatamente pela avaliação do modelo, sem pós-treinamento. Essa escolha metodológica permite
 mensurar o impacto direto da remoção de parâmetros sobre o desempenho preditivo, sem a
 interferência de eventuais efeitos de recuperação. Essa abordagem, entretanto, difere do
-procedimento convencional das estratégias clássicas de poda, que empregam o pós-treinamento
-para permitir que os pesos remanescentes se adaptem e compensem as perdas decorrentes da
-remoção de parâmetros \cite{Han2015,Li2017}. Por sua vez, a
+procedimento original das duas estratégias de poda adotadas, em que a poda é seguida de
+pós-treinamento, para que os pesos remanescentes se adaptem e compensem as perdas decorrentes
+da remoção de parâmetros \cite{Han2015,Li2017}.
+% AJUSTE (04/12/2026) — revisão final: "estratégias clássicas" chocava com o termo poda clássica, definido
+% na Introdução, e "convencional" designava o procedimento dos autores: passa a "procedimento
+% original das duas estratégias de poda adotadas". Texto anterior: "[...] difere do procedimento
+% convencional das estratégias clássicas de poda, que empregam o pós-treinamento [...]".
+ Por sua vez, a
 Etapa~4 incorpora o pós-treinamento ao escopo experimental, com o objetivo de avaliar a
 capacidade de recuperação do modelo diante da degradação provocada pela poda.
 
