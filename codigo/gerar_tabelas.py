@@ -14,7 +14,9 @@ Convenções (ver Seção 4.1.3 da monografia):
   de ΔE nas taxas de 10% a 50% (``FAIXA_RESUMO``); η é calculado a partir dessas
   duas médias;
 - ponto de eficiência S*_E: maior taxa com perplexity até 5% acima da do
-  modelo de referência no mesmo regime (``LIMIAR_SE``).
+  modelo de referência no mesmo regime (``LIMIAR_SE``). Desde 04/12/2026, fica
+  fora da tabela de trade-off (vazia em 12 das 16 linhas) e é citado só no texto
+  da Seção 6.5; o script o imprime para conferência.
 
 Só usa a biblioteca padrão: roda sem PyTorch.
 """
@@ -270,6 +272,8 @@ for campo, nome in (("energia_kwh", "energia"), ("tempo_inferencia_ms_media", "t
 # e taxas por camada). Substitui a tabela vertical de degradações com postos entre parênteses e
 # razão máx./mín. (a razão segue no texto) e a tabela "alocacao_50", cujas taxas viraram as duas
 # últimas linhas de cada estratégia.
+# Revisão final (04/12/2026, seção 7.5 do REVISAO_FINAL): sai a linha "Uniforme" de cada estratégia,
+# que repetia 50% em todas as camadas; o texto diz a taxa e por que a linha não está na tabela.
 def deltas(perfil, estrategia):
     rows = sorted((r for r in perfil if r["estrategia"] == estrategia), key=lambda r: int(r["camada"]))
     return [float(r["delta_log_ppl"]) for r in rows]
@@ -299,7 +303,6 @@ for k, (estrategia, chave, rotulo) in enumerate((("magnitude", "mag", "Poda por 
                r"Degradação, taxa-sonda de 30\% (verificação) & " + celulas([br(d, 3) for d in d30], "---"),
                r"Tolerância (passo 2) & " + celulas([br(v, 2) for v in tol], br(sum(tol) / 12, 2)),
                r"\multicolumn{14}{l}{\textit{Taxa de poda por camada, à taxa de poda de 50\% (passo 3)}} \\",
-               r"Uniforme & " + celulas([r"50\%"] * 12, r"50\%"),
                r"Com análise de sensibilidade ($\beta = 1{,}0$) & "
                + celulas([f"{round(t * 100)}\\%" for t in taxas], f"{round(sum(taxas) / 12 * 100)}\\%")]
 linhas += [r"\hline", r"\end{tabular}"]
@@ -357,14 +360,17 @@ NOME_ALOC = {"global": "Sem análise de sensibilidade --- não uniforme",
              "uniforme": "Sem análise de sensibilidade --- uniforme",
              "b1": r"Com análise de sensibilidade --- $\beta = 1{,}0$",
              "b05": r"Com análise de sensibilidade --- $\beta = 0{,}5$"}
-SUB = r"\multicolumn{{5}}{{l}}{{\quad\textit{{{}}}}} \\"
-linhas = [r"\begin{tabular}{l r r r c}", r"\hline",
+# Revisão final (04/12/2026, seção 7.5 de REVISAO_FINAL.md): a coluna S*_E sai da tabela,
+# vazia em 12 das 16 linhas; o valor fica no texto e é impresso abaixo para conferência.
+SUB = r"\multicolumn{{4}}{{l}}{{\quad\textit{{{}}}}} \\"
+linhas = [r"\begin{tabular}{l r r r}", r"\hline",
           # "Configuração" é estratégia + esquema + taxa (Metodologia, 09/11/2026); as linhas
           # sem retreinamento são médias de varreduras, daí o cabeçalho com os dois termos.
           r"\textbf{Varredura ou configuração} & \textbf{PPL} & $\boldsymbol{\Delta E}$ \textbf{(\%)}"
-          r" & $\boldsymbol{\eta}$ & $\boldsymbol{S^*_E}$ \\", r"\hline",
-          r"\multicolumn{5}{l}{\textbf{Sem pós-treinamento} (médias de 10\% a 50\%)} \\",
-          rf"Modelo base & {br(PPL0)} & 0,0 & 1,000 & --- \\"]
+          r" & $\boldsymbol{\eta}$ \\", r"\hline",
+          r"\multicolumn{4}{l}{\textbf{Sem pós-treinamento} (médias de 10\% a 50\%)} \\",
+          rf"Modelo base & {br(PPL0)} & 0,0 & 1,000 \\"]
+pontos_eficiencia = []  # (linha, S*_E), só para conferência do texto
 for estrategia, nome in (("mag", "Poda por magnitude"), ("est", "Poda estruturada")):
     linhas.append(SUB.format(nome))
     for a in ALOCACOES:
@@ -372,11 +378,11 @@ for estrategia, nome in (("mag", "Poda por magnitude"), ("est", "Poda estruturad
         geo = math.exp(mean(math.log(ppl(s[t])) for t in FAIXA_RESUMO))
         de = mean(delta_e(s, t) for t in FAIXA_RESUMO)
         eta = (PPL0 / geo) / (1 - de / 100)
-        linhas.append(rf"\qquad {NOME_ALOC[a]} & {br(geo)} & {br(de, 1)} & {br(eta, 3)}"
-                      rf" & {ponto_eficiencia(s)} \\")
+        linhas.append(rf"\qquad {NOME_ALOC[a]} & {br(geo)} & {br(de, 1)} & {br(eta, 3)} \\")
+        pontos_eficiencia.append((f"{estrategia}/{a}", ponto_eficiencia(s)))
 # Normalização (item 2.7): espaço, e não traço, entre os dois blocos do corpo.
-linhas += [r"\addlinespace", r"\multicolumn{5}{l}{\textbf{Após o \textit{fine-tuning} de recuperação}} \\",
-           rf"Modelo base pós-treinado & {br(PPL0_FT)} & 0,0 & 1,000 & --- \\"]
+linhas += [r"\addlinespace", r"\multicolumn{4}{l}{\textbf{Após o \textit{fine-tuning} de recuperação}} \\",
+           rf"Modelo base pós-treinado & {br(PPL0_FT)} & 0,0 & 1,000 \\"]
 CONFIGS_FT = [("Poda por magnitude", "magnitude", "uniforme", 30),
               ("Poda por magnitude", "magnitude", "uniforme", 50),
               ("Poda estruturada", "estruturada", "global", 10),
@@ -392,9 +398,11 @@ for nome, e, a, t in CONFIGS_FT:
     de = (1 - float(r["energia_kwh"]) / E0_FT) * 100
     eta = (PPL0_FT / ppl(r)) * (E0_FT / float(r["energia_kwh"]))
     dentro = ppl(r) <= (1 + LIMIAR_SE) * PPL0_FT
-    linhas.append(rf"\qquad {NOME_ALOC[a]}, {pct(t)} & {br(ppl(r))} & {br(de, 1)} & {br(eta, 3)}"
-                  rf" & {pct(t) if dentro else '---'} \\")
+    linhas.append(rf"\qquad {NOME_ALOC[a]}, {pct(t)} & {br(ppl(r))} & {br(de, 1)} & {br(eta, 3)} \\")
+    pontos_eficiencia.append((f"FT {e}/{a} {t}%", pct(t) if dentro else "---"))
 linhas += [r"\hline", r"\end{tabular}"]
 escrever("tradeoff", linhas)
+print("S*_E (fora da tabela, citado no texto da Seção 6.5):",
+      "; ".join(f"{k} {v}" for k, v in pontos_eficiencia))
 
 print(f"Tabelas escritas em {SAIDA}")

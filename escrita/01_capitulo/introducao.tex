@@ -343,8 +343,11 @@ menos de um bilhão a vários trilhões \cite{Jurafsky2025}. Em geral, o termo L
 com centenas de bilhões de parâmetros ou mais, mas não há consenso sobre o número mínimo de
 parâmetros, porque a capacidade do modelo está relacionada também ao volume de dados e à
 quantidade de computação utilizados no pré-treinamento \cite{Zhao2023}. Segundo o número de
-parâmetros, \citeonline{Minaee2024} classificam os LLMs em pequenos (menos de 1 bilhão), médios
+parâmetros, \citeonline{Minaee2024} classificam os LLMs em pequenos (até 1 bilhão), médios
 (de 1 a 10 bilhões), grandes (de 10 a 100 bilhões) e muito grandes (mais de 100 bilhões).
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-INT-04; G-01): em Minaee2024 (Tabela III), a
+% classe dos pequenos é "Number of parameters <= 1B" ("less than or equal to 1 billion
+% parameters", no texto do artigo). Texto anterior: "pequenos (menos de 1 bilhão)".
 
 % AJUSTE (04/12/2026) — revisão final do orientador. (i) Critério de LLM (reunião de 28/11/2026:
 % "o que define o modelo grande? [...] buscar isso na literatura, para que o leitor
@@ -661,8 +664,8 @@ poda diferem quanto ao tipo de elemento removido, e duas delas representam os ex
 granularidade da técnica. Na poda não estruturada, pesos individuais são zerados. Na poda
 estruturada, são removidas estruturas inteiras da rede \cite{Li2017}, como, na arquitetura
 \textit{Transformer}, as cabeças de atenção e os neurônios do perceptron multicamadas (MLP).
-Em qualquer das estratégias, a remoção de parâmetros reduz o desempenho preditivo do modelo, e
-essa redução aumenta com a taxa de poda \cite{Frantar2023}.
+Em qualquer das estratégias, a remoção de parâmetros reduz, em geral, o desempenho preditivo do
+modelo, e essa redução aumenta com a taxa de poda \cite{Blalock2020,Frantar2023}.
 % AJUSTE (28/11/2026, quarta rodada) — sai o exemplo do OPT-175B, a pedido do Enzo; Frantar2023
 % fica como fonte da frase anterior (relação entre taxa de poda e degradação, ponto da lista do
 % orientador). Texto que saiu: "Em um LLM de 175 bilhões de parâmetros, por exemplo,
@@ -672,6 +675,18 @@ essa redução aumenta com a taxa de poda \cite{Frantar2023}.
 % autores alcançou a taxa de 60\% com uma perda de desempenho preditivo que eles consideraram
 % pequena. Assim, a taxa de poda determina, ao mesmo tempo, a redução de parâmetros e a perda de
 % desempenho preditivo."
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-INT-01; G-01): Frantar2023 só avalia a poda não
+% estruturada e a semiestruturada (padrões 2:4 e 4:8) e não sustentava "em qualquer das
+% estratégias"; a frase também era categórica, e as fontes não são. Frantar2023 registra um caso
+% sem perda (OPT-175B a 50%: 8,21 contra 8,35 do modelo denso, "a slight accuracy improvement over
+% the dense baseline, which however seems to be dataset specific"), e Blalock2020, levantamento
+% que cobre as duas granularidades, diz que a poda aumenta a eficiência "while (typically)
+% decreasing" a qualidade e que, "for small amounts of compression, pruning can sometimes increase
+% accuracy". Entram Blalock2020, que sustenta a frase nas duas estratégias, e "em geral";
+% Frantar2023 fica como evidência em LLMs. Continua atendido o ponto da lista do orientador
+% (taxa de poda × degradação do desempenho preditivo). Texto anterior: "Em qualquer das
+% estratégias, a remoção de parâmetros reduz o desempenho preditivo do modelo, e essa redução
+% aumenta com a taxa de poda \cite{Frantar2023}."
 
 % AJUSTE (28/11/2026) — reunião com o orientador, sobre a primeira frase do antigo parágrafo do
 % primeiro aspecto ("Dois aspectos da poda motivam este trabalho"): "ali você colocou como se as
@@ -891,8 +906,16 @@ desse pós-treinamento sobre os modelos podados.
 % do consumo de energia?" / "(B) Para uma mesma taxa de poda, um esquema de poda definido a
 % partir da análise de sensibilidade por camada reduz a perda de desempenho preditivo em relação
 % aos esquemas de poda convencionais?"
-Diante desses dois aspectos, o problema tratado neste trabalho é o consumo crescente de energia
-na inferência dos LLMs, e a técnica estudada para reduzi-lo é a poda. No primeiro aspecto,
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-INT-02; G-21 e reunião de 03/12: "uma forma
+% lógica de estar concatenando as ideias"): na versão que o orientador leu, "Diante desses dois
+% aspectos" abria a pergunta de pesquisa, que juntava os dois aspectos. Na redação do passo 1, o
+% problema passou a ser o consumo, que vem da justificativa, e a técnica, a poda, vem da escolha
+% entre as técnicas de compressão; os dois aspectos não produzem nenhum dos dois. "Em síntese"
+% diz o que o parágrafo faz: reúne o problema, a técnica e o que se avalia em cada aspecto. Texto
+% anterior: "Diante desses dois aspectos, o problema tratado neste trabalho é o consumo crescente
+% de energia na inferência dos LLMs, e a técnica estudada para reduzi-lo é a poda."
+Em síntese, o problema tratado neste trabalho é o consumo crescente de energia na inferência
+dos LLMs, e a técnica estudada para reduzi-lo é a poda. No primeiro aspecto,
 avalia-se a redução do tempo de inferência e do consumo de energia que a poda clássica
 efetivamente produz. No segundo, avalia-se se a poda com análise de sensibilidade, proposta
 neste trabalho, reduz a perda de desempenho preditivo em relação à poda clássica. Não se
@@ -1018,8 +1041,8 @@ Capítulo~\ref{chap:fundamentacao_teorica} apresenta os conceitos necessários �
 trabalho. O Capítulo~\ref{chap:trabalhos_relacionados} descreve os trabalhos relacionados às
 estratégias de poda adotadas e à redução do consumo de energia por meio da poda. O
 Capítulo~\ref{chap:metodologia} apresenta a metodologia, organizada em quatro etapas:
-definição do modelo base, poda sem otimização, poda com otimização e
-\textit{fine-tuning} de recuperação. O
+definição do modelo base, poda sem otimização (poda clássica), poda com otimização (poda com
+análise de sensibilidade) e \textit{fine-tuning} de recuperação. O
 % AJUSTE (28/11/2026, quarta rodada) — a pedido do Enzo, a primeira etapa ganha um nome só, para
 % que se leiam quatro etapas, e não seis: "seleção do modelo base, da base de dados e das
 % métricas" passa a "definição do modelo base" (a base de dados e as métricas são escolhidas para
@@ -1027,6 +1050,12 @@ definição do modelo base, poda sem otimização, poda com otimização e
 % "Modelo Base"). Com um item por etapa, o ponto e vírgula de 20/11/2026 volta a ser vírgula. O
 % vermelho fica, porque o nome da etapa e o título das Seções sec:metodologia_modelo e sec:etapa1
 % continuam pendentes com o orientador.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-INT-03; G-07): "poda sem otimização" e "poda com
+% otimização" apareciam só aqui na Introdução, que define os mesmos conceitos como "poda clássica"
+% e "poda com análise de sensibilidade" (parágrafo da proposta) e não diz que a otimização é a
+% análise de sensibilidade. Os nomes das etapas ficam, porque são os títulos das seções dos Caps.
+% 4 a 6, e a equivalência entra entre parênteses. Texto anterior: "definição do modelo base, poda
+% sem otimização, poda com otimização e \textit{fine-tuning} de recuperação."
 Capítulo~\ref{chap:desenvolvimento} descreve a implementação dos experimentos e as decisões de
 implementação, seguindo a mesma organização da Metodologia. O Capítulo~\ref{chap:resultados}
 apresenta e discute os resultados obtidos. Por fim, o Capítulo~\ref{chap:consideracoes}

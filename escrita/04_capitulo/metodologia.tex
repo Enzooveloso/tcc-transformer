@@ -143,8 +143,14 @@ Para a seleção do modelo base, foram adotados os seguintes critérios:
           escopo deste trabalho devido aos custos computacionais e energéticos envolvidos. A
           dimensão desses custos é ilustrada pelo pré-treinamento da família GPT-2, que
           utilizou o WebText, uma base composta por mais de 8 milhões de documentos e
-          aproximadamente 40 GB de texto \cite{Radford2019}, e apresentou elevado custo
-          computacional e energético \cite{Strubell2019}.
+          aproximadamente 40 GB de texto \cite{Radford2019}; o maior modelo da família
+          exigiu uma semana de pré-treinamento em 32 TPUs, a um custo estimado entre 12.902
+          e 43.008 dólares em computação em nuvem \cite{Strubell2019}.
+          % AJUSTE (04/12/2026) — revisão final (E-25, E25-MET-02; G-01 e G-04, conferido no texto
+          % integral de Strubell2019): a fonte não estima a energia do GPT-2 ("Power and carbon
+          % footprint are omitted for TPUs"); dá o tempo ("1 week (168 hours) of training on 32
+          % TPUv3 chips", modelo de 1542M) e o custo em nuvem (Tabela 3: $12,902-$43,008).
+          % Texto anterior: "e apresentou elevado custo computacional e energético".
     % AJUSTE: 09/11 — revisão do orientador (05/11): C3 a C6 passam às versões que ele
     % escreveu. Sai também a linha "```latex", colada por engano antes do C3 proposto, que
     % aparecia como texto no PDF.
@@ -185,9 +191,13 @@ Para a seleção do modelo base, foram adotados os seguintes critérios:
 Em conjunto, os critérios C1 e C3 conduzem a um modelo de linguagem de pequeno porte com a
 mesma arquitetura dos LLMs. O C1 exige a arquitetura dos LLMs generativos, e o C3 limita o
 modelo a menos de cerca de 1 bilhão de parâmetros, faixa abaixo das centenas de bilhões de
-parâmetros que, em geral, caracterizam os LLMs \cite{Zhao2023} e que \citeonline{Minaee2024}
-classificam como a dos LLMs pequenos. Por essa razão, o modelo base é tratado neste trabalho
-como um modelo de linguagem de pequeno porte, e não como um LLM.
+parâmetros que, em geral, caracterizam os LLMs \cite{Zhao2023}. Por essa razão, o modelo base
+é tratado neste trabalho como um modelo de linguagem de pequeno porte, e não como um LLM,
+ainda que \citeonline{Minaee2024} incluam os modelos dessa faixa entre os LLMs, como pequenos.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-MET-04; G-18 e G-21): a classificação de Minaee2024 põe a
+% faixa entre os LLMs (pequenos), e o "Por essa razão" concluía o contrário; a razão passa a ser só
+% a de Zhao2023, e Minaee2024 entra como ressalva. Texto anterior: "[...] caracterizam os LLMs
+% [Zhao2023] e que Minaee2024 classificam como a dos LLMs pequenos. Por essa razão, [...]"
 
 Nota-se que o critério C5 depende da seleção da base de dados de avaliação. Além disso, a
 seleção da base de dados também depende do modelo, conforme descrito a seguir.
@@ -307,8 +317,12 @@ seguir:
     \item \textbf{Número de parâmetros:} contagem dos elementos não nulos dos
           tensores de pesos, no caso da poda não estruturada, ou dos parâmetros existentes
           após a remoção de estruturas, no caso da poda estruturada;
-    \item \textbf{Operações de ponto flutuante (FLOPs):} contagem das operações matemáticas
-          necessárias para uma inferência completa, obtida por ferramentas de contagem, que
+% AJUSTE (04/12/2026) — revisão final (E-24; RES-18; D-29): o título do item nomeia a grandeza,
+% "número de", como o orientador corrigiu nos Resultados e como o primeiro item ("Número de
+% parâmetros"). Texto anterior: "Operações de ponto flutuante (FLOPs):".
+    \item \textbf{Número de operações de ponto flutuante (FLOPs):} contagem das operações
+          matemáticas necessárias para uma inferência completa, obtida por ferramentas de
+          contagem, que
           percorrem os módulos do modelo durante uma inferência
           e acumulam as operações correspondentes. Essa automação, entretanto, é parcial,
           pois abrange apenas os tipos de módulo previstos no catálogo da ferramenta.
@@ -458,8 +472,12 @@ em que $\text{PPL}$ e $\text{PPL}_0$ representam as \textit{perplexities} do mod
 do modelo base, respectivamente. O modelo base apresenta $\eta = 1$, enquanto valores
 superiores a 1 indicam maior desempenho preditivo por unidade de energia. Por utilizar
 apenas razões, esse indicador mantém a comparação energética em termos relativos.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-MET-06; G-02; RES-08 replicado): "limiar de detecção" e
+% "varredura" eram usados aqui antes de definidos (o limiar, nos Resultados; a varredura, na
+% Etapa 2); cada um ganha uma explicação curta no primeiro uso.
 Entretanto, quando a diferença de consumo energético está abaixo do limiar de detecção do
-protocolo, $\eta$ passa a refletir predominantemente a variação
+protocolo, a menor redução atribuída à poda, definida nos Resultados a partir das medições do
+modelo base, $\eta$ passa a refletir predominantemente a variação
 da \textit{perplexity} e variações abaixo desse limiar.
 % AJUSTE: 04/11 — a pedido do Enzo, "ruído de medição" passa a "limiar de detecção", com
 % referência à seção que o define. O limiar segue definido nos Resultados, e não aqui, porque
@@ -482,7 +500,9 @@ de 5\% não foi ajustado em função dos valores obtidos.
 % posteriores em função dos valores obtidos."
 
 \textbf{Resumo por varredura:} para comparar estratégias e esquemas de poda por um único
-valor, calcula-se a média dos resultados nas taxas de poda consideradas de cada varredura.
+valor, calcula-se a média dos resultados nas taxas de poda consideradas de cada varredura, o
+conjunto das avaliações de uma estratégia com um mesmo esquema de poda nas dez taxas, definido
+na Etapa~2.
 Para a
 \textit{perplexity}, utiliza-se a média geométrica, pois, nas avaliações sem pós-treinamento,
 seus valores variam por ordens de grandeza entre as taxas. Nesse cenário, a média
@@ -534,7 +554,11 @@ o ganho de eficiência introduzidos pela compressão.
 % pontuação, já dada na Fundamentação, Seção sec:pruning). Como o parágrafo seguinte usa
 % "critério de poda", termo que ele adota no lugar de "critério de importância", a frase
 % ganha a menção ao critério, com a referência à seção que o explica.
-As estratégias de poda sem otimização buscam reduzir o número de parâmetros de um modelo
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-MET-03; G-07; INT-12 e D-40): as estratégias são as mesmas
+% nas Etapas 2 e 3, e o que muda é o esquema de poda. Aqui, "As estratégias de poda sem
+% otimização" passa a "As estratégias de poda"; adiante, "a estratégia com otimização" passa a
+% "a poda com otimização", e, no fecho da técnica, "dessa estratégia" passa a "dessa técnica".
+As estratégias de poda buscam reduzir o número de parâmetros de um modelo
 pré-treinado por meio da remoção de pesos ou estruturas, selecionados por um critério de
 poda.
 
@@ -552,8 +576,11 @@ poda.
 % a cada camada (a taxa de poda por camada só é definida na Etapa 3). Saem, como na versão
 % proposta, a frase sobre nenhuma das duas formas medir o efeito da remoção (repetida na
 % Etapa 3) e a referência à implementação no Desenvolvimento.
-A \textbf{taxa de poda} corresponde à fração de elementos removidos do modelo (por exemplo,
-30\% ou 50\%). O critério de poda determina como essas remoções são distribuídas entre as
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-MET-05; G-18; D-08): a definição passa a dizer, como a
+% Introdução e a subseção seguinte, que a taxa é a fração dos elementos podáveis. Texto
+% anterior: "corresponde à fração de elementos removidos do modelo (por exemplo, 30% ou 50%)."
+A \textbf{taxa de poda} corresponde à fração dos elementos podáveis removidos do modelo (por
+exemplo, 30\% ou 50\%), conjunto definido a seguir. O critério de poda determina como essas remoções são distribuídas entre as
 camadas, podendo ser aplicado de duas formas. No \textbf{esquema de poda uniforme}, a mesma
 taxa de poda é aplicada a todas as camadas, e o critério atua apenas localmente para
 selecionar os elementos removidos dentro de cada uma delas. No \textbf{esquema de poda não
@@ -643,9 +670,14 @@ Ficam fora do conjunto podável os demais parâmetros, cada grupo por uma razão
           uma soma. \citeonline{Kovaleva2021} mostraram que anular os parâmetros de
           normalização associados a uma única dimensão --- menos de 0,0001\% dos pesos do
           modelo --- degrada significativamente o desempenho de modelos
-          \textit{Transformer} pré-treinados, efeito também identificado no GPT-2. Os
+          \textit{Transformer} pré-treinados, como o BERT. Os
           vieses não são removidos isoladamente; na poda estruturada, o viés de uma
           estrutura removida sai junto com ela.
+          % AJUSTE (04/12/2026) — revisão final (E-25, E25-MET-01; G-01, conferido no texto integral
+          % de Kovaleva2021): no GPT-2, o fenômeno não está na normalização ("With the exception
+          % of GPT-2, the affected component is the scaling factors and biases in the LayerNorm";
+          % no GPT-2, "the output dense transformation of the decoder layers"). Texto anterior:
+          % "[...] de modelos Transformer pré-treinados, efeito também identificado no GPT-2."
 \end{itemize}
 
 Como os parâmetros não podáveis permanecem no modelo, a fração do total de parâmetros
@@ -748,7 +780,7 @@ selecionadas é apresentada no Desenvolvimento.
 % os dois-pontos começa em minúscula, como em P2 e P3).
 As estratégias desta etapa não constituem a contribuição principal deste trabalho. Elas são
 aplicadas segundo os critérios de poda propostos por seus respectivos autores, e os modelos
-resultantes servem de referência para avaliar a estratégia com otimização,
+resultantes servem de referência para avaliar a poda com otimização,
 que representa a contribuição central do trabalho.
 
 % AJUSTE: revisão 24/09 — critérios vagos (representatividade, complementaridade,
@@ -793,13 +825,13 @@ três critérios:
 O critério P3 se justifica pelas vantagens contrastantes oferecidas pelas duas
 granularidades (Figura~\ref{fig:nao_estruturada_vs_estruturada}). De um lado, a poda de
 granularidade fina geralmente alcança taxas de compressão elevadas com perda reduzida de
-desempenho preditivo \cite{Blalock2020}. Entretanto, os pesos são apenas zerados:
-as matrizes conservam suas dimensões, e o \textit{hardware} convencional continua a
-executar multiplicações por zero. Assim, a redução do número de parâmetros não se traduz
-necessariamente em redução do tempo de inferência ou do consumo de energia. Por sua vez, a
-poda de granularidade grossa produz matrizes menores e densas, reduzindo efetivamente o
-custo de inferência em \textit{hardware} convencional \cite{Li2017}, mas pode provocar maior
-perda de desempenho preditivo para uma mesma taxa de compressão \cite{Blalock2020}.
+desempenho preditivo, enquanto a de granularidade grossa pode provocar maior perda para uma
+mesma taxa de compressão \cite{Blalock2020}. De outro, na poda de granularidade fina, os pesos
+são apenas zerados: as matrizes conservam suas dimensões, e o \textit{hardware} convencional
+continua a executar multiplicações por zero. Assim, a redução do número de parâmetros não se
+traduz necessariamente em redução do tempo de inferência ou do consumo de energia. Por sua vez,
+a poda de granularidade grossa produz matrizes menores e densas, reduzindo efetivamente o
+custo de inferência em \textit{hardware} convencional \cite{Li2017}.
 Portanto, enquanto a primeira tende a preservar melhor o desempenho preditivo, a segunda
 permite converter a compressão em economia efetiva de tempo e energia. Avaliar ambas sob as
 mesmas condições permite quantificar essa relação de compromisso (\textit{trade-off}), que
@@ -807,6 +839,18 @@ não poderia ser caracterizada pela análise isolada de cada granularidade. A co
 redução do número de parâmetros em redução do tempo de inferência e do consumo de energia
 corresponde ao objetivo b), e a análise conjunta do desempenho preditivo e do consumo de
 energia, ao objetivo f).
+% AJUSTE (04/12/2026) — revisão final (E-24; GER-01; G-23): Blalock2020 era citado duas vezes no parágrafo,
+% com Li2017 entre as citações, o que impede a anáfora (ESTILO.md, seção 6: reordenar as frases).
+% As duas afirmações de Blalock2020, ambas sobre o desempenho preditivo, ficam juntas, e as de
+% custo vêm depois, o que agrupa o parágrafo por argumento (G-23). As palavras do orientador, que
+% escreveu o parágrafo, ficam; mudam só os conectivos ("De outro, na poda de granularidade
+% fina", no lugar de "Entretanto") e a repetição de "desempenho preditivo" na mesma frase. Texto
+% anterior: "De um lado, a poda de granularidade fina geralmente alcança taxas de compressão
+% elevadas com perda reduzida de desempenho preditivo [Blalock2020]. Entretanto, os pesos são
+% apenas zerados: [...] Por sua vez, a poda de granularidade grossa produz matrizes menores e
+% densas, reduzindo efetivamente o custo de inferência em hardware convencional [Li2017], mas
+% pode provocar maior perda de desempenho preditivo para uma mesma taxa de compressão
+% [Blalock2020]."
 % AJUSTE (04/12/2026) — revisão final (D-27): a pergunta (A) passa aos objetivos, com as palavras deles:
 % o b) trata do tempo e da energia, e o compromisso é o f). "Os pesos removidos são apenas
 % anulados" passa a "os pesos são apenas zerados" (regra do orientador de 25/11/2026). Texto
@@ -1204,7 +1248,7 @@ cada estratégia.
 
 % AJUSTE: 09/11 — revisão do orientador (07/11): o parágrafo que listava o que o
 % Desenvolvimento detalha passa à versão curta que ele escreveu.
-A aplicação dessa estratégia é detalhada no Desenvolvimento.
+A aplicação dessa técnica é detalhada no Desenvolvimento.
 
 % -------------------------------------------------------
 % AJUSTE: seção nova — o fine-tuning de recuperação era, até aqui, apenas um

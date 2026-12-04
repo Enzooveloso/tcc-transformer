@@ -440,6 +440,24 @@ técnicas de compressão procuram eliminar.
     \item \textbf{Poda Neural (Neural Pruning):} \modificado{processo de remoção de pesos --- ou de estruturas maiores, como cabeças de atenção ou neurônios --- que contribuem pouco para a saída do modelo. É a técnica central deste trabalho e será detalhada na Seção a seguir.}
 \end{itemize}
 
+\section{Poda Neural (\textit{Pruning})}\label{sec:pruning}
+\modificado{A poda neural é uma técnica de compressão que visa reduzir o tamanho do modelo e o custo computacional da inferência por meio da remoção de parâmetros que pouco contribuem para o resultado final. O processo mais comum parte de um modelo pré-treinado, cujo objetivo inicial foi aprender padrões a partir dos dados, sendo posteriormente submetido à poda \cite{Blalock2020,Han2015}.}
+% AJUSTE (25/11/2026) — comentário do orientador: o treinamento de LLMs não é orientado
+% exclusivamente à acurácia (no pré-treinamento, minimiza-se uma função de perda ligada à
+% previsão do próximo token). Correção na redação dele. Texto anterior: "cujo foco inicial foi
+% exclusivamente a acurácia, e aplica a poda como uma etapa posterior".
+% AJUSTE (04/12/2026) — revisão final (FUN-N13; D-15): "previamente treinado" passa a
+% "pré-treinado", pela regra do orientador de 28/11/2026 ("Essa palavra treinamento solto. Eu
+% eliminaria ela"), como na Introdução ("A poda parte de um modelo pré-treinado").
+
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-FUN-05; G-20 e coesão da T2): a Figura
+% fig:poda_ilustracao e os seus dois parágrafos, sem mudança de palavra, vêm do fim da Seção de
+% Compressão de Modelos para logo depois da definição da poda. Ali, a lista das técnicas diz
+% que a poda "será detalhada na Seção a seguir", e a seção continuava detalhando-a; a poda era
+% ilustrada antes de ser definida ("No momento que eu for falar de folha, é folha", T2; na
+% T1, a figura "ajuda a explicar o mecanismo de poda"). A "lista acima" dos comentários abaixo
+% é a das técnicas de compressão. Única mudança de palavra: "apresentadas na seção seguinte"
+% passa a "apresentadas na subseção seguinte".
 % AJUSTE: 09/11 — regra das legendas do orientador (07/11): a explicação da legenda da
 % Figura fig:poda_ilustracao vem para esta frase, que passa a citar a figura.
 % AJUSTE (25/11/2026) — comentário do orientador na Figura 1: explicar os elementos da figura,
@@ -509,7 +527,7 @@ operações correspondentes às conexões podadas. Quando conexões isoladas sã
 matrizes de pesos conservam suas dimensões, e o \textit{hardware} de propósito geral pode
 continuar a executar essas operações. Quando um nó inteiro é removido, como o nó tracejado da
 figura, a matriz de pesos diminui, e a redução de cálculos é direta. Assim, a figura antecipa as
-duas formas de poda apresentadas na seção seguinte, que zeram conexões individuais ou removem
+duas formas de poda apresentadas na subseção seguinte, que zeram conexões individuais ou removem
 estruturas inteiras da rede, e a diferença entre elas quanto ao custo da inferência.
 
 \begin{figure}[htb]
@@ -563,16 +581,6 @@ estruturas inteiras da rede, e a diferença entre elas quanto ao custo da infer�
 \end{tikzpicture}
 \fonte{Adaptado de \citeonline{Han2015}.}
 \end{figure}
-
-\section{Poda Neural (\textit{Pruning})}\label{sec:pruning}
-\modificado{A poda neural é uma técnica de compressão que visa reduzir o tamanho do modelo e o custo computacional da inferência por meio da remoção de parâmetros que pouco contribuem para o resultado final. O processo mais comum parte de um modelo pré-treinado, cujo objetivo inicial foi aprender padrões a partir dos dados, sendo posteriormente submetido à poda \cite{Blalock2020,Han2015}.}
-% AJUSTE (25/11/2026) — comentário do orientador: o treinamento de LLMs não é orientado
-% exclusivamente à acurácia (no pré-treinamento, minimiza-se uma função de perda ligada à
-% previsão do próximo token). Correção na redação dele. Texto anterior: "cujo foco inicial foi
-% exclusivamente a acurácia, e aplica a poda como uma etapa posterior".
-% AJUSTE (04/12/2026) — revisão final (FUN-N13; D-15): "previamente treinado" passa a
-% "pré-treinado", pela regra do orientador de 28/11/2026 ("Essa palavra treinamento solto. Eu
-% eliminaria ela"), como na Introdução ("A poda parte de um modelo pré-treinado").
 
 % O termo é emprestado da jardinagem, e a metáfora é precisa: podar uma árvore consiste em
 % cortar os galhos que consomem seiva sem produzir frutos, de modo que a planta fique mais
@@ -694,7 +702,7 @@ experimentalmente.
 % \cite{Li2017}, razão pela qual ela recebe destaque neste trabalho."
 
 \subsection{Poda por Magnitude}
-\modificado{A técnica mais simples e amplamente estudada é a poda por magnitude. Nela, considera-se que pesos cujos valores absolutos são próximos de zero contribuem pouco para a saída do modelo e, portanto, podem ser zerados. Define-se um limiar (ou uma taxa de esparsidade desejada) e todos os pesos abaixo desse limiar são zerados, criando redes esparsas \cite{Han2015}.} A Figura~\ref{fig:poda_magnitude} resume o \textit{pipeline} clássico do método: o pré-treinamento do modelo denso, a poda, em que os pesos de menor magnitude são zerados, e o pós-treinamento (\textit{fine-tuning}) dos pesos remanescentes. Os três blocos da figura correspondem a essas etapas, na ordem em que são executadas. A seta tracejada, que retorna do pós-treinamento ao início do ciclo, indica que poda e pós-treinamento podem ser repetidos em etapas graduais, zerando uma parte dos pesos em cada etapa. Os mesmos autores verificaram que essa repetição preserva melhor a acurácia do que aplicar toda a poda de uma só vez.
+\modificado{A técnica mais simples e amplamente estudada é a poda por magnitude. Nela, considera-se que pesos cujos valores absolutos são próximos de zero contribuem pouco para a saída do modelo e, portanto, podem ser zerados. Define-se um limiar (ou uma taxa de esparsidade desejada) e todos os pesos abaixo desse limiar são zerados, criando redes esparsas \cite{Han2015}.} A Figura~\ref{fig:poda_magnitude} resume o \textit{pipeline} clássico do método: o pré-treinamento do modelo denso, a poda, em que os pesos de menor magnitude são zerados, e o pós-treinamento (\textit{fine-tuning}) dos pesos remanescentes. Os três blocos da figura correspondem a essas etapas, na ordem em que são executadas. A seta tracejada, que retorna do pós-treinamento à poda, indica que poda e pós-treinamento podem ser repetidos em etapas graduais, zerando uma parte dos pesos em cada etapa. Os mesmos autores verificaram que essa repetição preserva melhor a acurácia do que aplicar toda a poda de uma só vez.
 % AJUSTE (26/11/2026) — citação repetida (ESTILO.md, seção 6; apontado pelo Enzo): Han2015,
 % citado na primeira frase do parágrafo, não volta a ser citado; "\citeonline{Han2015}
 % verificaram" passa a "Os mesmos autores verificaram".
@@ -728,15 +736,19 @@ experimentalmente.
   \draw[-{Stealth},thick] (t) -- (p);
   \draw[-{Stealth},thick] (p) -- (f);
 
-  % laço de iteração: desce do bloco 3, atravessa por baixo e sobe no bloco 1
+  % laço de iteração: desce do bloco 3, atravessa por baixo e sobe no bloco 2 (poda)
+  % AJUSTE (04/12/2026) — revisão final (E-25, E25-FUN-02; G-01, Han2015: "Pruning followed by a
+  % retraining is one iteration"): a seta subia no bloco 1 (pré-treinar), o que repetiria o
+  % pré-treinamento; passa a subir no bloco 2, e o texto, de "retorna do pós-treinamento ao início
+  % do ciclo" para "retorna do pós-treinamento à poda".
   \draw[-{Stealth},thick,dashed,gray!70]
        (8.8,-0.75) -- (8.8,-1.75)
        -- node[below,font=\scriptsize,black]
-          {repetir em etapas graduais} (0,-1.75)
+          {repetir em etapas graduais} (4.4,-1.75)
        % AJUSTE (28/11/2026): sai do rótulo da seta "preserva melhor a acurácia", que o texto
        % logo acima já diz com a citação de Han2015; mesma orientação da Figura 1 (explicação no
        % texto, e não dentro da figura).
-       -- (0,-0.75);
+       -- (4.4,-0.75);
 \end{tikzpicture}
 \fonte{Adaptado de \citeonline{Han2015}.}
 \end{figure}
@@ -748,11 +760,48 @@ experimentalmente.
 % era procedimento do trabalho. Neste parágrafo, sai o exemplo numérico (doze camadas a 30%),
 % porque a Metodologia tem o seu, e "logicamente anterior e menos discutida", afirmação sem
 % fonte; "qualidade" passa a "desempenho preditivo" (ESTILO.md, seção 4).
-A poda por magnitude responde a uma pergunta: \textit{quais} pesos remover. Ela deixa em
-aberto uma segunda pergunta: \textit{quanto} remover de cada parte da rede. Para uma mesma taxa
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-FUN-04; G-07; regra do orientador de 25/11, ESTILO.md, seção 4): na poda
+% por magnitude, os pesos são zerados, e não removidos; a segunda pergunta vale para as duas
+% estratégias, e "podar" serve às duas. Texto anterior: "quais pesos remover. [...] quanto
+% remover de cada parte da rede."
+A poda por magnitude responde a uma pergunta: \textit{quais} pesos zerar. Ela deixa em
+aberto uma segunda pergunta: \textit{quanto} podar de cada parte da rede. Para uma mesma taxa
 de poda, a poda pode ser distribuída de diferentes formas entre as camadas. Essas distribuições
 removem a mesma quantidade de parâmetros, mas não produzem modelos com o mesmo desempenho
 preditivo.
+
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-FUN-06; coesão da T2, G-23): este parágrafo,
+% sem mudança de palavra, vem do fim da subseção, depois do Optimal Brain Damage, para logo depois
+% do parágrafo cuja afirmação ele sustenta ("não produzem modelos com o mesmo desempenho
+% preditivo"). A ordem passa a ser: pergunta, evidência de que a resposta importa, analogia,
+% definição, figura, precedente e remissão à Metodologia ("No momento que eu for falar de folha,
+% é folha", T2).
+% AJUSTE (04/12/2026) — revisão final (FUN-N15 e N13; D-18 (2), conferido em Michel2019 em
+% 04/12/2026; D-17). (i) "Há evidência consolidada" exagerava, com duas referências, e "essa
+% desigualdade" retomava uma ideia distante; a primeira frase passa a dizer o que as duas fontes
+% sustentam. (ii) Denil2013 mostram que os parâmetros são previsíveis entre si, o que indica
+% redundância, e não "redundância distribuída de forma desigual". (iii) Em Michel2019, "a large
+% percentage of attention heads can be removed at test time without significantly impacting
+% performance": "a maioria" passa a "grande parte"; sai "após o treinamento", que usava o termo
+% solto; sai a afirmação de que as cabeças indispensáveis não são previsíveis a partir dos
+% pesos, que o artigo não faz nem testa; e "algumas poucas são indispensáveis" passa ao que o
+% artigo mostra entre as camadas ("some layers can even be reduced to a single head"; "some
+% layers do require multiple attention heads"). Texto anterior: "Há evidência consolidada de
+% que essa desigualdade entre partes da rede existe e é substancial. [...] o que indica
+% redundância distribuída de forma desigual. Em \textit{Transformers} especificamente,
+% \citeonline{Michel2019} verificam que a maioria das cabeças de atenção pode ser removida após
+% o treinamento com perda pequena de desempenho, enquanto algumas poucas são indispensáveis ---
+% e que quais delas são indispensáveis não é previsível a partir de propriedades dos pesos.
+% [...]"
+Há evidências de que as redes neurais têm muitos parâmetros redundantes e de que, em modelos
+\textit{Transformer}, a tolerância à remoção varia entre as camadas. \citeonline{Denil2013}
+mostram que uma fração pequena dos parâmetros de uma rede é suficiente para predizer todos os
+demais. \citeonline{Michel2019} verificaram que grande parte das cabeças de atenção pode ser
+removida com perda pequena de desempenho e que algumas camadas podem ser reduzidas a uma única
+cabeça, enquanto outras exigem várias. Se a importância fosse aproximadamente uniforme, a
+distribuição da poda entre as camadas seria irrelevante e a poda uniforme seria ótima por
+construção; é precisamente porque não é uniforme que existe espaço para distribuir melhor a
+poda entre as camadas.
 
 A analogia é a de uma empresa que precisa cortar 30\,\% das despesas. O corte linear ---
 30\,\% em todos os setores --- é o mais simples de justificar e o que exige menos
@@ -775,7 +824,7 @@ comportamento do modelo, cara de obter, porém direta.
 % "alocação" passa a "esquema de poda" (termo do orientador, 07/11).
 A Figura~\ref{fig:alocacao_sensibilidade} ilustra, de forma esquemática, duas formas de
 atingir a mesma taxa de poda, de 30\%, nas camadas de uma rede. À esquerda, o esquema de
-poda uniforme ignora qualquer medida de importância; à direita, o esquema de poda com análise
+poda uniforme ignora qualquer medida de importância das camadas; à direita, o esquema de poda com análise
 de sensibilidade poupa as camadas mais sensíveis e compensa nas mais tolerantes à poda.
 Ambos removem a mesma fração dos parâmetros podáveis: a linha tracejada indica a taxa de poda do
 modelo, que, em camadas com o mesmo número de parâmetros podáveis, como as da figura,
@@ -787,6 +836,9 @@ corresponde à média das taxas por camada nos dois casos.
 % porque, para a mesma taxa de poda, a quantidade removida é a mesma. Texto anterior: "Ambos
 % removem a mesma fração total de parâmetros: [...] que é a média das taxas por camada nos dois
 % casos."
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-FUN-07; G-18): o esquema uniforme usa o critério de poda dentro de
+% cada matriz (|w| ou norma L1), como dizem os Resultados (RES-N20, D-38); o que ele ignora é a
+% diferença entre as camadas. Texto anterior: "ignora qualquer medida de importância".
 
 % AJUSTE: 26/10 — "robustas"/"robustez" passam a "tolerantes à poda"/"tolerância" (motivo
 % no comentário da definição, na Metodologia, Seção "O Problema: Quanto Podar em Cada
@@ -833,41 +885,26 @@ corresponde à média das taxas por camada nos dois casos.
 A ideia de medir importância por degradação não é nova. Ela remonta ao \textit{Optimal
 Brain Damage} de \citeonline{LeCun1990}, que estima, por aproximação de segunda ordem, o
 aumento de erro provocado pela remoção de cada peso, e ordena os parâmetros por essa
-estimativa em vez de por magnitude. A limitação do método é o custo: a aproximação exige
-informação de curvatura, cujo cálculo é proibitivo em redes com centenas de milhões de
-parâmetros. A sensibilidade por camada troca essa estimativa analítica pela medição direta e
+estimativa em vez de por magnitude. A limitação do método está nas aproximações que tornam a
+estimativa calculável. Uma delas supõe que o aumento de erro provocado pela remoção de vários
+parâmetros é a soma dos aumentos provocados pela remoção de cada um, e os próprios autores
+observam que a estimativa se afasta do valor medido quando a fração removida passa de cerca
+de 30\%. A sensibilidade por camada troca essa estimativa analítica pela medição direta e
 reduz a granularidade, do peso para a camada, o que torna o custo da medição proporcional ao
-número de camadas.
+número de camadas, e não ao número de pesos.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-FUN-01; G-01, conferido no texto integral de
+% LeCun1990): proibitiva é a matriz de curvatura completa ("enormous [...] very difficult to
+% compute"), que o método descarta; a aproximação diagonal que ele usa custa "of the same order
+% of complexity as computing the gradient". A limitação mostrada pelos autores é a da
+% aproximação: os efeitos das remoções são supostos aditivos ("the sum of the dE's caused by
+% deleting each parameter individually"), e a concordância com o valor medido vale "for up to
+% approximately 800 deleted parameters (approximately 30% of the parameters)". "e não ao número
+% de pesos" mantém a razão da granularidade. Texto anterior: "A limitação do método é o custo: a
+% aproximação exige informação de curvatura, cujo cálculo é proibitivo em redes com centenas de
+% milhões de parâmetros. [...] proporcional ao número de camadas."
 % AJUSTE: 20/11/2026 — "A alternativa adotada aqui [...] Com doze camadas, o perfil completo custa
 % doze avaliações do modelo, sem nenhum treinamento envolvido" passa a descrever o conceito, e
 % não o procedimento do trabalho, que está na Metodologia.
-
-% AJUSTE (04/12/2026) — revisão final (FUN-N15 e N13; D-18 (2), conferido em Michel2019 em
-% 04/12/2026; D-17). (i) "Há evidência consolidada" exagerava, com duas referências, e "essa
-% desigualdade" retomava uma ideia distante; a primeira frase passa a dizer o que as duas fontes
-% sustentam. (ii) Denil2013 mostram que os parâmetros são previsíveis entre si, o que indica
-% redundância, e não "redundância distribuída de forma desigual". (iii) Em Michel2019, "a large
-% percentage of attention heads can be removed at test time without significantly impacting
-% performance": "a maioria" passa a "grande parte"; sai "após o treinamento", que usava o termo
-% solto; sai a afirmação de que as cabeças indispensáveis não são previsíveis a partir dos
-% pesos, que o artigo não faz nem testa; e "algumas poucas são indispensáveis" passa ao que o
-% artigo mostra entre as camadas ("some layers can even be reduced to a single head"; "some
-% layers do require multiple attention heads"). Texto anterior: "Há evidência consolidada de
-% que essa desigualdade entre partes da rede existe e é substancial. [...] o que indica
-% redundância distribuída de forma desigual. Em \textit{Transformers} especificamente,
-% \citeonline{Michel2019} verificam que a maioria das cabeças de atenção pode ser removida após
-% o treinamento com perda pequena de desempenho, enquanto algumas poucas são indispensáveis ---
-% e que quais delas são indispensáveis não é previsível a partir de propriedades dos pesos.
-% [...]"
-Há evidências de que as redes neurais têm muitos parâmetros redundantes e de que, em modelos
-\textit{Transformer}, a tolerância à remoção varia entre as camadas. \citeonline{Denil2013}
-mostram que uma fração pequena dos parâmetros de uma rede é suficiente para predizer todos os
-demais. \citeonline{Michel2019} verificaram que grande parte das cabeças de atenção pode ser
-removida com perda pequena de desempenho e que algumas camadas podem ser reduzidas a uma única
-cabeça, enquanto outras exigem várias. Se a importância fosse aproximadamente uniforme, a
-distribuição da poda entre as camadas seria irrelevante e a poda uniforme seria ótima por
-construção; é precisamente porque não é uniforme que existe espaço para distribuir melhor a
-poda entre as camadas.
 
 % AJUSTE: 20/11/2026 — saem as duas ressalvas (a sensibilidade de uma camada por vez não
 % captura interações entre camadas; o perfil depende da estratégia de poda), que a Metodologia,

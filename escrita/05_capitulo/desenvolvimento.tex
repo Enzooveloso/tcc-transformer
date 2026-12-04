@@ -73,9 +73,12 @@ organiza-se segundo as quatro etapas metodológicas: definição do modelo base
 (Seção~\ref{sec:etapa1}), aplicação da poda sem otimização (Seção~\ref{sec:metodos_poda}),
 aplicação da poda com otimização (Seção~\ref{sec:estrategia_otimizada}) e aplicação do
 \textit{fine-tuning} de recuperação (Seção~\ref{sec:finetuning}). As seções finais abordam
-aspectos comuns a todas as fases, incluindo o \textit{framework} e as bibliotecas
+aspectos comuns a todas as etapas, incluindo o \textit{framework} e as bibliotecas
 utilizadas, a arquitetura do \textit{pipeline}, o ambiente computacional, a síntese das
 decisões de implementação e as limitações do estudo.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-07; G-07; T2): a frase acabou de listar as quatro etapas, e
+% "fase", no capítulo, é a fase 1 ou 2 da análise de sensibilidade. Texto anterior: "aspectos comuns
+% a todas as fases".
 
 % AJUSTE: 30/10 — a síntese das decisões (Tabela tab:decisoes_metodologicas) foi para
 % a Seção sec:sintese_decisoes, no fim do capítulo.
@@ -206,10 +209,17 @@ Restam três candidatos que atendem a todos os critérios: as variantes \textit{
 adotou-se o de menor número de parâmetros.
 A diferença entre eles é relevante para o custo do experimento: o \textit{medium} e o
 \textit{large} têm, respectivamente, cerca de 2,9 e 6,2 vezes mais parâmetros que o
-\textit{small}, e a campanha experimental registrou 195 execuções completas de avaliação ---
-20 da poda por magnitude, 60 da poda estruturada, 48 do perfil de sensibilidade nas duas
+\textit{small}, e as avaliações reportadas neste trabalho somam 155 execuções completas ---
+20 da poda por magnitude, 20 da poda estruturada, 48 do perfil de sensibilidade nas duas
 taxas-sonda, 60 do esquema de poda com análise de sensibilidade e 7 de \textit{fine-tuning}
-de recuperação. Uma época de \textit{fine-tuning} do GPT-2 \textit{small} sobre o conjunto de
+de recuperação.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-01; G-01): as 60 execuções da poda estruturada incluíam 40 com os
+% alvos isolados, apenas cabeças ou apenas neurônios (estruturada.csv), retirados do texto em 2227872;
+% o capítulo descreve 20 (quatro varreduras de dez taxas, Seção subsec:taxas), e a soma não fechava.
+% A contagem passa a ser a das avaliações reportadas. Texto anterior: "e a campanha experimental
+% registrou 195 execuções completas de avaliação --- 20 da poda por magnitude, 60 da poda
+% estruturada, [...]".
+Uma época de \textit{fine-tuning} do GPT-2 \textit{small} sobre o conjunto de
 pós-treinamento do WikiText-2 (2.428.416 \textit{tokens} na tokenização do GPT-2) levou cerca de 4,6 minutos no ambiente
 adotado, e os sete \textit{fine-tunings} da campanha somaram cerca de 31 minutos. Supondo
 custo proporcional ao número de parâmetros, coerente com a contagem de FLOPs do modelo
@@ -268,8 +278,8 @@ Tamanho do vocabulário & 50.257 \\
 Janela de contexto máxima & 1.024 \textit{tokens} \\
 Total de parâmetros & 124.439.808 \\
 Tamanho em memória & 474,70 MB \\
-FLOPs por entrada de 512 \textit{tokens} & 126,6 G \\
-Perplexity no WikiText-2 (teste) & 25,17 \\
+Número de FLOPs por entrada de 512 \textit{tokens} & 126,6 G \\
+\textit{Perplexity} no WikiText-2 (teste) & 25,17 \\
 \hline
 \end{tabular}
 \fonte{Elaboração própria.}
@@ -327,8 +337,13 @@ distribuído com uma única partição, de treino (8.013.769 documentos, 39,8 GB
 plataforma Hugging Face), nem a D4, por ser uma reprodução aberta do WebText, a base de dados
 de pré-treinamento do GPT-2 \cite{Gokaslan2019}. The Pile atende a D1, pois
 \citeonline{Gao2020} avaliam as quatro variantes do GPT-2 em seu conjunto de teste, e a D3,
-por dispor de partições oficiais; não atende a D4 porque inclui o OpenWebText2, construído
-pelo mesmo método do WebText \cite{Gao2020}. Em sentido oposto, os autores do GPT-2 removeram
+por dispor de partições oficiais; não atende a D4 porque inclui o OpenWebText2, construído,
+segundo esses autores, pelo mesmo método do WebText.
+% AJUSTE (04/12/2026) — revisão final (E-24; GER-01): Gao2020 era citado duas vezes seguidas,
+% sem outra obra entre as citações; a segunda passa a anáfora (ESTILO.md, seção 6). "Esses
+% autores", e não "os mesmos autores", para não repetir "mesmo" na frase. Texto anterior:
+% "construído pelo mesmo método do WebText [Gao2020]."
+Em sentido oposto, os autores do GPT-2 removeram
 do WebText os documentos da Wikipédia para evitar sobreposição com conjuntos de avaliação; a
 sobreposição de 8-gramas medida por eles entre o WebText, conjunto de pré-treinamento do GPT-2, e os conjuntos de teste é
 de 1,63\% no WikiText-2, 2,42\% no WikiText-103 e 0,88\% no Penn Treebank (Tabela 6 de
@@ -357,9 +372,12 @@ fragmentos, e a variante processada anularia essa capacidade e distorceria a
 \textit{perplexity} medida. Na implementação, a base de dados é um argumento de linha de
 comando, o que permite repetir o experimento com o WikiText-103 sem alterar o código.
 
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-04; ESTILO, seção 3; Manual da UFVJM): "perplexity" em itálico
+% nas seis ocorrências que estavam sem ele neste capítulo (tabela do modelo base, três frases da
+% 5.1.2, quadro de métricas e tabela de decisões), como no título da subseção e no resto do texto.
 \subsubsection{Pré-processamento e Tokenização}\label{subsec:preprocessamento}
 
-O pré-processamento foi intencionalmente mínimo, para que a perplexity medida refletisse a
+O pré-processamento foi intencionalmente mínimo, para que a \textit{perplexity} medida refletisse a
 base de dados e não decisões de limpeza. As linhas do conjunto foram unidas por quebra dupla,
 preservando a separação entre parágrafos tal como na base de dados original, e o texto resultante
 foi tokenizado como um fluxo contínuo único.
@@ -373,7 +391,7 @@ pré-treinados.
 \subsubsection{Divisão dos Dados}\label{subsec:divisao_dados}
 
 Adotou-se a divisão oficial da base de dados. O \textbf{conjunto de teste} foi utilizado em todas as
-medições de perplexity reportadas, tanto do modelo base quanto de todas as configurações
+medições de \textit{perplexity} reportadas, tanto do modelo base quanto de todas as configurações
 comprimidas, e também nas medições do perfil de sensibilidade. O
 \textbf{conjunto de pós-treinamento}, que corresponde à partição de treino, foi utilizado
 exclusivamente na etapa de
@@ -383,7 +401,7 @@ para acompanhar, opcionalmente, a evolução do pós-treinamento ao longo dos pa
 foi acionado nas execuções deste trabalho.
 
 Essa separação estrita importa: como as varreduras \textit{one-shot} não realizaram
-pós-treinamento algum, elas não tiveram contato com o conjunto de pós-treinamento, e a perplexity de
+pós-treinamento algum, elas não tiveram contato com o conjunto de pós-treinamento, e a \textit{perplexity} de
 teste é uma medida limpa da degradação causada pela poda. A ressalva cabe ao esquema de poda com
 análise de sensibilidade, cujas taxas por camada derivam de medições feitas nessa mesma
 partição.
@@ -455,7 +473,7 @@ que os demais.
 % grafo" passa a "contagem por camadas", em coerência com a nova descrição.
 % AJUSTE: 24/10 — "camada" passou a designar os 12 blocos (Seção do GPT-2); aqui o termo
 % designava as unidades de software percorridas pela ferramenta. Passa a "módulo".
-Os FLOPs foram contabilizados pela biblioteca \texttt{thop}, sobre uma entrada de 512
+O número de FLOPs foi obtido pela biblioteca \texttt{thop}, sobre uma entrada de 512
 \textit{tokens}. A ferramenta percorre os módulos do modelo e soma o custo de cada um,
 segundo uma regra associada ao tipo do módulo: em um módulo linear, duas operações, uma
 multiplicação e uma soma, por peso, para cada \textit{token} processado. No GPT-2, as
@@ -466,10 +484,16 @@ qualquer poda; por isso, aplicou-se a essas projeções a mesma regra dos módul
 multiplicações de matriz internas ao cálculo da atenção, que não pertencem a nenhum módulo,
 não foram contabilizadas em nenhuma configuração. Elas representam cerca de 7\% do custo do
 modelo base: são constantes na poda por magnitude e diminuem com a remoção de cabeças na poda
-estruturada, cuja redução de FLOPs reportada é, por isso, ligeiramente inferior à real. A
+estruturada, cuja redução do número de FLOPs reportada é, por isso, ligeiramente inferior à
+real. A
 implementação prevê ainda um estimador analítico de reserva, acionado apenas se a contagem
-por módulos falhar; todos os valores de FLOPs reportados neste trabalho provêm
-da contagem por módulos.
+por módulos falhar; todo número de FLOPs reportado neste trabalho provém da contagem por
+módulos.
+% AJUSTE (04/12/2026) — revisão final (E-24; RES-18; D-29): "FLOPs" como grandeza passa a "número de FLOPs",
+% como o orientador corrigiu nos Resultados ("número de FLOPS") e como as tabelas dos Resultados
+% já dizem; o mesmo na tabela do modelo base e no quadro de métricas. Texto anterior: "Os FLOPs
+% foram contabilizados pela biblioteca thop [...] cuja redução de FLOPs reportada [...] todos os
+% valores de FLOPs reportados neste trabalho provêm da contagem por módulos."
 
 O tempo de inferência foi medido sobre uma entrada de 512 \textit{tokens}, com o temporizador
 \texttt{perf\_counter} da linguagem Python e sincronização da GPU antes de cada leitura do
@@ -518,14 +542,14 @@ uma mede, a unidade em que é reportada e a ferramenta empregada na medição.
 \textbf{Métrica} & \textbf{O que mede} & \textbf{Unidade} & \textbf{Ferramenta} \\
 \hline
 \multicolumn{4}{l}{\textit{Desempenho preditivo}} \\
-Perplexity & Qualidade da modelagem da linguagem; quanto menor, melhor & --- & PyTorch \\
+\textit{Perplexity} & Qualidade da modelagem da linguagem; quanto menor, melhor & --- & PyTorch \\
 \addlinespace
 \multicolumn{4}{l}{\textit{Custo computacional}} \\
 Parâmetros totais & Parâmetros existentes na arquitetura & unidades & PyTorch \\
 Parâmetros não nulos & Parâmetros efetivamente diferentes de zero & unidades & PyTorch \\
 Esparsidade real & Fração de parâmetros podáveis eliminados & \% & PyTorch \\
 Tamanho em memória & Memória ocupada pelos parâmetros & MB & PyTorch \\
-FLOPs & Operações de ponto flutuante por inferência & FLOPs & \texttt{thop} \\
+Número de FLOPs & Operações de ponto flutuante por inferência & FLOPs & \texttt{thop} \\
 Tempo de inferência & Tempo médio de uma passagem direta & ms & \texttt{perf\_counter} \\
 \addlinespace
 \multicolumn{4}{l}{\textit{Consumo de energia}} \\
@@ -581,10 +605,12 @@ estratégias de poda de redes neurais profundas: duas estratégias anteriores ao
 \textit{Transformer}, a poda por magnitude e a poda estruturada por norma $L_1$, e quatro alternativas propostas para modelos
 \textit{Transformer}, o SparseGPT, o Wanda, a \textit{movement pruning} \cite{Sanh2020} e a
 poda de cabeças por gradiente. A Tabela~\ref{tab:candidatos_poda} resume a verificação de P1
-e P2, que se aplicam a cada estratégia; P3 refere-se ao conjunto e é tratado na conclusão. A
+e P2, que se aplicam a cada estratégia; P3 refere-se ao conjunto e é verificado ao final desta subseção. A
 tabela registra também o ano de publicação do artigo que propôs cada estratégia e o número
 de citações desse artigo na base Semantic Scholar, indicador complementar de
 representatividade que não integra os critérios.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-06; G-18; T2): "tratado na conclusão" podia ser lido como o
+% capítulo final; é o parágrafo que fecha a subseção. Texto anterior: "e é tratado na conclusão."
 
 \begin{table}[htb]
 \centering
@@ -1329,15 +1355,27 @@ respondeu a três perguntas.
 A primeira é qual dos dois esquemas de poda sem análise de sensibilidade, uniforme ou não uniforme,
 submeter ao pós-treinamento em cada estratégia. Escolheu-se, em cada uma, o de menor \textit{perplexity} nas
 taxas de poda em que a escolha faz diferença. Na poda por magnitude, foi o uniforme, que
-supera o não uniforme entre 30\% e 70\%. Fora dessa faixa, a escolha pouco importa: até 20\%, os
-dois quase não degradam o modelo, e a partir de 80\% ambos já o destroem.
-Na poda estruturada, foi o não uniforme, que supera o uniforme
-em todas as taxas, exceto 20\%.
+superou o não uniforme entre 30\% e 70\%. Fora dessa faixa, a escolha tem pouca consequência
+prática. Até 20\%, a \textit{perplexity} dos dois esquemas de poda ficou no máximo 2,1 pontos
+acima da do modelo base e, a partir de 80\%, ficou acima de 4.600, mais de 180 vezes a do modelo
+base.
+Na poda estruturada, foi o não uniforme, que superou o uniforme em todas as taxas, exceto 20\%.
+% AJUSTE (04/12/2026) — revisão final (E-24; seção 3 do ESTILO.md): "a escolha pouco importa: até 20%, os dois
+% quase não degradam o modelo, e a partir de 80% ambos já o destroem" era coloquial e figurado; os
+% números (magnitude.csv) dizem o mesmo: até 20%, no máximo +2,05 (27,22 contra 25,17); a 80% e a
+% 90%, no mínimo 4.612,69 (não uniforme a 90%), 183 vezes a do modelo base. "Supera" passa a
+% "superou", porque o Desenvolvimento descreve experimentos concluídos.
 
 A segunda é em qual estratégia submeter ao pós-treinamento também o esquema de poda com análise de sensibilidade.
 Escolheu-se apenas a poda estruturada, por ter sido a única a reduzir o tempo de inferência
-e o consumo de energia. Na poda por magnitude, os pesos são
-zerados, mas não removidos, e o custo não cai. Usou-se
+e o consumo de energia acima do limiar de detecção do protocolo. Na poda por magnitude, os
+pesos são zerados, mas não removidos, e o tamanho em memória e o número de FLOPs não diminuem.
+% AJUSTE (04/12/2026) — revisão final (E-24; RES-N14; RES-18): a afirmação de redução leva o limiar, com o
+% nome que a Metodologia usa (met:461), e "o custo não cai" passa às grandezas, como o orientador
+% pediu nos Resultados ("custo calculado": "Flops?"). Texto anterior: "por ter sido a única a
+% reduzir o tempo de inferência e o consumo de energia. Na poda por magnitude, os pesos são
+% zerados, mas não removidos, e o custo não cai."
+Usou-se
 o parâmetro de intensidade $\beta = 1$, o de melhor desempenho na poda estruturada.
 
 A terceira é em quais taxas de poda realizar o pós-treinamento. Na poda estruturada, escolheram-se 10\% e
@@ -1839,8 +1877,11 @@ O primeiro é que as varreduras \textit{one-shot} são \textbf{determinísticas}
 pós-treinamento, o modelo opera em modo de avaliação, o conjunto de teste é fixo e os critérios
 de poda são ordenações determinísticas sobre pesos fixos. Verificou-se que execuções
 independentes, em sessões distintas, reproduzem a \textit{perplexity} em todos os dígitos
-registrados: as sete configurações do \textit{fine-tuning}, podadas novamente em outra
+registrados: as seis configurações podadas do \textit{fine-tuning}, refeitas em outra
 sessão, partiram exatamente dos valores das varreduras \textit{one-shot}.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-05; G-01): uma das sete configurações do fine-tuning é o modelo
+% base, que não é podado. Texto anterior: "as sete configurações do fine-tuning, podadas novamente
+% em outra sessão, [...]".
 Repetições com sementes diferentes, nessas etapas,
 produziriam resultados idênticos e não acrescentariam informação. A semente só influencia
 o resultado no \textit{fine-tuning}, a única etapa estocástica do trabalho.
@@ -1911,24 +1952,36 @@ Regime de poda
 & Isola o efeito da poda do efeito do pós-treinamento; o \textit{fine-tuning} entra depois,
   como etapa separada e mensurável. \\
 
-Estratégia otimizada
+Poda com otimização
 & Taxas dinâmicas, poda durante ou antes do pré-treinamento, destilação de conhecimento, quantização
 % AJUSTE (04/12/2026) — revisão final (FUN-N18; D-17): com a retirada do 2.6.4, pedida pelo orientador,
 % "variação do momento da poda" ficou sem antecedente e passa a dizer as alternativas que o 2.6.4
 % apresentava, a poda durante ou antes do pré-treinamento.
-& \textbf{Sensibilidade por camada}
+& \textbf{Análise de sensibilidade por camada}
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-02; G-07; INT-12, D-40): as estratégias são as mesmas nas Etapas 2
+% e 3, e a Etapa 3 acrescenta a análise de sensibilidade (Seção sec:estrategia_otimizada, "Poda com
+% Otimização"); mesma correção da MET-03. Texto anterior: "Estratégia otimizada" e "Sensibilidade por
+% camada".
 % AJUSTE: 11/11 — a justificativa citava os critérios O1 a O3, comentados na Metodologia
 % desde 14/10. Passa a dizer o que eles diziam: o que a técnica altera e por que as
 % alternativas ficam fora. Texto anterior: "Única que atende a O1--O3 (Seção
 % sec:metodologia_poda_com): altera apenas a distribuição da poda entre as camadas, objeto da
 % hipótese do trabalho."
 & Altera apenas a distribuição da poda entre as camadas, objeto da hipótese do trabalho;
-  as alternativas exigem pós-treinamento durante a poda,
+  as alternativas exigem pré-treinar o modelo novamente ou pós-treiná-lo durante a poda,
   um segundo modelo ou outra forma de compressão. \\
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-03; G-01, G-20): com a troca de "treinamento" por "pós-treinamento"
+% e a de "variação do momento da poda" por "poda durante ou antes do pré-treinamento" (D-17), a
+% justificativa deixou de cobrir as alternativas: podar durante ou antes do pré-treinamento exige
+% pré-treinar o modelo de novo. Texto anterior: "as alternativas exigem pós-treinamento durante a
+% poda, um segundo modelo ou outra forma de compressão."
 
 Métrica principal
-& \textit{Accuracy} em tarefas descendentes
-& \textbf{Perplexity}
+& Acurácia em tarefas específicas
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-08; G-07, G-02; T2): o texto usa "acurácia", e "tarefas
+% descendentes" (decalque de downstream tasks) não aparece em outro lugar; a justificativa da linha
+% diz "tarefa específica". Texto anterior: "\textit{Accuracy} em tarefas descendentes".
+& \textbf{\textit{Perplexity}}
 & Métrica intrínseca padrão para modelos de linguagem, mensurável sem
   \textit{fine-tuning} em tarefa específica. \\
 

@@ -86,8 +86,14 @@ modernas, que é executar milhares de operações ao mesmo tempo.
 % supermercado com vinte caixas abertos, mas com uma regra que obrigue os clientes a passar
 % por um de cada vez: os outros dezenove ficam ociosos, e a fila anda no ritmo de um só.
 
-Foi para atacar essas duas limitações simultaneamente que se desenvolveu o mecanismo de
-atenção.
+Foi para atacar essas duas limitações que surgiram, em dois passos, o mecanismo de atenção e a
+arquitetura \textit{Transformer}, apresentados a seguir.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-FUN-03; G-01 e G-18): a atenção de
+% Bahdanau2015, apresentada logo adiante, funciona sobre uma RNN, que continua sequencial; quem
+% resolve as duas limitações "de uma só vez" é o Transformer, ao dispensar a recorrência, como diz
+% a subseção seguinte. A frase dava ao mecanismo de atenção a solução das duas. Texto anterior:
+% "Foi para atacar essas duas limitações simultaneamente que se desenvolveu o mecanismo de
+% atenção."
 
 % SUGESTÃO DE FIGURA: diagrama mostrando uma RNN processando a frase de exemplo,
 % com setas indicando o fluxo do estado oculto e destacando a "distância" entre
@@ -400,15 +406,32 @@ conhecimento sobre a língua, sobre conceitos e sobre o mundo.
 
 Os LLMs diferem dos modelos de aprendizado de máquina em geral em três aspectos. O primeiro é a
 escala. Os LLMs reúnem de menos de um bilhão a vários trilhões de parâmetros
-\cite{Jurafsky2025}, como os 175 bilhões do GPT-3 \cite{Brown2020}. O segundo é a forma de
+\cite{Jurafsky2025}, como os 175 bilhões do GPT-3. O segundo é a forma de
 treinamento. A forma mais comum de aprendizado de máquina é o aprendizado supervisionado, em que
 o modelo aprende a partir de exemplos rotulados para uma tarefa específica \cite{LeCun2015}. Os
 LLMs, por sua vez, dispensam rótulos atribuídos manualmente, pois são pré-treinados por
 aprendizagem autossupervisionada, em que o próprio texto fornece o \textit{token} a ser
-previsto. O terceiro é a generalidade. Os sistemas de aprendizado de máquina convencionais
+previsto. O terceiro é a generalidade. Os modelos de aprendizado de máquina em geral
 funcionam como especialistas na tarefa para a qual foram treinados \cite{Radford2019},
 enquanto um mesmo LLM pré-treinado pode realizar diversas tarefas, como tradução, resposta a
-perguntas e resumo de textos, sem pós-treinamento específico para cada uma \cite{Brown2020}.
+perguntas e aritmética com números de três dígitos, sem pós-treinamento específico para cada
+uma \cite{Brown2020}.
+% AJUSTE (04/12/2026) — revisão final (E-24; GER-01; G-01; G-06): (i) Brown2020 era citado duas vezes no
+% parágrafo, com LeCun2015 e Radford2019 entre as citações, o que impede a anáfora (ESTILO.md,
+% seção 6). Sai a citação dos 175 bilhões do GPT-3, dado já citado na primeira menção, na
+% Introdução (intro:436-437), e fica a da generalidade, que sustenta o argumento do parágrafo.
+% (ii) Conferido no texto integral de Brown2020 (arXiv 2005.14165v4): o artigo não avalia
+% sumarização; a palavra só aparece nos trabalhos relacionados, atribuindo o uso a [RWC+19], isto
+% é, Radford2019. O resumo do artigo diz: "GPT-3 achieves strong performance on many NLP
+% datasets, including translation, question-answering, and cloze tasks, as well as [...] performing
+% 3-digit arithmetic", e "GPT-3 is applied without any gradient updates or fine-tuning". "Resumo
+% de textos" passa a "aritmética com números de três dígitos". (iii) "Os sistemas de aprendizado de
+% máquina convencionais" passa a "Os modelos de aprendizado de máquina em geral", o termo com que o
+% parágrafo abre (FUN-01), em vez de uma categoria sem definição ("convencionais", como os
+% "tradicionais" da INT-10). Texto anterior: "[...] como os 175 bilhões do GPT-3 [Brown2020]. [...]
+% Os sistemas de aprendizado de máquina convencionais funcionam como especialistas [...], enquanto
+% um mesmo LLM pré-treinado pode realizar diversas tarefas, como tradução, resposta a perguntas e
+% resumo de textos, sem pós-treinamento específico para cada uma [Brown2020]."
 
 % AJUSTE: 09/11 — revisão do orientador (07/11, no Desenvolvimento): "Parece estranho
 % apresentar uma definição de um termo que já foi muito usado anteriormente (camada)." A

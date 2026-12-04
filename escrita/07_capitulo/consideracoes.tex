@@ -30,142 +30,250 @@
 % resenha de Han2015 nem à Fundamentação. Ficam a abertura do capítulo e a frase das
 % Limitações que diz onde cada grupo de limitações foi detalhado, agora por nome do capítulo.
 
+% AJUSTE (04/12/2026) — revisão final (E-20): as perguntas (A) e (B) saíram da Introdução (passo 1),
+% e as conclusões passam a se referir aos objetivos específicos. Os trabalhos futuros decorrem das
+% limitações e também das alternativas metodológicas não adotadas (RES-N22). Texto anterior: "[...]
+% e apresenta as conclusões obtidas para as perguntas (A) e (B). [...] indica os trabalhos futuros
+% que decorrem dessas limitações."
 Este capítulo apresenta as considerações finais do trabalho. A Seção~\ref{sec:conclusoes}
-retoma o objetivo geral e apresenta as conclusões obtidas para as perguntas (A) e (B). A
+retoma o objetivo geral e apresenta as conclusões referentes aos objetivos específicos. A
 Seção~\ref{sec:consideracoes_limitacoes} apresenta as limitações que delimitam essas
 conclusões. Por fim, a Seção~\ref{sec:trabalhos_futuros} indica os trabalhos futuros que
-decorrem dessas limitações.
+decorrem dessas limitações e das alternativas metodológicas não adotadas.
 
 \section{Conclusões}\label{sec:conclusoes}
 
-Esta seção apresenta as conclusões do trabalho em relação ao problema de pesquisa e ao
-objetivo geral.
+% AJUSTE (04/12/2026) — revisão final (E-20; D-35; D-37; D-38; seção 7.2.3): a 7.1 é reescrita na forma que
+% o orientador descreveu na reunião de 03/12 (CON-03): o que foi feito, a resposta a cada objetivo em
+% termos amplos, as ressalvas resumidas e uma frase final que responde ao objetivo geral, sem os
+% números já apresentados nos Resultados (CON-01, CON-02: "deixando as discussões específicas
+% restritas à seção de resultados"). Os números ficam nos fechos das Seções do Capítulo 6, que
+% passaram a ser a referência destas conclusões, porque a Síntese dos Resultados saiu (E-19). Em
+% particular: sai a abertura da seção, que repetia a do capítulo (RES-N17); o objetivo geral é o do
+% passo 1, nas palavras da Introdução; "esquemas de poda convencionais" passa a "clássicos"; a
+% ligação com Han2015 foi para o fecho da Seção sec:res_poda_sem (D-41); "a medição durante a
+% execução foi necessária para distinguir as duas estratégias" é corrigida, porque o número de
+% FLOPs, calculado, já as distingue (RES-N21); "o tamanho em memória e os FLOPs" passa a "número de
+% FLOPs" (D-29); a resposta a d) diz a vantagem da poda estruturada de 10% a 40% e trata 50% como
+% marginal (conferência do E-15); as afirmações de redução levam o limiar de detecção (RES-N14);
+% "valor equivalente dentro da variação de medição" sai com os números; "ela é indicada quando o
+% pós-treinamento é indisponível ou limitado" sai, porque vai além do que a Seção sec:res_finetune
+% sustenta (RES-N15); e a frase final deixa de dizer que a energia cai "em proporção próxima à dos
+% parâmetros removidos", o que só vale de 50% a 90% e em relação aos FLOPs (RES-N16). O comentário
+% de 14/11/2026 no início do arquivo, que manda reconferir os números contra a Síntese, vale agora
+% para os fechos das Seções do Capítulo 6.
+O objetivo geral deste trabalho foi estudar a poda como forma de reduzir o consumo de energia na
+inferência de um modelo de linguagem baseado na arquitetura \textit{Transformer}, com a menor
+perda de desempenho preditivo. Para isso, o GPT-2 \textit{small} e a base de dados WikiText-2
+foram selecionados a partir de critérios definidos antes da seleção, e o modelo base foi medido
+quanto ao desempenho preditivo, ao custo computacional e ao consumo de energia, em uma GPU NVIDIA
+Tesla T4, o que atendeu ao objetivo a). Em seguida, a poda por magnitude e a poda estruturada de
+cabeças de atenção e de neurônios do MLP foram aplicadas ao modelo base, em taxas de poda de 10\%
+a 90\%, com os esquemas de poda clássicos, o uniforme e o não uniforme, e com o esquema de poda
+com análise de sensibilidade, cujas taxas de poda por camada foram calculadas, para cada
+estratégia, a partir do perfil de sensibilidade por camada, o que atendeu ao objetivo c). Por fim,
+parte dos modelos podados foi submetida a um \textit{fine-tuning} de recuperação.
 
-% AJUSTE: 20/11/2026 — o objetivo geral mudou na Introdução (revisão do orientador): passou a
-% falar de um modelo baseado na arquitetura Transformer e de esquemas de poda alternativos aos
-% tradicionais, sem nomear o GPT-2 nem a análise de sensibilidade. A primeira frase retoma a
-% nova redação; a seguinte continua concreta, e entra uma frase que liga as categorias da
-% Introdução aos esquemas avaliados (com análise de sensibilidade; uniforme e não uniforme),
-% nomes usados nas respostas abaixo. Texto anterior da primeira frase: "O objetivo geral
-% consistiu em avaliar a poda do modelo de linguagem GPT-2 como estratégia de redução do
-% consumo de energia na inferência e em verificar se um esquema de poda definido por uma
-% análise de sensibilidade por camada reduz a perda de desempenho preditivo decorrente dessa
-% poda."
-% AJUSTE (25/11/2026) — o objetivo geral foi reescrito na Introdução (revisão do orientador):
-% passou a "desenvolver, avaliar e comparar" as estratégias e a nomear o esquema de poda com
-% análise de sensibilidade, e "esquemas de poda tradicionais" virou "esquemas de poda
-% convencionais". A primeira frase retoma a nova redação; a frase que dizia como os esquemas
-% alternativos foram definidos fica redundante e passa a dizer só a comparação. Texto
-% anterior: "O objetivo geral consistiu em avaliar a poda de um modelo de linguagem baseado
-% na arquitetura \textit{Transformer} como estratégia de redução do consumo de energia na
-% inferência e em verificar se esquemas de poda alternativos aos tradicionais reduzem a perda
-% de desempenho preditivo decorrente dessa poda. [...] Os esquemas de poda alternativos foram
-% definidos por uma análise de sensibilidade por camada e comparados aos esquemas de poda
-% tradicionais, o uniforme e o não uniforme."
-% AJUSTE (28/11/2026) — o objetivo geral foi reescrito na Introdução (reunião do Enzo com o
-% orientador): passou a "verificar em que medida a poda reduz [...] e se um esquema de poda
-% [...]", com o trabalho técnico como meio. A primeira frase retoma a nova redação; a frase
-% seguinte, que já começava por "Para isso", fica como estava. Texto anterior: "O objetivo geral
-% consistiu em desenvolver, avaliar e comparar estratégias de poda não estruturada e estruturada
-% aplicadas a um modelo de linguagem baseado na arquitetura \textit{Transformer}, a fim de
-% identificar em que medida elas reduzem o consumo de energia na inferência, e em verificar se
-% um esquema de poda definido a partir da análise de sensibilidade por camada reduz a perda de
-% desempenho preditivo decorrente dessa poda."
-O objetivo geral consistiu em verificar em que medida a poda reduz o consumo de energia na
-inferência de um modelo de linguagem baseado na arquitetura \textit{Transformer} e se um
-esquema de poda definido a partir da análise de sensibilidade por camada reduz a perda de
-desempenho preditivo decorrente dessa poda. Para isso, a poda por
-magnitude e a poda estruturada de cabeças de atenção e de neurônios do MLP foram aplicadas ao
-GPT-2 \textit{small}, em taxas de poda de 10\% a 90\%. O esquema de poda com análise de
-sensibilidade foi comparado aos esquemas de poda convencionais, o uniforme e o não uniforme.
-Os modelos
-podados foram avaliados na base de dados WikiText-2, em uma GPU NVIDIA Tesla T4, quanto ao
-desempenho preditivo, ao custo computacional e ao consumo de energia. O problema de pesquisa
-foi desdobrado nas perguntas (A) e (B), cujas respostas são apresentadas a seguir.
-% AJUSTE: 20/11/2026 — as perguntas (A) e (B) foram para a Introdução. Sai "formuladas no
-% Capítulo~\ref{chap:metodologia}": a abertura desta seção já remete ao capitulo1, onde agora
-% estão o problema de pesquisa e as duas perguntas.
+Quanto ao objetivo b), verificar em que medida a redução do número de parâmetros se converte em
+redução do tempo de inferência e do consumo de energia, conclui-se que essa conversão dependeu
+da granularidade da poda. No ambiente avaliado, ela ocorreu acima do limiar de detecção do
+protocolo apenas quando a poda removeu estruturas inteiras da arquitetura. A poda por magnitude,
+que zera pesos sem alterar as dimensões das matrizes, não reduziu o tempo de inferência nem o
+consumo de energia além desse limiar, em uma GPU sem suporte a operações esparsas. A poda
+estruturada, com a mesma redução do número de parâmetros, reduziu o tempo de inferência e o
+consumo de energia, este último, a partir da taxa de poda de 50\%, em proporção próxima à redução
+do número de FLOPs. Portanto, o número de parâmetros não distinguiu as duas estratégias quanto ao
+consumo de energia. O número de FLOPs, calculado a partir da arquitetura, distinguiu-as, e a
+medição durante a execução mostrou em que proporção a sua redução se converteu em redução de
+tempo e de energia.
 
-Quanto à pergunta (A), conclui-se que a conversão da redução de parâmetros em redução de tempo
-de inferência e de consumo de energia dependeu da granularidade da poda. No ambiente avaliado,
-essa conversão só ocorreu quando a poda removeu estruturas inteiras da arquitetura. A poda por
-magnitude reduziu em 61\% os parâmetros não nulos, mas o tamanho em memória e os FLOPs
-permaneceram inalterados. Além disso, as reduções de energia medidas, de 1,7\% a 9,0\%, ficaram
-abaixo do limiar de detecção do protocolo, de cerca de 10\%. A poda estruturada, por sua vez,
-converteu a mesma redução de 61\% dos parâmetros em reduções de 59\% na energia e de 56\% no
-tempo de inferência. Portanto, o número de parâmetros não nulos não
-indicou o consumo de energia, e a medição durante a execução foi necessária para distinguir as
-duas estratégias. Esse resultado é coerente com \citeonline{Han2015}, que direcionam a poda por
-magnitude a \textit{hardware} especializado em redes esparsas.
+Quanto ao objetivo d), verificar se, para uma mesma estratégia de poda e uma mesma taxa de poda,
+a poda com análise de sensibilidade reduz a perda de desempenho preditivo em relação à poda
+clássica, conclui-se que, sem pós-treinamento, a resposta é afirmativa nas duas estratégias, sem
+diferença de tempo de inferência ou de consumo de energia acima do limiar de detecção. O perfil
+de sensibilidade mostrou que as camadas do modelo diferem em mais de uma ordem de grandeza quanto
+à degradação causada por sua poda, informação que os esquemas de poda clássicos não utilizam e
+que o esquema de poda com análise de sensibilidade incorpora. Na poda estruturada, única
+estratégia que reduziu o consumo de energia acima do limiar de detecção, a perda foi menor em
+todas as taxas de poda de 10\% a 40\%, e a diferença foi marginal a 50\%. Na poda por magnitude,
+considerando-se as duas intensidades avaliadas, a perda foi menor na maioria das taxas de poda.
 
-% AJUSTE (25/11/2026) — a pergunta (B) mudou na Introdução (revisão do orientador): "melhora o
-% compromisso entre compressão e qualidade" passou a "reduz a perda de desempenho preditivo
-% para uma mesma taxa de poda". A resposta acompanha a pergunta, e a frase seguinte, que dizia
-% isso com outras palavras, sai. Texto anterior: "[...] melhorou o compromisso entre compressão
-% e qualidade em relação aos esquemas de poda uniforme e não uniforme, sem retreinamento e em
-% taxas de poda de até 50\%. Para uma mesma taxa de poda, a perda de desempenho preditivo foi
-% menor."
-Quanto à pergunta (B), conclui-se que o esquema de poda com análise de sensibilidade reduziu a
-perda de desempenho preditivo em relação aos esquemas de poda uniforme e não uniforme, para
-uma mesma taxa de poda, sem pós-treinamento e em taxas de poda de até 50\%. O perfil de sensibilidade mostrou que as camadas
-diferem quanto à degradação causada por sua poda. A camada 0, a mais sensível nas duas
-estratégias, degradou o modelo 11,3 vezes mais que a camada mais tolerante na poda por
-magnitude e 42,9 vezes mais na poda estruturada. Na poda
-estruturada, a utilização dessa informação resultou na menor \textit{perplexity} em todas as
-taxas de poda de 10\% a 50\%. Na média geométrica dessa faixa, a \textit{perplexity} foi 2,5
-vezes menor que a do esquema de poda não uniforme. Na poda
-por magnitude, o esquema de poda com análise de sensibilidade obteve a menor
-\textit{perplexity} em sete das nove taxas de poda, consideradas as duas intensidades avaliadas.
-Como os esquemas de poda diferem apenas na distribuição da
-poda entre as camadas, essa redução da perda não teve custo adicional de energia na inferência.
+Essas conclusões têm quatro ressalvas. A primeira é a faixa de taxas de poda: a partir de 60\%, à
+medida que as camadas atingem o teto da taxa de poda por camada, o esquema de poda com análise de
+sensibilidade deixa de diferenciá-las, e a perda de desempenho preditivo de todas as configurações
+foi tão grande que a comparação deixou de ter consequência prática. A segunda é a estratégia de
+poda: o perfil de sensibilidade e a intensidade adequada diferiram entre as duas estratégias, de
+modo que precisam ser determinados para cada uma. A terceira é o pós-treinamento. Quanto ao
+objetivo e), avaliar o efeito do \textit{fine-tuning} de recuperação sobre o desempenho preditivo
+de modelos podados selecionados a partir dos resultados obtidos sem pós-treinamento, uma época
+de \textit{fine-tuning} reduziu a perda de desempenho preditivo de todas as configurações
+avaliadas, mas reduziu também a vantagem da análise de sensibilidade, que desapareceu a 10\% e
+diminuiu a 30\%. Com uma única época, não é possível afirmar se essa vantagem se mantém com mais
+pós-treinamento.
+A quarta decorre do objetivo f), analisar conjuntamente o desempenho preditivo e o consumo de
+energia de todos os modelos podados, com e sem \textit{fine-tuning}: nenhuma configuração de poda
+estruturada reduziu o consumo de energia sem perda de desempenho preditivo, com ou sem
+pós-treinamento, e nenhuma varredura nem configuração pós-treinada superou o modelo base em
+eficiência relativa. A análise de sensibilidade, portanto, reduziu a perda de desempenho preditivo
+da poda estruturada, mas não a eliminou.
+% AJUSTE (04/12/2026) — revisão final (E-24; leitura de conferência): "nenhuma configuração superou o modelo
+% base em eficiência relativa" dizia mais que a Seção sec:res_tradeoff, cujo fecho e cuja tabela
+% tratam das varreduras (médias de 10% a 50%) e das configurações pós-treinadas. Configurações
+% isoladas da poda por magnitude a 10% têm eta entre 1,007 e 1,029, por reduções de energia de 1,6%
+% a 2,4%, abaixo do limiar, efeito que a Metodologia prevê para o indicador (met:461). A frase passa
+% ao escopo do fecho da 6.5. Texto anterior: "e nenhuma configuração superou o modelo base em
+% eficiência relativa."
 
-Três condições delimitam a conclusão sobre a pergunta (B). A primeira é a faixa de taxas de
-poda. A partir de 60\%, um número crescente de camadas atinge o teto de 95\% da taxa de poda
-por camada, e o esquema de poda deixa de diferenciá-las. A
-segunda é a dependência em relação à estratégia de poda. Os perfis das duas estratégias
-apresentaram correlação de postos de Spearman de 0,50.
-Além disso, o valor mais adequado do parâmetro de intensidade $\beta$ foi 1,0 na poda
-estruturada e 0,5 na poda por magnitude, entre 20\% e 50\%.
-Portanto, o perfil e a intensidade devem ser determinados para cada estratégia. A terceira é o
-pós-treinamento, tratado a seguir.
-
-O pós-treinamento é a condição que mais restringe a contribuição central do trabalho. Na poda
-estruturada, após uma época de \textit{fine-tuning} de recuperação, a vantagem do esquema de
-poda com análise de sensibilidade diminuiu de 3,33 para 1,87 vezes à taxa de poda de 30\%. À
-taxa de 10\%, a vantagem desapareceu. Nessa taxa, a \textit{perplexity} foi de 25,96, contra
-25,33 do esquema de poda não uniforme. Uma interpretação
-compatível com esses resultados é que o esquema de poda com análise de sensibilidade reduz a
-degradação imediata causada pela poda, e o pós-treinamento recupera parte dessa mesma degradação.
-Portanto, a análise de sensibilidade não substitui o pós-treinamento. Com os resultados obtidos,
-ela é indicada quando o pós-treinamento é indisponível ou limitado. Após uma época de
-pós-treinamento, manteve vantagem à taxa de 30\%, mas não à de 10\%. Não é possível afirmar se
-essa vantagem se mantém com mais pós-treinamento, pois foram avaliadas apenas uma época, duas
-taxas de poda e uma semente.
-
-Os indicadores combinados delimitam o alcance prático desses resultados. O trabalho não
-identificou uma configuração de poda estruturada que reduza o consumo de energia sem perda de
-desempenho preditivo. Sem pós-treinamento, a menor \textit{perplexity} da poda estruturada foi de
-124,29, quase cinco vezes a do modelo base. Após uma época de pós-treinamento, a poda estruturada
-a 30\%, com esquema de poda não uniforme, reduziu a energia em 19,1\%, com \textit{perplexity}
-de 104,78. Na mesma taxa, o esquema de poda com análise de sensibilidade reduziu a energia em
-17,7\%, valor equivalente dentro da variação de medição, com \textit{perplexity} de 56,08. Nos
-dois casos, a \textit{perplexity} permaneceu acima dos 18,68 do modelo base pós-treinado. Além
-disso, a eficiência relativa $\eta$ ficou abaixo de 1 em todas as varreduras e em todas as
-configurações pós-treinadas. Portanto, a análise de sensibilidade
-reduziu a perda de desempenho preditivo da poda estruturada, mas não a eliminou.
-
-Em relação ao objetivo geral, conclui-se que a poda estruturada reduz o consumo de energia do
-GPT-2 \textit{small} na inferência em proporção próxima à dos parâmetros removidos. Essa
-redução é acompanhada de perda de desempenho preditivo, que a análise de sensibilidade reduz e
-que uma época de pós-treinamento recupera apenas em parte. Esses resultados sustentam as
-contribuições deste trabalho: a regra que define as taxas de
-poda por camada, o perfil de sensibilidade do GPT-2 \textit{small} para as duas estratégias de
-poda, a medição do consumo de energia das duas estratégias sob o mesmo protocolo e a
+Em relação ao objetivo geral, conclui-se que, no modelo e no ambiente avaliados, a poda reduz o
+consumo de energia na inferência acima do limiar de detecção quando remove estruturas inteiras da
+arquitetura, e não quando apenas zera pesos, e que essa redução vem acompanhada de perda de
+desempenho preditivo.
+% AJUSTE (04/12/2026) — revisão final (E-24; seção 5.1 do ESTILO.md; RES-N14): a resposta ao objetivo geral é
+% uma afirmação de redução e não levava o limiar, que a regra exige também nas Considerações e que a
+% conclusão do Resumo já traz; entra também o ambiente, de que depende a parte "e não quando apenas
+% zera pesos" (GPU sem suporte a operações esparsas; segundo parágrafo desta seção e primeira
+% limitação). Texto anterior: "conclui-se que a poda reduz o consumo de energia na inferência do
+% modelo avaliado quando remove estruturas inteiras da arquitetura, e não quando apenas zera pesos,
+% e que essa redução vem acompanhada de perda de desempenho preditivo."
+A análise de sensibilidade
+por camada mostrou-se um meio de reduzir essa perda sem diferença de consumo de energia acima do
+limiar de detecção, em condições delimitadas pela taxa de poda, pela estratégia de poda e pelo
+pós-treinamento. Esses resultados sustentam as contribuições deste trabalho: a regra que define as
+taxas de poda por camada, o perfil de sensibilidade do GPT-2 \textit{small} para as duas
+estratégias de poda, a medição do consumo de energia das duas estratégias sob o mesmo protocolo e a
 delimitação da utilidade da análise de sensibilidade em função do pós-treinamento.
+% Texto anterior da seção, inteiro, com os seus comentários:
+% Esta seção apresenta as conclusões do trabalho em relação ao problema de pesquisa e ao
+% objetivo geral.
+%
+% % AJUSTE: 20/11/2026 — o objetivo geral mudou na Introdução (revisão do orientador): passou a
+% % falar de um modelo baseado na arquitetura Transformer e de esquemas de poda alternativos aos
+% % tradicionais, sem nomear o GPT-2 nem a análise de sensibilidade. A primeira frase retoma a
+% % nova redação; a seguinte continua concreta, e entra uma frase que liga as categorias da
+% % Introdução aos esquemas avaliados (com análise de sensibilidade; uniforme e não uniforme),
+% % nomes usados nas respostas abaixo. Texto anterior da primeira frase: "O objetivo geral
+% % consistiu em avaliar a poda do modelo de linguagem GPT-2 como estratégia de redução do
+% % consumo de energia na inferência e em verificar se um esquema de poda definido por uma
+% % análise de sensibilidade por camada reduz a perda de desempenho preditivo decorrente dessa
+% % poda."
+% % AJUSTE (25/11/2026) — o objetivo geral foi reescrito na Introdução (revisão do orientador):
+% % passou a "desenvolver, avaliar e comparar" as estratégias e a nomear o esquema de poda com
+% % análise de sensibilidade, e "esquemas de poda tradicionais" virou "esquemas de poda
+% % convencionais". A primeira frase retoma a nova redação; a frase que dizia como os esquemas
+% % alternativos foram definidos fica redundante e passa a dizer só a comparação. Texto
+% % anterior: "O objetivo geral consistiu em avaliar a poda de um modelo de linguagem baseado
+% % na arquitetura \textit{Transformer} como estratégia de redução do consumo de energia na
+% % inferência e em verificar se esquemas de poda alternativos aos tradicionais reduzem a perda
+% % de desempenho preditivo decorrente dessa poda. [...] Os esquemas de poda alternativos foram
+% % definidos por uma análise de sensibilidade por camada e comparados aos esquemas de poda
+% % tradicionais, o uniforme e o não uniforme."
+% % AJUSTE (28/11/2026) — o objetivo geral foi reescrito na Introdução (reunião do Enzo com o
+% % orientador): passou a "verificar em que medida a poda reduz [...] e se um esquema de poda
+% % [...]", com o trabalho técnico como meio. A primeira frase retoma a nova redação; a frase
+% % seguinte, que já começava por "Para isso", fica como estava. Texto anterior: "O objetivo geral
+% % consistiu em desenvolver, avaliar e comparar estratégias de poda não estruturada e estruturada
+% % aplicadas a um modelo de linguagem baseado na arquitetura \textit{Transformer}, a fim de
+% % identificar em que medida elas reduzem o consumo de energia na inferência, e em verificar se
+% % um esquema de poda definido a partir da análise de sensibilidade por camada reduz a perda de
+% % desempenho preditivo decorrente dessa poda."
+% O objetivo geral consistiu em verificar em que medida a poda reduz o consumo de energia na
+% inferência de um modelo de linguagem baseado na arquitetura \textit{Transformer} e se um
+% esquema de poda definido a partir da análise de sensibilidade por camada reduz a perda de
+% desempenho preditivo decorrente dessa poda. Para isso, a poda por
+% magnitude e a poda estruturada de cabeças de atenção e de neurônios do MLP foram aplicadas ao
+% GPT-2 \textit{small}, em taxas de poda de 10\% a 90\%. O esquema de poda com análise de
+% sensibilidade foi comparado aos esquemas de poda convencionais, o uniforme e o não uniforme.
+% Os modelos
+% podados foram avaliados na base de dados WikiText-2, em uma GPU NVIDIA Tesla T4, quanto ao
+% desempenho preditivo, ao custo computacional e ao consumo de energia. O problema de pesquisa
+% foi desdobrado nas perguntas (A) e (B), cujas respostas são apresentadas a seguir.
+% % AJUSTE: 20/11/2026 — as perguntas (A) e (B) foram para a Introdução. Sai "formuladas no
+% % Capítulo~\ref{chap:metodologia}": a abertura desta seção já remete ao capitulo1, onde agora
+% % estão o problema de pesquisa e as duas perguntas.
+%
+% Quanto à pergunta (A), conclui-se que a conversão da redução de parâmetros em redução de tempo
+% de inferência e de consumo de energia dependeu da granularidade da poda. No ambiente avaliado,
+% essa conversão só ocorreu quando a poda removeu estruturas inteiras da arquitetura. A poda por
+% magnitude reduziu em 61\% os parâmetros não nulos, mas o tamanho em memória e os FLOPs
+% permaneceram inalterados. Além disso, as reduções de energia medidas, de 1,7\% a 9,0\%, ficaram
+% abaixo do limiar de detecção do protocolo, de cerca de 10\%. A poda estruturada, por sua vez,
+% converteu a mesma redução de 61\% dos parâmetros em reduções de 59\% na energia e de 56\% no
+% tempo de inferência. Portanto, o número de parâmetros não nulos não
+% indicou o consumo de energia, e a medição durante a execução foi necessária para distinguir as
+% duas estratégias. Esse resultado é coerente com \citeonline{Han2015}, que direcionam a poda por
+% magnitude a \textit{hardware} especializado em redes esparsas.
+%
+% % AJUSTE (25/11/2026) — a pergunta (B) mudou na Introdução (revisão do orientador): "melhora o
+% % compromisso entre compressão e qualidade" passou a "reduz a perda de desempenho preditivo
+% % para uma mesma taxa de poda". A resposta acompanha a pergunta, e a frase seguinte, que dizia
+% % isso com outras palavras, sai. Texto anterior: "[...] melhorou o compromisso entre compressão
+% % e qualidade em relação aos esquemas de poda uniforme e não uniforme, sem retreinamento e em
+% % taxas de poda de até 50\%. Para uma mesma taxa de poda, a perda de desempenho preditivo foi
+% % menor."
+% Quanto à pergunta (B), conclui-se que o esquema de poda com análise de sensibilidade reduziu a
+% perda de desempenho preditivo em relação aos esquemas de poda uniforme e não uniforme, para
+% uma mesma taxa de poda, sem pós-treinamento e em taxas de poda de até 50\%. O perfil de sensibilidade mostrou que as camadas
+% diferem quanto à degradação causada por sua poda. A camada 0, a mais sensível nas duas
+% estratégias, degradou o modelo 11,3 vezes mais que a camada mais tolerante na poda por
+% magnitude e 42,9 vezes mais na poda estruturada. Na poda
+% estruturada, a utilização dessa informação resultou na menor \textit{perplexity} em todas as
+% taxas de poda de 10\% a 50\%. Na média geométrica dessa faixa, a \textit{perplexity} foi 2,5
+% vezes menor que a do esquema de poda não uniforme. Na poda
+% por magnitude, o esquema de poda com análise de sensibilidade obteve a menor
+% \textit{perplexity} em sete das nove taxas de poda, consideradas as duas intensidades avaliadas.
+% Como os esquemas de poda diferem apenas na distribuição da
+% poda entre as camadas, essa redução da perda não teve custo adicional de energia na inferência.
+%
+% Três condições delimitam a conclusão sobre a pergunta (B). A primeira é a faixa de taxas de
+% poda. A partir de 60\%, um número crescente de camadas atinge o teto de 95\% da taxa de poda
+% por camada, e o esquema de poda deixa de diferenciá-las. A
+% segunda é a dependência em relação à estratégia de poda. Os perfis das duas estratégias
+% apresentaram correlação de postos de Spearman de 0,50.
+% Além disso, o valor mais adequado do parâmetro de intensidade $\beta$ foi 1,0 na poda
+% estruturada e 0,5 na poda por magnitude, entre 20\% e 50\%.
+% Portanto, o perfil e a intensidade devem ser determinados para cada estratégia. A terceira é o
+% pós-treinamento, tratado a seguir.
+%
+% O pós-treinamento é a condição que mais restringe a contribuição central do trabalho. Na poda
+% estruturada, após uma época de \textit{fine-tuning} de recuperação, a vantagem do esquema de
+% poda com análise de sensibilidade diminuiu de 3,33 para 1,87 vezes à taxa de poda de 30\%. À
+% taxa de 10\%, a vantagem desapareceu. Nessa taxa, a \textit{perplexity} foi de 25,96, contra
+% 25,33 do esquema de poda não uniforme. Uma interpretação
+% compatível com esses resultados é que o esquema de poda com análise de sensibilidade reduz a
+% degradação imediata causada pela poda, e o pós-treinamento recupera parte dessa mesma degradação.
+% Portanto, a análise de sensibilidade não substitui o pós-treinamento. Com os resultados obtidos,
+% ela é indicada quando o pós-treinamento é indisponível ou limitado. Após uma época de
+% pós-treinamento, manteve vantagem à taxa de 30\%, mas não à de 10\%. Não é possível afirmar se
+% essa vantagem se mantém com mais pós-treinamento, pois foram avaliadas apenas uma época, duas
+% taxas de poda e uma semente.
+%
+% Os indicadores combinados delimitam o alcance prático desses resultados. O trabalho não
+% identificou uma configuração de poda estruturada que reduza o consumo de energia sem perda de
+% desempenho preditivo. Sem pós-treinamento, a menor \textit{perplexity} da poda estruturada foi de
+% 124,29, quase cinco vezes a do modelo base. Após uma época de pós-treinamento, a poda estruturada
+% a 30\%, com esquema de poda não uniforme, reduziu a energia em 19,1\%, com \textit{perplexity}
+% de 104,78. Na mesma taxa, o esquema de poda com análise de sensibilidade reduziu a energia em
+% 17,7\%, valor equivalente dentro da variação de medição, com \textit{perplexity} de 56,08. Nos
+% dois casos, a \textit{perplexity} permaneceu acima dos 18,68 do modelo base pós-treinado. Além
+% disso, a eficiência relativa $\eta$ ficou abaixo de 1 em todas as varreduras e em todas as
+% configurações pós-treinadas. Portanto, a análise de sensibilidade
+% reduziu a perda de desempenho preditivo da poda estruturada, mas não a eliminou.
+%
+% Em relação ao objetivo geral, conclui-se que a poda estruturada reduz o consumo de energia do
+% GPT-2 \textit{small} na inferência em proporção próxima à dos parâmetros removidos. Essa
+% redução é acompanhada de perda de desempenho preditivo, que a análise de sensibilidade reduz e
+% que uma época de pós-treinamento recupera apenas em parte. Esses resultados sustentam as
+% contribuições deste trabalho: a regra que define as taxas de
+% poda por camada, o perfil de sensibilidade do GPT-2 \textit{small} para as duas estratégias de
+% poda, a medição do consumo de energia das duas estratégias sob o mesmo protocolo e a
+% delimitação da utilidade da análise de sensibilidade em função do pós-treinamento.
 
 \section{Limitações}\label{sec:consideracoes_limitacoes}
 
-Esta seção apresenta as limitações que delimitam as conclusões da seção anterior. As limitações
+% AJUSTE (04/12/2026) — revisão final (E-21; RES-N17): sai a primeira frase, que repetia a abertura do
+% capítulo. Texto anterior: "Esta seção apresenta as limitações que delimitam as conclusões da
+% seção anterior."
+As limitações
 do desenho experimental são descritas no Desenvolvimento, e as da medição do perfil de
 sensibilidade, nos Resultados. Nesta seção, elas são reunidas
 segundo a conclusão que condicionam, na ordem das etapas da metodologia.
@@ -173,10 +281,18 @@ segundo a conclusão que condicionam, na ordem das etapas da metodologia.
 A primeira limitação refere-se ao recorte experimental. Os experimentos utilizaram um único
 modelo, o GPT-2 \textit{small}, com 124 milhões de parâmetros, uma única base de dados e uma
 única GPU. Assim, os resultados podem não se manter em modelos com mais parâmetros, em bases de
-dados de outra natureza ou em outro \textit{hardware}. Em particular, a conclusão sobre a
-pergunta (A) refere-se a uma GPU sem suporte a operações esparsas. Além disso, as medições de
-tempo e de energia variaram entre as sessões de execução, de modo que reduções de até cerca de
-10\% não puderam ser atribuídas à poda.
+dados de outra natureza ou em outro \textit{hardware}. Em particular, a conclusão referente ao
+objetivo b) vale para uma GPU sem suporte a operações esparsas. Além disso, cada varredura foi
+executada uma única vez, e reduções de tempo e de energia de até cerca de 10\%, observadas mesmo
+sem remoção de estruturas, não foram atribuídas à poda, por um critério declarado, e não por um
+teste de significância estatística.
+% AJUSTE (04/12/2026) — revisão final (E-21): "a conclusão sobre a pergunta (A)" passa a "a conclusão
+% referente ao objetivo b)". A frase do limiar atribuía as reduções de até 10% à variação entre
+% sessões, que a referência na taxa de 0% compensa (Seção sec:res_protocolo). O limiar vem das
+% reduções medidas na poda por magnitude, sem remoção de estruturas, e é um critério declarado,
+% porque as varreduras não foram repetidas (Seção sec:res_poda_sem). Texto anterior: "Além disso,
+% as medições de tempo e de energia variaram entre as sessões de execução, de modo que reduções de
+% até cerca de 10% não puderam ser atribuídas à poda."
 
 A segunda limitação refere-se às estratégias de poda. As duas estratégias avaliadas utilizam
 critérios de poda calculados exclusivamente a partir dos pesos. As estratégias que estimam a
@@ -185,16 +301,28 @@ Portanto, este trabalho não permite afirmar que a
 vantagem do esquema de poda com análise de sensibilidade se mantém nessas estratégias.
 
 A terceira limitação refere-se à medição do perfil de sensibilidade. O perfil mede a degradação
-de cada camada isoladamente e, portanto, não considera as interações entre as camadas. Na poda
-por magnitude, a soma das degradações individuais foi de 1,238, em escala logarítmica, enquanto
-a poda simultânea de todas as camadas a 50\% produziu degradação de 2,934. Por essa razão, o
-perfil corresponde a uma ordenação das camadas por sensibilidade, e não a uma estimativa do
-desempenho preditivo de um modelo podado. Além disso, o perfil foi medido em duas taxas-sonda,
-entre as quais a correlação de postos de Spearman foi de 0,944 na poda por magnitude e de 0,713
-na poda estruturada. Por fim, o perfil foi medido em regime
-\textit{one-shot} e na mesma partição de teste utilizada na avaliação dos modelos podados.
-Dessa forma, parte da vantagem observada pode refletir ajuste a essa partição, o que não foi
-medido.
+de cada camada isoladamente e, portanto, não considera as interações entre as camadas: a
+degradação de camadas podadas em conjunto não foi aditiva em nenhuma das duas estratégias. Por
+essa razão, o perfil corresponde a uma ordenação das camadas por sensibilidade, e não a uma
+estimativa do desempenho preditivo de um modelo podado. Além disso, o perfil foi medido em apenas
+duas taxas-sonda, entre as quais a ordenação das camadas praticamente se manteve na poda por
+magnitude, mas mudou nas camadas intermediárias da poda estruturada. Por fim, o perfil foi medido
+em regime \textit{one-shot} e na mesma partição de teste utilizada na avaliação dos modelos
+podados, na qual também foram escolhidos o parâmetro de intensidade e as configurações
+pós-treinadas. Dessa forma, parte da vantagem observada pode refletir ajuste a essa partição, o
+que não foi medido.
+% AJUSTE (04/12/2026) — revisão final (E-21; RES-N23; D-34): a peneira da 7.1 (CON-01) vale também
+% aqui. Saem 1,238 e 2,934, que só mostravam a magnitude e davam a entender que a degradação é
+% superaditiva nas duas estratégias (na estruturada, foi subaditiva), e 0,944 e 0,713; ficam as
+% conclusões que esses números sustentam nos Resultados (subsec:limitacoes_perfil e
+% subsec:robustez_sonda). Entra o que a limitação do Desenvolvimento (sec:limitacoes) e a quarta
+% limitação do perfil já dizem: também a intensidade e as configurações pós-treinadas foram
+% escolhidas na partição de teste. Texto anterior: "Na poda por magnitude, a soma das degradações
+% individuais foi de 1,238, em escala logarítmica, enquanto a poda simultânea de todas as camadas a
+% 50% produziu degradação de 2,934. [...] Além disso, o perfil foi medido em duas taxas-sonda,
+% entre as quais a correlação de postos de Spearman foi de 0,944 na poda por magnitude e de 0,713
+% na poda estruturada. Por fim, o perfil foi medido em regime one-shot e na mesma partição de
+% teste utilizada na avaliação dos modelos podados."
 
 A quarta limitação refere-se à regra que define o esquema de poda. A partir da taxa de poda de
 60\%, a regra deixa de diferenciar as camadas que atingem o teto. Além disso, o parâmetro de
@@ -210,8 +338,13 @@ dois esquemas de poda.
 
 \section{Trabalhos Futuros}\label{sec:trabalhos_futuros}
 
-Esta seção indica os trabalhos futuros. Cada um decorre de uma das limitações da
-seção anterior, e eles são apresentados na mesma ordem.
+Os trabalhos futuros são apresentados na ordem das limitações da seção anterior, das quais
+decorrem, e, ao final, dois decorrem das alternativas metodológicas não adotadas.
+% AJUSTE (04/12/2026) — revisão final (E-21; RES-N17; RES-N22): sai "Esta seção indica os trabalhos
+% futuros", que repetia a abertura do capítulo, e a abertura deixa de dizer que todos decorrem das
+% limitações: os dois últimos decorrem das alternativas não adotadas. Texto anterior: "Esta seção
+% indica os trabalhos futuros. Cada um decorre de uma das limitações da seção anterior, e eles são
+% apresentados na mesma ordem."
 
 Quanto ao recorte experimental, o trabalho futuro consiste em repetir o experimento com outros
 modelos e outras bases de dados. As variantes \textit{medium} e \textit{large} do GPT-2 e a base
