@@ -276,7 +276,11 @@ base quando a sua \textit{perplexity} não excede 26,43.
 
 A \textit{perplexity} medida é inferior aos 29,41 publicados
 por \citeonline{Radford2019}. Essa diferença é compatível com o efeito do procedimento de
-avaliação. Com janelas deslizantes sobrepostas, cada \textit{token} é predito com pelo menos
+avaliação. Com janelas deslizantes sobrepostas, a partir da segunda janela, cada \textit{token}
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-08; G-01): os tokens da primeira janela têm menos contexto, como diz o
+% Desenvolvimento (subsec:ft_protocolo). Texto anterior: "Com janelas deslizantes sobrepostas, cada token é
+% predito com pelo menos 512 tokens de contexto".
+é predito com pelo menos
 512 \textit{tokens} de contexto, o que reduz a \textit{perplexity} em relação à avaliação em
 janelas disjuntas. A documentação da biblioteca \texttt{transformers} registra esse efeito no
 GPT-2 \textit{large}: 19,44 com janelas disjuntas de 1.024 \textit{tokens}, valor próximo dos
@@ -530,13 +534,18 @@ b).
 % compõem a Etapa 2 e a ordem das subseções; o plano da análise do custo vai para a abertura da
 % subseção de custo computacional.
 
-As tabelas desta seção apresentam todas as taxas de poda avaliadas, de 0\% a 90\%. Como
-indicado no início deste capítulo, o limite de 50\% restringe apenas as médias usadas na
-comparação entre esquemas de poda, pois acima dele o esquema de poda com análise de
-sensibilidade deixa de diferenciar as camadas. O objetivo b), por sua vez, refere-se à conversão
-da redução do número de parâmetros em redução do tempo de inferência e do consumo de energia,
-que é analisada em toda a faixa avaliada, inclusive nas taxas mais altas, em que a redução do
-número de parâmetros é maior.
+As tabelas desta seção apresentam todas as taxas de poda avaliadas, de 0\% a 90\%, pois a
+conversão a que se refere o objetivo b) é analisada em toda a faixa avaliada, inclusive nas
+taxas mais altas, em que a redução do número de parâmetros é maior.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-06; G-01; RES-03): "acima dele [...] deixa de diferenciar as camadas"
+% exagerava (a 60%, só uma ou duas camadas atingem o teto; ver subsec:com_desempenho), e a frase
+% repetia a Seção sec:res_protocolo, que já diz que o limite de 50% vale só para as médias. Texto
+% anterior: "As tabelas desta seção apresentam todas as taxas de poda avaliadas, de 0% a 90%. Como
+% indicado no início deste capítulo, o limite de 50% restringe apenas as médias usadas na comparação
+% entre esquemas de poda, pois acima dele o esquema de poda com análise de sensibilidade deixa de
+% diferenciar as camadas. O objetivo b), por sua vez, refere-se à conversão da redução do número de
+% parâmetros em redução do tempo de inferência e do consumo de energia, que é analisada em toda a
+% faixa avaliada, inclusive nas taxas mais altas, em que a redução do número de parâmetros é maior."
 % AJUSTE (04/12/2026) — revisão final (D-27): "A pergunta (A), por sua vez, refere-se à relação entre
 % a redução de parâmetros e a redução de custo" caracterizava a pergunta de outro modo: "custo"
 % inclui o tamanho e o número de FLOPs, e o objetivo b) trata do tempo de inferência e da energia.
@@ -1304,7 +1313,10 @@ representações deixam de ser a soma direta dos \textit{embeddings} de \textit{
 posição e passam a ser contextualizadas pela primeira vez. Dessa forma, o efeito da poda nessa
 camada alcança as 11 camadas seguintes. Essa hipótese é coerente com os resultados de
 \citeonline{Lad2025}, que removeram camadas inteiras, ou trocaram a ordem de camadas
-adjacentes, em modelos de cinco famílias, entre eles o GPT-2 \textit{small}. Em todos os
+adjacentes, em modelos de três famílias, entre eles o GPT-2 \textit{small}. Em todos os
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-03; G-01): o artigo examina cinco famílias, mas a remoção e a troca
+% de camadas são relatadas em três: GPT-2 e Pythia (Seção 3.1, Fig. 5, Figs. 15-16) e Phi (Fig. 1,
+% remoção); conferido em arXiv 2406.19384v3. Texto anterior: "em modelos de cinco famílias".
 modelos avaliados, a intervenção na primeira camada, que corresponde à camada 0 na numeração
 adotada neste trabalho, esteve entre as que mais degradaram o desempenho, enquanto a remoção de
 camadas intermediárias foi tolerada. Os autores interpretam a camada 0 como uma extensão da
@@ -1462,8 +1474,9 @@ mais sensíveis, mas não a ordenação completa.
 \subsection{Esquema de Poda Resultante}\label{subsec:alocacao}
 
 O perfil de sensibilidade à taxa-sonda de 50\% foi convertido em taxas de poda por camada pela
-Equação~\ref{eq:alocacao_dev}. Esta subseção apresenta as taxas
-resultantes dessa conversão.
+Equação~\ref{eq:alocacao_dev}.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-07; RES-03): sai "Esta subseção apresenta as taxas resultantes dessa
+% conversão.", que repetia o título e a abertura da Seção sec:res_poda_com.
 
 % AJUSTE: 12/11 — observação do Enzo: a frase final parecia comparar a poda estruturada
 % (estratégia) com o esquema de poda uniforme (esquema). O parágrafo não dizia que a tabela
@@ -1611,8 +1624,10 @@ poda, destacada em negrito na Tabela~\ref{tab:qualidade_sem}. Essa coluna corres
 taxa, ao melhor esquema de poda sem análise de sensibilidade e permite comparar o esquema de
 poda com essa análise aos dois esquemas clássicos ao mesmo tempo, pois obter
 \textit{perplexity} menor que a do melhor deles equivale a obter \textit{perplexity} menor que a
-de ambos. O menor dos três valores de cada taxa de poda está em negrito. Os resultados de cada
-estratégia são apresentados a seguir. As subseções seguintes apresentam a verificação com
+de ambos. O menor dos três valores de cada taxa de poda está em negrito. As subseções seguintes
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-07; RES-03): sai "Os resultados de cada estratégia são apresentados a
+% seguir.", pois o parágrafo seguinte já começa pelo resultado.
+apresentam a verificação com
 $\beta = 0$, o efeito do parâmetro de intensidade e os casos em que a \textit{perplexity}
 diminuiu com o aumento da taxa de poda.
 % AJUSTE (04/12/2026) — revisão final (D-40): "os dois esquemas convencionais" passa a "os dois
@@ -2095,8 +2110,15 @@ estratégias de poda: as taxas de poda por camada do esquema de poda com anális
 foram calculadas a partir do perfil de sensibilidade por camada medido para cada uma delas
 (Tabela~\ref{tab:perfil_sensibilidade}). Quanto ao objetivo d), sem pós-treinamento, a poda com
 análise de sensibilidade reduziu a perda de desempenho preditivo em relação à poda clássica,
-para uma mesma estratégia de poda e uma mesma taxa de poda, sem diferença de tempo de
-inferência ou de energia acima do limiar de detecção, mas não em todas as taxas de poda. Na poda
+para uma mesma estratégia de poda e uma mesma taxa de poda, mas não em todas as taxas de poda.
+Essa redução ocorreu sem diferença de tempo de inferência ou de energia acima do limiar de
+detecção.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-02; G-18): "mas não em todas as taxas", logo depois de "sem diferença
+% [...] acima do limiar", podia ser lido como diferença de energia acima do limiar em algumas taxas, o
+% que é falso. A ressalva passa para junto de "reduziu", e a ausência de diferença vira frase própria.
+% Texto anterior: "[...] para uma mesma estratégia de poda e uma mesma taxa de poda, sem diferença de
+% tempo de inferência ou de energia acima do limiar de detecção, mas não em todas as taxas de poda."
+Na poda
 estruturada, a estratégia que reduziu o consumo de energia acima desse limiar, o esquema de poda
 com $\beta = 1{,}0$ obteve a menor \textit{perplexity} em todas as taxas de 10\% a 50\%, por
 fatores de 2,9 a 4,0 entre 10\% e 30\% e de 1,9 a 40\%. A 50\%, a vantagem, de cerca de 3\%, não
@@ -2244,7 +2266,13 @@ acima dele.
 % AJUSTE: 04/11 — a pedido do Enzo (ESTILO, 1.2): saem "patamares utilizáveis" e "a região
 % praticável [...] estende-se consideravelmente", sem critério e em conflito com sec:res_tradeoff.
 
-A relação entre as duas granularidades também se manteve após o pós-treinamento. A poda por
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-04; G-18, G-07; T2): "a relação" não tinha antecedente, e
+% "granularidades", termo do critério P3 da Metodologia, só aparecia aqui no lugar de "estratégias".
+% A frase passa a dizer qual contraste da poda sem otimização se manteve. Texto anterior: "A relação
+% entre as duas granularidades também se manteve após o pós-treinamento."
+O contraste entre as duas estratégias de poda observado na poda sem otimização, em que apenas a
+poda estruturada reduziu o tempo de inferência e a energia acima do limiar de detecção, também
+se manteve após o pós-treinamento. A poda por
 magnitude a 30\% atingiu a menor \textit{perplexity} entre as configurações podadas, 20,54.
 Entretanto, nas duas configurações dessa estratégia, o tamanho em memória permaneceu em
 474,70~MB, e as reduções de tempo de inferência e de energia em relação ao modelo base
@@ -2298,7 +2326,11 @@ poda com análise de sensibilidade manteve \textit{perplexity} aproximadamente d
 que a do esquema de poda não uniforme, sem diferença de tempo de inferência nem de energia acima
 do limiar de detecção. O primeiro registrou 40,28~ms por entrada e 1,307~Wh por avaliação
 completa, e o segundo, 40,82~ms e 1,285~Wh, diferenças de 1,3\% e 1,7\%. A 10\%, com
-pós-treinamento, o esquema de poda sem análise de sensibilidade foi suficiente.
+pós-treinamento, a análise de sensibilidade não trouxe vantagem sobre o esquema de poda não
+uniforme.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-05; G-18; ESTILO 1.2): "suficiente" não dizia para quê; a 10%, após
+% o fine-tuning, o não uniforme obteve perplexity ligeiramente menor (25,33 contra 25,96). Texto
+% anterior: "A 10%, com pós-treinamento, o esquema de poda sem análise de sensibilidade foi suficiente."
 % AJUSTE (02/12/2026) — a pedido do Enzo: "40,28~ms por janela" passa a "por entrada" (motivo no
 % AJUSTE de mesma data em sec:res_protocolo).
 % AJUSTE (02/12/2026) — decisão do Enzo sobre as afirmações de ausência de diferença sem teste
@@ -2313,8 +2345,11 @@ pós-treinamento, o esquema de poda sem análise de sensibilidade foi suficiente
 
 \subsection{Verificações de Integridade e Custo}\label{subsec:ft_verificacoes}
 
-Esta subseção apresenta duas verificações do procedimento de pós-treinamento e o seu custo
-energético. A primeira verificação refere-se à preservação da esparsidade.
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-07; RES-03): a abertura repetia o título da subseção. Texto anterior:
+% "Esta subseção apresenta duas verificações do procedimento de pós-treinamento e o seu custo
+% energético. A primeira verificação refere-se à preservação da esparsidade."
+A primeira verificação do procedimento de pós-treinamento refere-se à preservação da
+esparsidade.
 A esparsidade das configurações de poda por magnitude, medida
 ao final do pós-treinamento, permaneceu em 30,0000\% e 50,0000\%. Esse resultado confirma que a
 máscara binária foi reaplicada corretamente após cada passo do otimizador. A segunda refere-se
@@ -2366,7 +2401,11 @@ energia de todos os modelos podados, com e sem \textit{fine-tuning}.
 % Quem combina passa a ser a tabela. Texto anterior: "Esta seção combina as duas dimensões por
 % meio dos indicadores definidos na Metodologia, apresentados na Tabela [...], em que PPL
 % corresponde à perplexity."
-As seções anteriores trataram o custo e o desempenho preditivo separadamente. Para atender ao
+% AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-01; G-07): a tabela combina desempenho preditivo e energia, como
+% dizem o título da seção, a abertura do capítulo e o objetivo f); "custo" é a outra dimensão, o custo
+% computacional, que ela não combina. O erro entrou na troca de 02/12 acima. Texto anterior: "As
+% seções anteriores trataram o custo e o desempenho preditivo separadamente."
+As seções anteriores trataram o consumo de energia e o desempenho preditivo separadamente. Para atender ao
 objetivo f), a Tabela~\ref{tab:tradeoff} combina as duas dimensões por meio dos indicadores
 definidos na Metodologia. Nela, PPL corresponde à \textit{perplexity}. Sem pós-treinamento, cada
 linha corresponde ao resumo de uma varredura nas taxas de 10\% a 50\%. Após o
