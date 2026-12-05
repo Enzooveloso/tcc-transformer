@@ -71,13 +71,15 @@
 % energia. "Modelo já treinado" passa a "modelo pré-treinado". Texto anterior: "Entre
 % as técnicas de compressão (quantização, destilação de conhecimento e poda), a poda
 % remove parâmetros de um modelo já treinado. A granularidade define o que sai."
+% AJUSTE (05/12/2026): sai a primeira frase ("A cada inferência, cada parâmetro exige operações
+% aritméticas e uma leitura da memória."), porque o custo por parâmetro passou a ser o terceiro
+% passo do slide 2 (Kaplan2020 e Han2015), e este slide o repetiria.
 \begin{frame}
 \framesubtitle{Poda neural}
 \frametitle{A poda remove os parâmetros que menos contribuem}
 \vspace{1mm}
 {\fontsize{8.5}{10.8}\selectfont\raggedright
-A cada inferência, cada parâmetro exige operações aritméticas e uma leitura da memória. A
-poda remove de um modelo pré-treinado os parâmetros que menos contribuem para a sua saída,
+A poda remove de um modelo pré-treinado os parâmetros que menos contribuem para a sua saída,
 e a \textbf{granularidade} define o que sai.\par}
 \vspace{2mm}
 \begin{tikzpicture}[x=1mm, y=1mm,
@@ -212,7 +214,8 @@ parâmetros, 68,3\% do total.}
 % "Sensibilidade e a Distribuição da Poda entre Camadas", Figura
 % fig:alocacao_sensibilidade (elaboração própria; mesmas seis taxas ilustrativas, de
 % média 30%); Metodologia, esquemas de poda (nomes iguais às legendas dos resultados).
-% Os dois primeiros esquemas são os "tradicionais" da pergunta (B).
+% Os dois primeiros esquemas são os "esquemas de poda clássicos" da Introdução (05/12/2026;
+% antes, os "tradicionais" da pergunta (B), que saiu da monografia).
 % -----------------------------------------------------------------------------
 \begin{frame}
 \framesubtitle{Distribuição da poda entre as camadas}
@@ -262,16 +265,21 @@ parâmetros, 68,3\% do total.}
   \item \textbf{Esquema de poda}: quanto remover de cada camada; as camadas diferem quanto
         à \textbf{tolerância} à remoção.
 \end{itemize}
-\vspace{2mm}
+\vspace{1mm}
 % AJUSTE (28/11/2026): "tradicional" passa a "convencional", termo da Introdução atual
 % ("esquemas de poda convencionais").
-\rotuloMet{Esquemas de poda comparados}
+% AJUSTE (05/12/2026) — alinhamento ao PDF final: a Introdução chama os dois primeiros de
+% "esquemas de poda clássicos" e o terceiro de proposto; o rótulo passa a dizer isso, e saem
+% os espaços antes dos dois-pontos. Texto anterior: rótulo "Esquemas de poda comparados" e
+% itens "\textbf{Uniforme} : ...", "\textbf{Não uniforme} : ...", "\textbf{Com análise de
+% sensibilidade} : ...".
+\rotuloMet{Esquemas de poda: dois clássicos e o proposto}
 \begin{itemize}
   \setlength{\itemsep}{0.6mm}
-  \item \textbf{Uniforme} : a mesma taxa em todas as camadas.
-  \item \textbf{Não uniforme} : uma única ordenação de todo o modelo define
+  \item \textbf{Uniforme}: a mesma taxa em todas as camadas.
+  \item \textbf{Não uniforme}: uma única ordenação de todo o modelo define
         as taxas.
-  \item \textbf{Com análise de sensibilidade} : a degradação medida ao podar
+  \item \textbf{Com análise de sensibilidade}: a degradação medida ao podar
         cada camada define a sua taxa.
 \end{itemize}
 \end{column}

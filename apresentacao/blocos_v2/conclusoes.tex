@@ -15,39 +15,55 @@
 % com análise de sensibilidade; os outros dois são os esquemas convencionais), e
 % "treinar" solto passa a "pré-treinar". Regra em escrita/ESTILO.md, seção 4.
 % =============================================================================
+% AJUSTE (05/12/2026) — alinhamento ao PDF final, a pedido do Enzo. As perguntas (A) e (B)
+% saíram da monografia (revisão final do orientador, 03/12/2026), e as Considerações Finais
+% passaram a concluir pelos objetivos específicos. O slide passa a responder pelos dois
+% aspectos dos slides 6 e 7 (objetivos b) e d)), com o fine-tuning (objetivo e)) dentro do
+% aspecto 2, e ganha no rodapé a conclusão sobre o objetivo geral, condensada da redação das
+% Considerações. Mudanças de conteúdo: na poda estruturada, a faixa passa a ser a das
+% Conclusões e do Resumo ("menor em todas as taxas de poda de 10% a 40%", "1,9 a 4,0 vezes";
+% a 50%, diferença marginal), em vez de "Sim, nas taxas de poda de 10% a 50%"; a energia passa
+% a "sem diferença acima do limiar de detecção"; o fine-tuning diz o fator antes dele (3,3).
+% O objetivo f) (indicadores de eficiência) não entra, como na seção 3.2 de INSTRUCOES.md.
+% Texto anterior: perguntas (A) e (B) da Introdução de 28/11/2026; respostas "Só quando a poda
+% remove estruturas." e "Sim, nas taxas de poda de 10% a 50%."; itens da B "Poda estruturada:
+% perplexity 2,5 vezes menor na média, até 4 vezes a 20%, com a mesma energia.", "Poda por
+% magnitude: menor perplexity em 7 de 9 taxas." e "Após uma época de fine-tuning, a 30%:
+% perplexity 1,87 vez menor."
+\newcommand{\aspectoConc}[1]{%
+  {\fontsize{8.5}{10.5}\selectfont\color{destaque}\textbf{Aspecto #1}\par}\vspace{1.5mm}}
 \begin{frame}
 \framesubtitle{Conclusões}
-\frametitle{A poda estruturada reduz a energia, e a análise de sensibilidade reduz
+\frametitle{A poda estruturada reduziu a energia, e a análise de sensibilidade reduziu
 a perda de desempenho preditivo}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.48\textwidth}
-\pergunta{A}{Em que medida a redução do número de parâmetros obtida pela poda não
-estruturada e pela poda estruturada se converte em redução do tempo de inferência e do
-consumo de energia?}
-\resposta{Só quando a poda remove estruturas.}
-\setbeamerfont{itemize/enumerate body}{size=\fontsize{9.5}{11.6}\selectfont}
+\aspectoConc{1: o efeito sobre o custo da inferência}
+\resposta{Só quando a poda remove estruturas inteiras.}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{9}{11}\selectfont}
 \begin{itemize}
   \setlength{\itemsep}{1mm}
   \item Poda estruturada a 90\%: 61\% menos parâmetros, \textbf{59\% menos energia} e
         56\% menos tempo.
-  \item Poda por magnitude: 61\% menos parâmetros não nulos, sem redução detectável
-        de energia.
+  \item Poda por magnitude: 61\% menos parâmetros não nulos, sem redução de energia acima
+        do limiar de detecção.
 \end{itemize}
 \end{column}
 \begin{column}{0.48\textwidth}
-\pergunta{B}{Para uma mesma taxa de poda, um esquema de poda definido a partir da análise
-de sensibilidade por camada reduz a perda de desempenho preditivo em relação aos esquemas
-de poda convencionais?}
-\resposta{Sim, nas taxas de poda de 10\% a 50\%.}
-\setbeamerfont{itemize/enumerate body}{size=\fontsize{9.5}{11.6}\selectfont}
+\aspectoConc{2: a distribuição da poda entre as camadas}
+\resposta{Sim, sem pós-treinamento, nas duas estratégias.}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{9}{11}\selectfont}
 \begin{itemize}
   \setlength{\itemsep}{1mm}
-  \item Poda estruturada: \ppl{} \textbf{2,5 vezes menor} na média, até 4 vezes
-        a 20\%, com a mesma energia.
+  \item Poda estruturada: \ppl{} \textbf{1,9 a 4,0 vezes menor} de 10\% a 40\%, com a mesma
+        energia.
   \item Poda por magnitude: menor \ppl{} em 7 de 9 taxas.
-  \item Após uma época de \ft, a 30\%: \ppl{} 1,87 vez menor.
+  \item Após uma época de \ft, a 30\%: \ppl{} 1,87 vez menor (3,3 vezes antes).
 \end{itemize}
 \end{column}
 \end{columns}
+\vfill
+\mensagem{No modelo e no ambiente avaliados, a poda reduziu a energia só ao remover estruturas;
+a análise de sensibilidade reduziu a perda, sobretudo sem pós-treinamento.}
 \end{frame}

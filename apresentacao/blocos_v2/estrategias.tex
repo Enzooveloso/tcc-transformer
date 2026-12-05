@@ -216,7 +216,8 @@ cabeça.\par}
 Categoria            & não estruturada               & estruturada \\
 Granularidade        & fina: cada peso               & grossa: cabeça de atenção ou neurônio do MLP \\
 Critério de poda     & $|w|$ de cada peso            & soma dos $|w|$ de cada estrutura \\
-O que sai            & pesos anulados                & estruturas inteira removidas \\
+% AJUSTE (05/12/2026): concordância ("estruturas inteira" passa a "estruturas inteiras").
+O que sai            & pesos anulados                & estruturas inteiras removidas \\
 Matrizes após a poda & mesmo tamanho                 & menores e densas \\
 Custo de inferência  & inalterado                    & menos FLOPs, memória e tempo \\
 \bottomrule

@@ -215,14 +215,17 @@
 \input{blocos_v2/abertura}       % 1      capa
 \input{blocos_v2/contexto}       % 2      custos de treinamento e de inferência
 \input{blocos_v2/fundamentacao}  % 3-5    poda e granularidades; GPT-2; distribuição entre camadas
-\input{blocos_v2/problema}       % 6-7    problema de pesquisa e perguntas (A) e (B); objetivo
+\input{blocos_v2/problema}       % 6-7    os dois aspectos avaliados; objetivo e etapas
 \input{blocos_v2/estrategias}    % 8-10   poda por magnitude; poda por norma L1; diferenças
 \input{blocos_v2/sensibilidade}  % 11-12  análise de sensibilidade: a técnica; a regra
 \input{blocos_v2/finetuning}     % 13     papel do fine-tuning no trabalho
-% OCULTOS (30/11/2026): a pedido do Enzo, a apresentação vai só até o slide 13 (fine-tuning),
-% para focar nessa parte. Os arquivos continuam intactos; descomentar as três linhas para voltar.
-% \input{blocos_v2/resultados}     % 14-19
-% \input{blocos_v2/conclusoes}     % 20
-% \input{blocos_v2/encerramento}   % 21-22  contribuições e trabalhos futuros; encerramento
+% OCULTOS (30/11/2026): a pedido do Enzo, a apresentação ia só até o slide 13 (fine-tuning).
+% AJUSTE (05/12/2026) — a pedido do Enzo, com a monografia entregue à banca: os slides 14 a 22
+% voltam e são alinhados ao PDF final (Resultados por etapas: poda sem otimização, poda com
+% otimização, fine-tuning; conclusões pelos dois aspectos da Introdução, sem as perguntas
+% (A) e (B), que saíram da monografia em 04/12/2026).
+\input{blocos_v2/resultados}     % 14-19  poda sem otimização; poda com otimização; fine-tuning
+\input{blocos_v2/conclusoes}     % 20
+\input{blocos_v2/encerramento}   % 21-22  contribuições e trabalhos futuros; encerramento
 
 \end{document}

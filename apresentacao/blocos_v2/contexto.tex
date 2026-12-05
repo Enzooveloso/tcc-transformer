@@ -32,42 +32,68 @@
 % eletricidade; cerca de 950 TWh, 3\% da demanda, previstos para 2030 (International Energy
 % Agency, 2026).}"; nota: "O consumo de energia relacionado à IA já se deslocou do
 % pré-treinamento para a inferência (International Energy Agency, 2026)."
+%
+% AJUSTE (05/12/2026) — a pedido do Enzo, com a monografia entregue: o slide passa a seguir a
+% cadeia da contextualização da Introdução em três passos (o consumo cresce; repete-se a cada
+% inferência; o custo de cada inferência depende do número de parâmetros) e termina na ideia
+% que o aspecto 1 testa ("reduzir o número de parâmetros [...] é uma forma de reduzir o seu
+% custo"; logo depois, "não implica, necessariamente"), que o resultado do slide 14 fecha. Todos
+% os números são do PDF: sai a comparação com o consumo do Brasil (EPE, não citada na
+% monografia), e o crescimento vem da própria IEA2026 citada na Introdução (950 TWh em 2030,
+% "praticamente dobrar"; IA "mais que triplicar", cerca de 465 TWh, "perto da metade"); o
+% terceiro passo vem de Kaplan2020 (duas operações por parâmetro) e Han2015 (ler um peso da
+% memória externa, "cerca de três ordens de grandeza" mais energia que uma operação; no slide,
+% "~1.000×", a mesma grandeza em número). A frase sobre o custo por parâmetro sai do
+% slide 3, que passaria a repetir este. Texto anterior: título "A energia de um LLM é gasta de
+% novo a cada requisição"; "Cenário mundial: o consumo de eletricidade dos centros de dados":
+% "485 TWh — em 2025: 86% do consumo do Brasil inteiro.", "950 TWh — previstos para 2030: 1,7
+% vez o consumo do Brasil em 2025.", "+50% — em 2025, nos centros de dados voltados à IA.";
+% "Pré-treinamento: realizado uma vez por modelo": "1.287 MWh — no pré-treinamento do GPT-3,
+% LLM com 175 bilhões de parâmetros (Patterson et al., 2021)."; "Inferência: repetida a cada
+% requisição": "564 MWh/dia — estimados para a inferência do ChatGPT: em pouco mais de dois
+% dias, superam todo o pré-treinamento do GPT-3 (Vries, 2023)."; nota "Centros de dados:
+% International Energy Agency (2026). Brasil: 562.659 GWh em 2025 (Empresa de Pesquisa
+% Energética, 2026). O consumo de energia relacionado à IA já se deslocou do pré-treinamento
+% para a inferência (International Energy Agency, 2026)."; mensagem "Este trabalho trata da
+% redução do consumo de energia na inferência de modelos já pré-treinados, por meio da poda
+% neural."
 % =============================================================================
 
+% Número em destaque de tamanho intermediário, para caberem três colunas.
+\newcommand{\numeroCtx}[2]{\numerobase{\fontsize{16}{18}\selectfont}{#1}{#2}}
 \begin{frame}
 \framesubtitle{Problematização}
-\frametitle{A energia de um LLM é gasta de novo a cada requisição}
-\vspace{1mm}
-\rotuloMet{Cenário mundial: o consumo de eletricidade dos centros de dados}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{0.31\textwidth}
-\numero{485 TWh}{em 2025: 86\% do consumo do Brasil inteiro.}
-\end{column}
-\begin{column}{0.31\textwidth}
-\numero{950 TWh}{previstos para 2030: 1,7 vez o consumo do Brasil em 2025.}
-\end{column}
-\begin{column}{0.31\textwidth}
-\numero{+50\%}{em 2025, nos centros de dados voltados à IA.}
-\end{column}
-\end{columns}
-\vspace{3.5mm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{0.47\textwidth}
-\rotuloMet{Pré-treinamento: realizado uma vez por modelo}
-\numero{1.287 MWh}{no pré-treinamento do GPT-3, LLM com 175 bilhões de parâmetros
-(Patterson \textit{et al.}, 2021).}
-\end{column}
-\begin{column}{0.47\textwidth}
-\rotuloMet{Inferência: repetida a cada requisição}
-\numero{564 MWh/dia}{estimados para a inferência do ChatGPT: em pouco mais de dois dias,
-superam todo o pré-treinamento do GPT-3 (Vries, 2023).}
-\end{column}
-\end{columns}
+\frametitle{A energia da inferência cresce com o uso e os parâmetros}
 \vspace{1.5mm}
-\nota{Centros de dados: International Energy Agency (2026). Brasil: 562.659 GWh em 2025
-(Empresa de Pesquisa Energética, 2026). O consumo de energia relacionado à IA já se deslocou
-do pré-treinamento para a inferência (International Energy Agency, 2026).}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.31\textwidth}
+\rotuloMet{1\enspace O consumo cresce}
+\numeroCtx{485 $\rightarrow$ 950 TWh}{nos centros de dados, de 2025 a 2030: praticamente
+dobra.}
+\vspace{2.5mm}
+\numeroCtx{465 TWh}{em 2030 nos voltados à IA, que mais que triplicam: perto da metade.}
+\end{column}
+\begin{column}{0.31\textwidth}
+\rotuloMet{2\enspace\dots{} e se repete a cada inferência}
+\numeroCtx{1.287 MWh}{no pré-treinamento do GPT-3, feito uma vez (Patterson \textit{et
+al.}, 2021).}
+\vspace{2.5mm}
+\numeroCtx{564 MWh/dia}{na inferência do ChatGPT: superam esse valor em pouco mais de dois
+dias (Vries, 2023).}
+\end{column}
+\begin{column}{0.31\textwidth}
+\rotuloMet{3\enspace\dots{} e cresce com os parâmetros}
+\numeroCtx{2 operações}{por parâmetro, a cada \textit{token} (Kaplan \textit{et al.},
+2020).}
+\vspace{2.5mm}
+\numeroCtx{$\sim$1.000\vezes}{a energia de ler um peso da memória, frente a uma operação
+aritmética (Han \textit{et al.}, 2015).}
+\end{column}
+\end{columns}
+\vspace{2.5mm}
+\nota{Centros de dados: International Energy Agency (2026), que aponta o deslocamento do
+consumo da IA para a inferência.}
 \vfill
-\mensagem{Este trabalho trata da redução do consumo de energia na inferência de modelos já
-pré-treinados, por meio da poda neural.}
+\mensagem{Em princípio, menos parâmetros significam menos energia em cada inferência. O
+trabalho verifica quando isso de fato ocorre.}
 \end{frame}

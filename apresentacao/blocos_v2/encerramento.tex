@@ -55,8 +55,15 @@
 \end{column}
 \end{columns}
 \vfill
-\mensagem{O ganho da análise é maior sem pós-treinamento (3,3\vezes{} a 30\%) do que após o
-\ft{} (1,87\vezes): ela é indicada quando o pós-treinamento é indisponível ou limitado.}
+% AJUSTE (05/12/2026) — alinhamento ao PDF final: "indicada quando o pós-treinamento é
+% indisponível ou limitado" ia além da monografia, que só o apresenta como interpretação
+% compatível com duas taxas (Seção 6.4.3: "seria, assim, mais útil quanto menor fosse a
+% quantidade de pós-treinamento disponível"); a mensagem passa ao "sobretudo sem
+% pós-treinamento" do Resumo, com os mesmos dois fatores. Texto anterior: "O ganho da análise é
+% maior sem pós-treinamento (3,3× a 30%) do que após o fine-tuning (1,87×): ela é indicada
+% quando o pós-treinamento é indisponível ou limitado."
+\mensagem{A análise de sensibilidade reduziu a perda sobretudo sem pós-treinamento: 3,3\vezes{}
+a 30\%, contra 1,87\vezes{} após uma época de \ft.}
 \end{frame}
 
 % -----------------------------------------------------------------------------
@@ -71,12 +78,16 @@
 \vspace{6mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.47\textwidth}
+% AJUSTE (05/12/2026) — alinhamento ao PDF final: o segundo número passa a dizer a faixa do
+% Resumo (1,9 a 4,0 vezes, de 10% a 40%), sem a média de 10% a 50%, já que a 50% a diferença
+% foi marginal. Texto anterior: "menor perplexity com a análise de sensibilidade a 20% (2,5×
+% na média de 10% a 50%), com a mesma energia."
 \numero{\menos 59\%}{de energia com a poda estruturada a 90\%, contra nenhuma redução
 detectável com a poda por magnitude.}
 \end{column}
 \begin{column}{0.47\textwidth}
-\numero{4,0\vezes}{menor \ppl{} com a análise de sensibilidade a 20\% (2,5\vezes{} na média
-de 10\% a 50\%), com a mesma energia.}
+\numero{4,0\vezes}{menor \ppl{} com a análise de sensibilidade a 20\% (1,9 a 4,0\vezes{} de
+10\% a 40\%), na poda estruturada, com a mesma energia.}
 \end{column}
 \end{columns}
 \vfill

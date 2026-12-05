@@ -45,7 +45,9 @@
   \node[rotLinha, text=destaque] at (0,-17) {Neste\\trabalho};
   \node[etapa] (n1) at (24,-16) {\textbf{Modelo base}\\ GPT-2 pré-treinado};
   \node[etapaDest] (n2) at (54,-16) {\textbf{Poda}\\ \textit{one-shot}};
-  \node[etapa] (n3) at (84,-16) {\textbf{Avaliação}\\ perguntas A e B};
+  % AJUSTE (05/12/2026): as perguntas saíram da monografia; "perguntas A e B" passa a
+  % "aspectos 1 e 2", como nos slides 6 e 7.
+  \node[etapa] (n3) at (84,-16) {\textbf{Avaliação}\\ aspectos 1 e 2};
   \node[etapaDest] (n4) at (114,-16) {\textbf{\textit{Fine-tuning}}\\ de recuperação};
   \draw[setaMet] (n1.east) -- (n2.west);
   \draw[setaMet] (n2.east) -- (n3.west);
