@@ -364,13 +364,16 @@ vezes até que os ajustes se estabilizem.
 \input{02_capitulo/fundamentacao_transformer}
 
 \section{Consumo Energético em Redes Neurais}\label{sec:consumo_energetico}
-\modificado{O avanço de técnicas e \textit{hardware} voltados ao treinamento de redes neurais, motivado pela busca por maior precisão, trouxe consigo um consumo de energia considerável e, consequentemente, uma significativa emissão de dióxido de carbono. \adicionadomarcelo{\citeonline{Strubell2019}} relatam, por exemplo, que o processo de busca de arquitetura neural (\textit{Neural Architecture Search} --- NAS), que envolve múltiplos experimentos e treinamentos de modelos, utilizado no desenvolvimento de um modelo \textit{Transformer}, pode emitir cerca de 626.155 libras de $CO_2$, enquanto a emissão média de um automóvel ao longo de toda a sua vida útil é de aproximadamente 126.000 libras, cerca de cinco vezes menos. Segundo a mesma estimativa, o pré-treinamento de um único \textit{Transformer} grande emite cerca de 192 libras.}
+\modificado{O avanço de técnicas e \textit{hardware} voltados ao treinamento de redes neurais, motivado pela busca por maior precisão, trouxe consigo um consumo de energia considerável e, consequentemente, uma significativa emissão de dióxido de carbono. \adicionadomarcelo{\citeonline{Strubell2019}} relatam, por exemplo, que o processo de busca de arquitetura neural (\textit{Neural Architecture Search}), que envolve múltiplos experimentos e treinamentos de modelos, utilizado no desenvolvimento de um modelo \textit{Transformer}, pode emitir cerca de 626.155 libras de $CO_2$, enquanto a emissão média de um automóvel ao longo de toda a sua vida útil é de aproximadamente 126.000 libras, cerca de cinco vezes menos. Segundo a mesma estimativa, o pré-treinamento de um único \textit{Transformer} grande emite cerca de 192 libras.}
 % AJUSTE (25/11/2026) — comentário do orientador: as 626.155 libras referem-se ao processo de
 % NAS, com múltiplos experimentos e treinamentos, e não ao treinamento de um único Transformer;
 % o próprio estudo estima 192 libras para um Transformer grande (Strubell2019, Tabela 3,
 % conferida em 25/11/2026). Entram a distinção e o valor de 192 libras. Texto anterior: "que o
 % treinamento de um modelo \textit{transformer} com busca de arquitetura neural pode emitir
 % cerca de 626.155 libras de $CO_2$ [...] --- cerca de cinco vezes menos." 
+% AJUSTE (05/12/2026) — revisão do PDF: a sigla NAS era definida aqui e nunca mais usada no
+% texto, e não constava da Lista de Siglas; sai a sigla, fica o termo. Texto anterior:
+% "(\textit{Neural Architecture Search} --- NAS)".
 
 \modificado{Esse custo energético concentra-se em duas etapas do ciclo de vida de um modelo: o pré-treinamento e a inferência.}
 
@@ -877,8 +880,14 @@ corresponde à média das taxas por camada nos dois casos.
     \draw[-{Stealth}] (-0.25,0) -- (-0.25,{1.05*\h}) node[above,font=\tiny,align=center] {taxa por\\camada};
     \draw[dashed,gray] (-0.25,{0.30*\h}) -- (3.15,{0.30*\h})
          node[right,font=\tiny,black] {30\,\%};
-    \draw[-{Stealth},thick] (0.17,{0.05*\h+0.15}) ++(0,0.45) -- ++(0,-0.4);
-    \node[above,font=\tiny,align=center] at (0.17,{0.05*\h+0.62}) {camada\\sensível\\poupada};
+    % AJUSTE (05/12/2026) — revisão do PDF: centrado em x = 0,17 e logo acima da barra 0, o rótulo
+    % (cerca de 0,95 cm de largura) não cabia entre o eixo (x = -0,25) e a barra 1 (x = 0,52) e
+    % encostava nos dois. Sobe para acima da barra 1 (topo em 1,1), deslocado para a direita, e a
+    % seta desce até a barra 0. Código anterior:
+    % \draw[-{Stealth},thick] (0.17,{0.05*\h+0.15}) ++(0,0.45) -- ++(0,-0.4);
+    % \node[above,font=\tiny,align=center] at (0.17,{0.05*\h+0.62}) {camada\\sensível\\poupada};
+    \draw[-{Stealth},thick] (0.17,1.16) -- (0.17,{0.05*\h+0.08});
+    \node[above,font=\tiny,align=center] at (0.42,1.18) {camada\\sensível\\poupada};
     \node[below,align=center] at (1.5,-0.35) {\textbf{com análise de sensibilidade}\\ taxa proporcional à tolerância};
   \end{scope}
 \end{tikzpicture}

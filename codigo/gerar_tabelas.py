@@ -66,7 +66,7 @@ def escrever(nome, linhas):
 
 mag, est, sen = ler("magnitude.csv"), ler("estruturada.csv"), ler("sensibilidade.csv")
 ft = ler("finetune.csv")
-perfil50, perfil30 = ler("sensibilidade_perfil.csv"), ler("sensibilidade_perfil_sonda03.csv")
+perfil50 = ler("sensibilidade_perfil.csv")  # o perfil de 30% (sensibilidade_perfil_sonda03.csv) só vai ao texto
 
 CONFIGS = {  # (estratégia, alocação) -> série
     ("mag", "global"): serie(mag, escopo="global"),
@@ -274,6 +274,8 @@ for campo, nome in (("energia_kwh", "energia"), ("tempo_inferencia_ms_media", "t
 # últimas linhas de cada estratégia.
 # Revisão final (04/12/2026, seção 7.5 do REVISAO_FINAL): sai a linha "Uniforme" de cada estratégia,
 # que repetia 50% em todas as camadas; o texto diz a taxa e por que a linha não está na tabela.
+# Enzo (05/12/2026): sai a linha da taxa-sonda de 30%, que destoava da tab:exemplo_alocacao; o
+# esquema deriva só do perfil de 50%, e os valores de 30% seguem no texto (6.3.2 e 6.3.9).
 def deltas(perfil, estrategia):
     rows = sorted((r for r in perfil if r["estrategia"] == estrategia), key=lambda r: int(r["camada"]))
     return [float(r["delta_log_ppl"]) for r in rows]
@@ -290,7 +292,7 @@ linhas = [r"\setlength{\tabcolsep}{2.2pt}",
           r"& " + " & ".join(str(c) for c in range(12)) + r" & \textbf{Média} \\"]
 for k, (estrategia, chave, rotulo) in enumerate((("magnitude", "mag", "Poda por magnitude"),
                                                  ("estruturada", "est", "Poda estruturada"))):
-    d50, d30 = deltas(perfil50, estrategia), deltas(perfil30, estrategia)
+    d50 = deltas(perfil50, estrategia)
     tol = [1 / d for d in d50]
     taxas = [float(x) for x in CONFIGS[(chave, "b1")][50]["taxas_por_camada"].split(";")]
     # beta = 1 e nenhuma camada no teto a 50%: cada taxa é a tolerância vezes o fator (passo 3).
@@ -300,7 +302,6 @@ for k, (estrategia, chave, rotulo) in enumerate((("magnitude", "mag", "Poda por 
     linhas += [r"\hline" if k == 0 else r"\addlinespace",
                rf"\multicolumn{{14}}{{l}}{{\textbf{{{rotulo}}}}} \\",
                r"Degradação, taxa-sonda de 50\% (passo 1) & " + celulas([br(d, 3) for d in d50], "---"),
-               r"Degradação, taxa-sonda de 30\% (verificação) & " + celulas([br(d, 3) for d in d30], "---"),
                r"Tolerância (passo 2) & " + celulas([br(v, 2) for v in tol], br(sum(tol) / 12, 2)),
                r"\multicolumn{14}{l}{\textit{Taxa de poda por camada, à taxa de poda de 50\% (passo 3)}} \\",
                r"Com análise de sensibilidade ($\beta = 1{,}0$) & "

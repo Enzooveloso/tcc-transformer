@@ -666,6 +666,16 @@ nenhuma redução da acurácia.
 % Relacionados: "meta-análise" passa a "revisão", e "sem reduzir a acurácia" passa a "com pouca
 % ou nenhuma redução da acurácia" (a poda não garante a preservação da acurácia).
 
+% AJUSTE (05/12/2026) — a pedido do Enzo: a poda por magnitude é nomeada pela técnica e a poda por
+% norma L1, pela categoria, e o texto não declarava essa convenção; uma frase como "a poda
+% estruturada reduziu a energia" podia ser lida como afirmação sobre a categoria inteira. A forma
+% curta fica (carrega a granularidade, que explica o resultado de energia, e o orientador não a
+% marcou), agora declarada. "Neste trabalho", e não "a partir deste ponto", porque o
+% Desenvolvimento já usa a forma curta antes desta seção (ambiente de execução e parâmetros podáveis).
+Neste trabalho, a poda estruturada por norma $L_1$, única estratégia estruturada avaliada, é
+referida apenas como poda estruturada, e a poda por magnitude mantém o nome com que é conhecida
+na literatura.
+
 % AJUSTE: 30/10 — reunião com o orientador: transição para as subseções seguintes.
 A seguir, cada uma das estratégias selecionadas é detalhada em uma subseção própria; depois
 delas, são tratados os aspectos comuns às duas: a distribuição da poda entre as camadas e
@@ -1149,9 +1159,13 @@ Para verificar a estabilidade do perfil, como prevê o passo 1 do procedimento, 
 completo foi medido novamente, nas duas estratégias, à taxa-sonda de 30\%. O valor fica 20
 pontos percentuais abaixo de 50\%, distância suficiente para que a coincidência das
 ordenações seja informativa, e acima das taxas baixas, como 10\%, em que as degradações
-ficariam pequenas e próximas entre si. A segunda medição serviu apenas como verificação:
-todas as taxas de poda por camada reportadas derivam do perfil de 50\%. O resultado da
-comparação é apresentado nos Resultados.
+ficariam pequenas e próximas entre si. A segunda medição não entra no esquema de poda: todas as
+taxas de poda por camada reportadas derivam do perfil de 50\%. O resultado da comparação é
+apresentado nos Resultados.
+% AJUSTE (05/12/2026) — a pedido do Enzo, junto com a saída da linha de 30% da Tabela
+% tab:perfil_sensibilidade: "apenas como verificação" não era exato, porque a análise do parâmetro de
+% intensidade (Resultados) também usa os valores de 30%. Mesma formulação da abertura da subseção de
+% robustez. Texto anterior: "A segunda medição serviu apenas como verificação: [...]".
 
 % AJUSTE: 12/11 — observação do Enzo: a correlação de postos de Spearman era utilizada nos
 % Resultados (subsec:perfis_divergem e subsec:robustez_sonda) sem definição nem referência em

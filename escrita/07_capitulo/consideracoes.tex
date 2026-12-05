@@ -98,33 +98,54 @@ estratégia que reduziu o consumo de energia acima do limiar de detecção, a pe
 todas as taxas de poda de 10\% a 40\%, e a diferença foi marginal a 50\%. Na poda por magnitude,
 considerando-se as duas intensidades avaliadas, a perda foi menor na maioria das taxas de poda.
 
-Essas conclusões têm quatro ressalvas. A primeira é a faixa de taxas de poda: a partir de 60\%, à
+% AJUSTE (05/12/2026) — a pedido do Enzo, pela leitura dinâmica que o orientador descreveu na T2
+% (do objetivo direto à conclusão, para ver se cada um foi respondido): os objetivos e) e f) deixam
+% de ser respondidos como a terceira e a quarta das "quatro ressalvas" e ganham parágrafo próprio,
+% como b) e d). As ressalvas passam a ser as da conclusão sobre o objetivo d) e ficam logo depois
+% dela: a faixa de taxas, a estratégia e o pós-treinamento, este remetido ao objetivo e). As
+% respostas mantêm o texto; muda só a moldura ("conclui-se que"). Texto anterior: "Essas conclusões
+% têm quatro ressalvas. A primeira é a faixa de taxas de poda: [...] A segunda é a estratégia de
+% poda: [...] para cada uma. A terceira é o pós-treinamento. Quanto ao objetivo e), [...] sem
+% pós-treinamento, uma época de \textit{fine-tuning} reduziu [...] com mais pós-treinamento. A
+% quarta decorre do objetivo f), [...] com e sem \textit{fine-tuning}: nenhuma configuração de poda
+% estruturada atingiu o ponto de eficiência, [...] superou o modelo base em eficiência relativa."
+Essa conclusão tem três ressalvas. A primeira é a faixa de taxas de poda: a partir de 60\%, à
 medida que as camadas atingem o teto da taxa de poda por camada, o esquema de poda com análise de
 sensibilidade deixa de diferenciá-las, e a perda de desempenho preditivo de todas as configurações
 foi tão grande que a comparação deixou de ter consequência prática. A segunda é a estratégia de
 poda: o perfil de sensibilidade e a intensidade adequada diferiram entre as duas estratégias, de
-modo que precisam ser determinados para cada uma. A terceira é o pós-treinamento. Quanto ao
-objetivo e), avaliar o efeito do \textit{fine-tuning} de recuperação sobre o desempenho preditivo
-de modelos podados selecionados a partir dos resultados obtidos sem pós-treinamento, uma época
-de \textit{fine-tuning} reduziu a perda de desempenho preditivo de todas as configurações
-podadas, mas reduziu também a vantagem da análise de sensibilidade, que desapareceu a 10\% e
-diminuiu a 30\%. Com uma única época, não é possível afirmar se essa vantagem se mantém com mais
-pós-treinamento.
+modo que precisam ser determinados para cada uma. A terceira é o pós-treinamento, de que trata o
+objetivo e).
+
+Quanto ao objetivo e), avaliar o efeito do \textit{fine-tuning} de recuperação sobre o desempenho
+preditivo de modelos podados selecionados a partir dos resultados obtidos sem pós-treinamento,
+conclui-se que uma época de \textit{fine-tuning} reduziu a perda de desempenho preditivo de todas
+as configurações podadas, mas reduziu também, na poda estruturada, a vantagem da análise de
+sensibilidade, que desapareceu a 10\% e diminuiu a 30\%. Com uma única época, não é possível
+afirmar se essa vantagem se mantém com mais pós-treinamento.
+% AJUSTE (05/12/2026) — achado ao responder a dúvida do Enzo sobre a Tabela tab:finetune (G-01): o
+% esquema com análise de sensibilidade só foi pós-treinado na poda estruturada (finetune.csv; des,
+% subsec:ft_configuracoes), mas a frase não dizia a estratégia, e o parágrafo anterior, do objetivo
+% d), fala das duas; o leitor podia estender a conclusão à magnitude. O Resumo e o fecho da Seção
+% sec:res_finetune já diziam "na poda estruturada". "Na poda estruturada" entra antes do objeto,
+% para o "que" continuar ligado a "vantagem". Texto anterior: "[...] mas reduziu também a vantagem
+% da análise de sensibilidade, que desapareceu a 10\% e diminuiu a 30\%. [...]".
 % AJUSTE (04/12/2026) — revisão final (E-25, E25-CON-03; G-01): uma das sete configurações avaliadas é o modelo base,
 % que não tem perda; como no fecho da Seção sec:res_finetune. Texto anterior: "de todas as
 % configurações avaliadas".
-A quarta decorre do objetivo f), analisar conjuntamente o desempenho preditivo e o consumo de
-energia de todos os modelos podados, com e sem \textit{fine-tuning}: nenhuma configuração de poda
-estruturada atingiu o ponto de eficiência, isto é, reduziu o consumo de energia preservando o
-desempenho preditivo, com ou sem pós-treinamento, e nenhuma varredura nem configuração
+
+Quanto ao objetivo f), analisar conjuntamente o desempenho preditivo e o consumo de energia de
+todos os modelos podados, com e sem \textit{fine-tuning}, conclui-se que nenhuma configuração de
+poda estruturada atingiu o ponto de eficiência, isto é, reduziu o consumo de energia preservando o
+desempenho preditivo, com ou sem pós-treinamento, e que nenhuma varredura nem configuração
 pós-treinada superou o modelo base em eficiência relativa.
 % AJUSTE (04/12/2026) — revisão final (E-25, E25-CON-01; G-07; ESTILO 5): o critério do objetivo f) é o ponto de
 % eficiência (perplexity até 5% acima da do modelo base); "sem perda" era outro critério, e trivial,
 % pois todo modelo podado tem alguma perda. Fica como no fecho da Seção sec:res_tradeoff e no Resumo.
 % Texto anterior: "nenhuma configuração de poda estruturada reduziu o consumo de energia sem perda de
 % desempenho preditivo, com ou sem pós-treinamento".
- A análise de sensibilidade, portanto, reduziu a perda de desempenho preditivo
-da poda estruturada, mas não a eliminou.
+A análise de sensibilidade, portanto, reduziu a perda de desempenho preditivo da poda
+estruturada, mas não a eliminou.
 % AJUSTE (04/12/2026) — revisão final (E-24; leitura de conferência): "nenhuma configuração superou o modelo
 % base em eficiência relativa" dizia mais que a Seção sec:res_tradeoff, cujo fecho e cuja tabela
 % tratam das varreduras (médias de 10% a 50%) e das configurações pós-treinadas. Configurações
@@ -132,6 +153,20 @@ da poda estruturada, mas não a eliminou.
 % a 2,4%, abaixo do limiar, efeito que a Metodologia prevê para o indicador (met:461). A frase passa
 % ao escopo do fecho da 6.5. Texto anterior: "e nenhuma configuração superou o modelo base em
 % eficiência relativa."
+
+% AJUSTE (05/12/2026) — a pedido do Enzo (T2: a conclusão chega "a uma frase final que traz [...]
+% uma resposta"): as contribuições saem do fim da seção e vêm antes da resposta ao objetivo geral,
+% que passa a ser o último parágrafo e termina na análise de sensibilidade, como no exemplo do
+% orientador ("e que também a sensibilidade é um outro mecanismo que pode ser utilizado em certas
+% situações"). "Esses resultados", que agora viria logo depois do objetivo f), passa a "Os
+% resultados obtidos para os objetivos específicos". Texto anterior, no fim do último parágrafo:
+% "[...] pela estratégia de poda e pelo pós-treinamento. Esses resultados sustentam as contribuições
+% deste trabalho: a regra que define as taxas de poda por camada, [...] em função do
+% pós-treinamento."
+Os resultados obtidos para os objetivos específicos sustentam as contribuições deste trabalho: a
+regra que define as taxas de poda por camada, o perfil de sensibilidade do GPT-2 \textit{small}
+para as duas estratégias de poda, a medição do consumo de energia das duas estratégias sob o mesmo
+protocolo e a delimitação da utilidade da análise de sensibilidade em função do pós-treinamento.
 
 Em relação ao objetivo geral, conclui-se que, no modelo e no ambiente avaliados, a poda reduz o
 consumo de energia na inferência acima do limiar de detecção somente quando remove estruturas
@@ -152,10 +187,7 @@ perda de desempenho preditivo.
 A análise de sensibilidade
 por camada mostrou-se um meio de reduzir essa perda sem diferença de consumo de energia acima do
 limiar de detecção, em condições delimitadas pela taxa de poda, pela estratégia de poda e pelo
-pós-treinamento. Esses resultados sustentam as contribuições deste trabalho: a regra que define as
-taxas de poda por camada, o perfil de sensibilidade do GPT-2 \textit{small} para as duas
-estratégias de poda, a medição do consumo de energia das duas estratégias sob o mesmo protocolo e a
-delimitação da utilidade da análise de sensibilidade em função do pós-treinamento.
+pós-treinamento.
 % Texto anterior da seção, inteiro, com os seus comentários:
 % Esta seção apresenta as conclusões do trabalho em relação ao problema de pesquisa e ao
 % objetivo geral.
