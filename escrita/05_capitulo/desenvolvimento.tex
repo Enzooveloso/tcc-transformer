@@ -1523,10 +1523,15 @@ nenhuma posição zerada a preservar.
 % (iii) o objetivo do treino e as duas formas de usar as janelas, ambas desvantajosas;
 % (iv) por que a diferença não afeta a comparação. O motivo de o bloco ter 512 tokens, e
 % não 1.024, não está registrado (texto, código ou notas) e não foi acrescentado.
+% AJUSTE (04/12/2026) — a pedido do Enzo (G-07): os trechos de 512 tokens do pós-treinamento passam de "blocos" a "segmentos", porque "bloco" é, na Fundamentação (subsec:organizacao_modelo), sinônimo de camada.
+% Texto anterior: "dividido em blocos contíguos e disjuntos de 512 tokens, isto é, sem sobreposição
+% entre blocos; o resto final, menor que um bloco, foi descartado. Resultaram 4.743 blocos [...]";
+% e, adiante, "os blocos disjuntos", "Blocos de pós-treinamento", "Blocos por lote", "16 blocos",
+% "de quatro blocos cada", "lote efetivo de 16 blocos" e "os 4.743 blocos".
 Para o pós-treinamento, as linhas da partição de treino do WikiText-2 foram concatenadas em
-um único texto, tokenizado e dividido em blocos contíguos e disjuntos de 512
-\textit{tokens}, isto é, sem sobreposição entre blocos; o resto final, menor que um bloco,
-foi descartado. Resultaram 4.743 blocos, ou 2.428.416 \textit{tokens}. É o procedimento
+um único texto, tokenizado e dividido em segmentos contíguos e disjuntos de 512
+\textit{tokens}, isto é, sem sobreposição entre segmentos; o resto final, menor que um
+segmento, foi descartado. Resultaram 4.743 segmentos, ou 2.428.416 \textit{tokens}. É o procedimento
 indicado na documentação da biblioteca \texttt{transformers} para o \textit{fine-tuning}
 de modelos de linguagem causais, como o GPT-2 \cite{HuggingFaceCLM}.
 
@@ -1546,7 +1551,7 @@ e entra no cálculo uma única vez.
 No pós-treinamento, o objetivo é ajustar os pesos a partir do texto, usando cada
 \textit{token} como alvo de previsão uma vez por época. Previsões com pouco contexto não
 prejudicam esse objetivo, pois também são exemplos legítimos da tarefa de prever o próximo
-\textit{token}, e os blocos disjuntos o atingem sem desperdício: cada \textit{token} é alvo
+\textit{token}, e os segmentos disjuntos o atingem sem desperdício: cada \textit{token} é alvo
 exatamente uma vez, e cada passagem do modelo aproveita todas as previsões que produz.
 Usar no pós-treinamento as janelas da avaliação levaria a uma de duas situações, ambas
 desvantajosas. Se todos os \textit{tokens} de cada janela contassem na perda, cada
@@ -1573,10 +1578,10 @@ idênticos nas sete configurações.
 \hline
 \textbf{Parâmetro} & \textbf{Valor} \\
 \hline
-Blocos de pós-treinamento (512 \textit{tokens} cada) & 4.743 \\
-Blocos por lote & 4 \\
+Segmentos de pós-treinamento (512 \textit{tokens} cada) & 4.743 \\
+Segmentos por lote & 4 \\
 Lotes acumulados por passo do otimizador & 4 \\
-Lote efetivo por passo & 16 blocos (8.192 \textit{tokens}) \\
+Lote efetivo por passo & 16 segmentos (8.192 \textit{tokens}) \\
 Passos do otimizador & 297 (uma época) \\
 Otimizador & AdamW \\
 Taxa de aprendizado máxima & $5 \times 10^{-5}$ \\
@@ -1591,11 +1596,11 @@ Semente aleatória & 42 \\
 \fonte{Elaboração própria.}
 \end{table}
 
-Os gradientes de quatro lotes consecutivos, de quatro blocos cada, foram acumulados antes
-de cada passo do otimizador, o que equivale a um lote efetivo de 16 blocos; a perda de
+Os gradientes de quatro lotes consecutivos, de quatro segmentos cada, foram acumulados antes
+de cada passo do otimizador, o que equivale a um lote efetivo de 16 segmentos; a perda de
 cada lote foi dividida por quatro, de modo que o gradiente acumulado correspondesse à
 média dos lotes, e não à soma. O número de passos foi calculado para corresponder a uma
-época, isto é, a uma passagem pelo conjunto de pós-treinamento: os 4.743 blocos, divididos em lotes efetivos de 16,
+época, isto é, a uma passagem pelo conjunto de pós-treinamento: os 4.743 segmentos, divididos em lotes efetivos de 16,
 resultam em 297 passos, com arredondamento para cima.
 
 O otimizador AdamW \cite{Loshchilov2019} aplica o decaimento de pesos separadamente da

@@ -73,7 +73,7 @@ Tecnicamente, o fenômeno se manifesta durante o treinamento como gradiente desa
 matrizes de peso e, quando esses valores são pequenos, encolhem até se aproximarem de zero
 \cite{Bengio1994}. É a limitação conhecida como incapacidade de lidar com
 dependências de longo alcance. Arquiteturas posteriores, como as redes LSTM
-(\textit{Long Short-Term Memory}), atenuaram o esquecimento por meio de mecanismos que
+(\textit{Long Short-Term Memory}), reduziram o esquecimento por meio de mecanismos que
 regulam o que deve ser mantido ou descartado \cite{Hochreiter1997}, mas não resolveram o
 segundo problema.
 
@@ -392,7 +392,7 @@ inteira \cite{Jurafsky2025}. Dada a sequência ``O aluno abriu o'', um modelo de
 alta probabilidade a \textit{tokens} como ``livro'', ``caderno'' ou ``computador'', e baixa
 probabilidade a \textit{tokens} como ``foguete'' ou ``plutônio''.
 
-Os modelos de linguagem de grande escala (\textit{Large Language Models} --- LLMs)
+Os modelos de linguagem de grande escala (LLMs)
 correspondem a modelos de linguagem construídos com redes neurais profundas, em particular com
 a arquitetura \textit{Transformer}. Eles são de grande escala tanto por possuírem muitas
 camadas e muitos parâmetros quanto por serem pré-treinados sobre grandes volumes de texto
@@ -517,19 +517,26 @@ multi-cabeça e a rede totalmente conectada. Outros autores denominam essa mesma
 \cite{Jurafsky2025}. Para evitar essa ambiguidade, adotam-se neste trabalho os seguintes
 termos:
 
+% AJUSTE (04/12/2026) — a pedido do Enzo: os itens Bloco e Camada viram um só, porque designam a
+% mesma unidade; três itens sugeriam três conceitos, e o leitor só descobria no segundo que os
+% dois primeiros eram iguais. "Bloco" fica como sinônimo, nome de parte da literatura (Jurafsky2025,
+% citado no parágrafo anterior), e "camada", como o termo adotado. Texto anterior: "\item \textbf{Bloco:} unidade que se
+% repete ao longo da arquitetura. Cada bloco recebe [...] próprios parâmetros. \item
+% \textbf{Camada:} nome adotado neste trabalho para cada bloco, considerado como unidade de
+% análise. Camada e bloco designam, portanto, a mesma unidade, como na terminologia de
+% \citeonline{Vaswani2017}. No GPT-2 \textit{small}, as 12 camadas são numeradas [...]".
 \begin{itemize}
-    \item \textbf{Bloco:} unidade que se repete ao longo da arquitetura. Cada bloco recebe as
-          representações de todos os \textit{tokens}, aplica a elas a atenção multi-cabeça e o
-          MLP, com as respectivas normalizações e conexões residuais, e entrega
-          representações de mesma dimensão ao bloco seguinte. Todos os blocos de um modelo têm
-          a mesma estrutura, mas cada um tem os seus próprios parâmetros.
-    \item \textbf{Camada:} nome adotado neste trabalho para cada bloco, considerado como
-          unidade de análise. Camada e bloco designam, portanto, a mesma unidade, como na
-          terminologia de \citeonline{Vaswani2017}. No GPT-2 \textit{small}, as 12 camadas são
-          numeradas de 0 a 11, na ordem em que processam a entrada, conforme a indexação
-          adotada na implementação. É nessa unidade que se definem a análise de sensibilidade
-          por camada e as taxas de poda por camada.
-    \item \textbf{Componente:} cada parte interna de um bloco, isto é, a atenção multi-cabeça,
+    \item \textbf{Camada (ou bloco):} unidade que se repete ao longo da arquitetura. Cada
+          camada recebe as representações de todos os \textit{tokens}, aplica a elas a atenção
+          multi-cabeça e o MLP, com as respectivas normalizações e conexões residuais, e entrega
+          representações de mesma dimensão à camada seguinte. Todas as camadas de um modelo têm
+          a mesma estrutura, mas cada uma tem os seus próprios parâmetros. Adota-se o termo
+          camada, e bloco, empregado por parte da literatura, é tomado como sinônimo. É nessa
+          unidade que se definem a análise de sensibilidade por camada e as taxas de poda por
+          camada. No GPT-2 \textit{small}, as 12 camadas são numeradas de 0 a 11, na ordem em que processam a
+          entrada, conforme a indexação adotada na implementação.
+    % AJUSTE (04/12/2026) — "parte interna de um bloco" passa a "de uma camada", termo adotado.
+    \item \textbf{Componente:} cada parte interna de uma camada, isto é, a atenção multi-cabeça,
           o MLP, as duas normalizações de camada e as conexões residuais. A expressão
           ``normalização de camada'', tradução consagrada de \textit{layer normalization},
           designa uma operação e não se refere às camadas assim definidas.

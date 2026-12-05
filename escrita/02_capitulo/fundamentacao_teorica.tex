@@ -73,7 +73,7 @@ emprego, e emite um parecer. Esses pareceres não têm todos o
 mesmo valor, pois a comissão confia mais em uns avaliadores do que em outros, e a decisão
 final combina todos eles, ponderados por essa confiança. Em uma rede neural, cada nó é um
 desses avaliadores e o peso de cada conexão é exatamente a confiança depositada naquele
-parecer. A diferença essencial é que a rede não recebe essas confianças prontas: ela as
+parecer. A diferença essencial é que a rede não recebe essas confianças prontas, ela as
 descobre sozinha, por tentativa e erro, a partir dos dados.
 % AJUSTE (04/12/2026) — pelo mesmo motivo (FUN-N13): "ao longo do treinamento" passa a "a partir
 % dos dados", e a vírgula entre as duas orações passa a dois-pontos. Texto anterior: "[...]
@@ -424,8 +424,12 @@ razão que este trabalho concentra-se na eficiência da inferência.
 
 Essa redundância não é um defeito, mas uma consequência do modo como esses modelos são
 construídos. Como não se sabe de antemão quantos parâmetros a tarefa exige, projeta-se a
-rede com folga generosa, do mesmo modo que se dimensiona uma instalação elétrica para uma
-carga muito acima da que será efetivamente usada. A folga facilita o pré-treinamento, mas
+% AJUSTE (04/12/2026) — a pedido do Enzo: sai a analogia da instalação elétrica, e "rede com
+% folga. A folga facilita" passa a "rede com mais parâmetros do que o necessário. Essa folga
+% facilita", para não repetir "folga" e dizer o que ela é. Texto anterior: "projeta-se a rede com
+% folga generosa, do mesmo modo que se dimensiona uma instalação elétrica para uma carga muito
+% acima da que será efetivamente usada. A folga facilita o pré-treinamento, mas [...]".
+rede com mais parâmetros do que o necessário. Essa folga facilita o pré-treinamento, mas
 permanece no modelo depois que ele já aprendeu --- e é justamente essa sobra que as
 técnicas de compressão procuram eliminar.
 
@@ -435,7 +439,7 @@ técnicas de compressão procuram eliminar.
 % alternativas descartadas do Desenvolvimento, a quantização e a destilação.
 \modificado{Entre as famílias de técnicas de compressão, destacam-se três, mencionadas ao longo deste trabalho:}
 \begin{itemize}
-    \item \textbf{Quantização (Quantization):} \modificado{reduz o número de \textit{bits} utilizados para representar cada peso do modelo. Em vez de pontos flutuantes de 32 bits, os parâmetros passam a ser representados com precisão reduzida (16 ou 8 bits, por exemplo), o que diminui o tamanho do modelo e pode acelerar operações em \textit{hardware} que suporta aritmética de menor precisão \cite{Jacob2018}. O equivalente cotidiano é anotar preços arredondados: registrar R\$ 20 em vez de R\$ 19,99 ocupa menos espaço e agiliza as contas, e na maioria das situações a diferença é irrelevante.}
+    \item \textbf{Quantização (Quantization):} \modificado{reduz o número de \textit{bits} utilizados para representar cada peso do modelo. Em vez de pontos flutuantes de 32 bits, os parâmetros passam a ser representados com precisão reduzida (16 ou 8 bits, por exemplo), o que diminui o tamanho do modelo e pode acelerar operações em \textit{hardware} que suporta aritmética de menor precisão \cite{Jacob2018}.}
     \item \textbf{Destilação de Conhecimento (Knowledge Distillation):} \modificado{proposta por \citeonline{Hinton2015}, é uma metodologia de treinamento em que um modelo menor (\textit{aluno}) aprende a partir de um modelo maior e mais preciso (\textit{professor}). O aluno é treinado não apenas para acertar os rótulos verdadeiros, mas também para imitar a distribuição de saída do professor, resultando em um modelo compacto que, frequentemente, alcança acurácia superior à que teria se fosse treinado do zero.}
     \item \textbf{Poda Neural (Neural Pruning):} \modificado{processo de remoção de pesos --- ou de estruturas maiores, como cabeças de atenção ou neurônios --- que contribuem pouco para a saída do modelo. É a técnica central deste trabalho e será detalhada na Seção a seguir.}
 \end{itemize}
@@ -681,8 +685,7 @@ o critério avalia a coluna inteira, e não cada peso isoladamente.
 A distinção entre as duas categorias é o que separa um ganho real de um ganho apenas
 contábil, e uma analogia com um livro a torna evidente. A poda não estruturada equivale a
 apagar palavras espalhadas por todas as páginas: o texto fica mais enxuto, mas o livro
-continua com o mesmo número de páginas, e quem for lê-lo ainda terá de folhear todas elas
---- inclusive as partes apagadas. A poda estruturada equivale a arrancar capítulos
+continua com o mesmo número de páginas, e quem for lê-lo ainda terá de folhear todas elas, inclusive as partes apagadas. A poda estruturada equivale a arrancar capítulos
 inteiros: o livro encolhe de fato, pesa menos e é percorrido em menos tempo. Como o
 \textit{hardware} convencional não sabe pular um espaço em branco no meio de uma
 multiplicação, apenas a segunda forma se converte em redução efetiva de tempo e de energia.

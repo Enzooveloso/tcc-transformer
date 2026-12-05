@@ -489,17 +489,26 @@ consumiu cerca de 1.287~MWh \cite{Patterson2021}.
 % em medições realizadas entre 2019 e 2021, cerca de três quintos da energia consumida por
 % aprendizado de máquina corresponderam à inferência \cite{Patterson2022}. Na Meta, cerca de 70\%
 % da capacidade de potência da infraestrutura de IA era destinada à inferência \cite{Wu2022}."
+% AJUSTE (04/12/2026) — sai o exemplo do BLOOM, a pedido do Enzo. Com baixo volume de uso, ele
+% mostrava o pré-treinamento predominando (23 anos para a inferência igualá-lo), o contrário do que
+% o parágrafo sustenta, e ocupava mais espaço que o exemplo do ChatGPT. O Marcelo comentou o BLOOM
+% (INT-05; D-10 o manteve) na versão de 16-22/11, quando ele era o único dado de inferência; o
+% ChatGPT (deVries2023), que entrou depois, responde ao pedido dele (dado dimensionado e ligado à
+% justificativa) sem o contraexemplo. A frase do ChatGPT perde o "no entanto" e passa a decorrer
+% da anterior. Luccioni2022 deixa de ser citado no texto. Texto que saiu: "No BLOOM, um LLM com 176
+% bilhões de parâmetros, o pré-treinamento final consumiu cerca de 433~MWh, e a disponibilização do
+% modelo por uma interface de inferência consumiu 914~kWh em aproximadamente 18 dias, com 230.768
+% requisições atendidas \cite{Luccioni2022}. Nesse volume de uso, seriam necessários
+% aproximadamente 23 anos de operação para que a inferência consumisse a mesma energia que o
+% pré-treinamento. Os modelos comerciais, no entanto, atendem a volumes de requisições muito
+% maiores. \citeonline{deVries2023} estimou [...]".
 O consumo de energia, entretanto, não se encerra no pré-treinamento. Depois de pré-treinado, o
 modelo é executado a cada requisição recebida, etapa denominada inferência. O pré-treinamento é
 realizado uma vez, ou poucas vezes, para cada modelo. A inferência, por sua vez, repete-se a cada
 requisição durante todo o período de utilização do modelo. Assim, embora uma única inferência
 exija muito menos computação que o pré-treinamento, o consumo total da inferência cresce com o
-número de requisições atendidas \cite{Luccioni2024}. No BLOOM, um LLM com 176 bilhões de
-parâmetros, o pré-treinamento final consumiu cerca de 433~MWh, e a disponibilização do modelo por
-uma interface de inferência consumiu 914~kWh em aproximadamente 18 dias, com 230.768 requisições
-atendidas \cite{Luccioni2022}. Nesse volume de uso, seriam necessários aproximadamente 23 anos
-de operação para que a inferência consumisse a mesma energia que o pré-treinamento. Os modelos
-comerciais, no entanto, atendem a volumes de requisições muito maiores. \citeonline{deVries2023}
+número de requisições atendidas \cite{Luccioni2024}. Nos modelos comerciais, que atendem a
+volumes muito grandes de requisições, esse consumo torna-se expressivo: \citeonline{deVries2023}
 estimou que o ChatGPT consumia cerca de 564~MWh por dia, valor que, em pouco mais de dois dias,
 ultrapassa a energia estimada para todo o pré-treinamento do GPT-3. Em escala mundial, o consumo
 de energia relacionado à IA já se deslocou de forma decisiva do pré-treinamento e do
