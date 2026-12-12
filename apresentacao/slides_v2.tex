@@ -212,20 +212,32 @@
 
 % Ordem de apresentação (22 slides; INSTRUCOES.md, seção 9). A ordem segue a lista
 % do Enzo de 22/11/2026, com os acréscimos que ele aceitou.
-\input{blocos_v2/abertura}       % 1      capa
-\input{blocos_v2/contexto}       % 2      custos de treinamento e de inferência
-\input{blocos_v2/fundamentacao}  % 3-5    poda e granularidades; GPT-2; distribuição entre camadas
-\input{blocos_v2/problema}       % 6-7    os dois aspectos avaliados; objetivo e etapas
-\input{blocos_v2/estrategias}    % 8-10   poda por magnitude; poda por norma L1; diferenças
-\input{blocos_v2/sensibilidade}  % 11-12  análise de sensibilidade: a técnica; a regra
-\input{blocos_v2/finetuning}     % 13     papel do fine-tuning no trabalho
 % OCULTOS (30/11/2026): a pedido do Enzo, a apresentação ia só até o slide 13 (fine-tuning).
 % AJUSTE (05/12/2026) — a pedido do Enzo, com a monografia entregue à banca: os slides 14 a 22
 % voltam e são alinhados ao PDF final (Resultados por etapas: poda sem otimização, poda com
 % otimização, fine-tuning; conclusões pelos dois aspectos da Introdução, sem as perguntas
 % (A) e (B), que saíram da monografia em 04/12/2026).
-\input{blocos_v2/resultados}     % 14-19  poda sem otimização; poda com otimização; fine-tuning
-\input{blocos_v2/conclusoes}     % 20
-\input{blocos_v2/encerramento}   % 21-22  contribuições e trabalhos futuros; encerramento
+% AJUSTE (07/12/2026) — reordenação por etapa, a pedido do Enzo (INSTRUCOES.md, seção 9.15):
+% cada resultado vem logo depois do método da sua etapa, na ordem das etapas do slide 7 e do
+% Capítulo 6, em vez de todos os métodos (8 a 13) antes de todos os resultados (14 a 19). Os
+% rodapés já encadeavam nessa ordem. Ordem anterior: estratégias (8-10), sensibilidade (11-12),
+% fine-tuning (13), resultados (14-19). Correspondência antiga -> nova: 14 -> 11; 11 -> 12;
+% 12 -> 13; 15 -> 14; 16 -> 15; 17 -> 16; 18 -> 17; 13 -> 18; os demais não mudam.
+\input{blocos_v2/abertura}        % 1      capa
+\input{blocos_v2/contexto}        % 2      custos de treinamento e de inferência
+\input{blocos_v2/fundamentacao}   % 3-5    poda e granularidades; GPT-2; distribuição entre camadas
+\input{blocos_v2/problema}        % 6-7    os dois aspectos avaliados; objetivo e etapas
+% Etapa 2 — poda sem otimização (aspecto 1)
+\input{blocos_v2/estrategias}     % 8-10   poda por magnitude; poda por norma L1; diferenças
+\input{blocos_v2/resultados_sem}  % 11     custo e energia
+% Etapa 3 — poda com otimização (aspecto 2)
+\input{blocos_v2/sensibilidade}   % 12-13  análise de sensibilidade: a técnica; a regra
+\input{blocos_v2/resultados_com}  % 14-17  perfil; esquema resultante; estruturada; magnitude
+% Etapa 4 — fine-tuning de recuperação
+\input{blocos_v2/finetuning}      % 18     papel do fine-tuning no trabalho
+\input{blocos_v2/resultados_ft}   % 19     resultados do fine-tuning
+\input{blocos_v2/limitacoes}      % 20     limitações (07/12/2026)
+\input{blocos_v2/conclusoes}      % 21
+\input{blocos_v2/encerramento}    % 22-23  contribuições e trabalhos futuros; encerramento
 
 \end{document}

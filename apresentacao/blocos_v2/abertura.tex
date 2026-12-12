@@ -11,6 +11,13 @@
 % =============================================================================
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture, overlay]
+  % AJUSTE (11/12/2026), a pedido do Enzo: símbolo da UFVJM no canto superior direito, alinhado
+  % ao nome da universidade, nas cores originais (círculo verde-claro, faixa e sigla em
+  % azul), a partir da imagem enviada pelo Enzo: logo_ufvjm.png. Antes, no mesmo dia, era um
+  % recorte da contracapa da monografia (escrita/figuras/capa-final-ufvjm.png), primeiro
+  % recolorido de azul e depois branco sobre verde, ambos descartados.
+  \node[anchor=north east, inner sep=0pt] at ([xshift=-9mm, yshift=-6mm]current page.north east)
+    {\includegraphics[height=13mm]{logo_ufvjm.png}};
   % taxas por camada de R3, altura máxima de 34 mm para 100%
   \begin{scope}[shift={([xshift=-9mm, yshift=22mm]current page.south east)}]
     \foreach \r [count=\i from 0] in {1.97,83.64,45.77,43.13,36.17,46.81,

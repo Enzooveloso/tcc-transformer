@@ -1,0 +1,37 @@
+% !TeX root = ../slides_v2.tex
+% =============================================================================
+% Limitações — um slide (20), antes das Conclusões. Feito em 07/12/2026, a pedido do Enzo:
+% "um slide antes do de conclusão, em que fale de forma um pouco generalista as limitações,
+% os MAS". Motivo: a apresentação mostrava só o lado favorável, e a banca, que leu o PDF,
+% conhece as ressalvas; declará-las antes das conclusões pesa menos do que vê-las cobradas.
+% Fonte: Capítulo 7, Seção 7.2 (Limitações), na mesma ordem e com as mesmas cinco
+% limitações, resumidas. A quinta inclui o fine-tuning a 10%, que até aqui ficava fora dos
+% slides (INSTRUCOES.md, seção 3.2, ponto 2); a redação segue a da Seção 7.2 ("não permite
+% distinguir os dois esquemas"). Detalhe de cada uma: material de apoio, d:limitacoes.
+% =============================================================================
+\begin{frame}
+\framesubtitle{Limitações}
+\frametitle{As conclusões valem dentro de um recorte limitado}
+\vspace{2mm}
+{\fontsize{8.5}{10.6}\selectfont
+\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4mm}
+                 >{\raggedright\arraybackslash}p{36mm}
+                 >{\raggedright\arraybackslash}p{88mm}@{}}
+\passoMet{1} & \textbf{Recorte experimental} & Um modelo, uma base de dados e uma GPU sem
+  suporte a operações esparsas; cada varredura foi executada uma vez, e o limiar de 10\% é
+  um critério declarado devido a isso. \\
+\passoMet{2} & \textbf{Estratégias de poda} & Os dois critérios usam só os pesos; as
+  estratégias que usam dados, como o SparseGPT e o Wanda, não foram avaliadas. \\
+\passoMet{3} & \textbf{Perfil de sensibilidade} & Mede cada camada isolada, e os danos não
+  se somam: vale como ordenação, não como previsão. \\
+\passoMet{4} & \textbf{Regra das taxas} & A partir de 60\% de taxa de poda, o teto deixa de
+  diferenciar as camadas; a intensidade $\beta$ mais adequada diferiu entre as estratégias e
+  não foi determinada. \\
+\passoMet{5} & \textbf{Pós-treinamento} & Uma época e uma semente; a 10\%, a diferença
+  após o \ft{} não permite distinguir os dois esquemas de poda. \\
+\end{tabular}}
+\vfill
+\mensagem{As limitações não mudam os valores medidos, mas delimitam até onde as conclusões
+podem ser generalizadas.}
+\end{frame}

@@ -152,4 +152,13 @@ com a menor perda de desempenho preditivo.\par}
   \end{scope}
 \end{tikzpicture}
 \vfill
+% AJUSTE (07/12/2026): volta a informação mínima para ler os resultados, que saiu com a nota
+% do slide 4 e o rodapé "Recorte" deste slide em 02/12/2026 (commit 7495c0a), sem que outro
+% slide a retomasse: a perplexity aparecia sem definição no slide da análise de sensibilidade
+% e a medição de energia só no de custo e energia. Fica aqui porque é o resultado da Etapa 1
+% (modelo base) e vale para as etapas seguintes. Fontes: Seções 4.1.3 e 5.1.3.1 (perplexity, "quanto
+% menor, melhor", no Quadro 2), Seção 5.1.3.3 (CodeCarbon), 4.1.1 (Tesla T4) e Tabela 9 (25,17).
+% AJUSTE (07/12/2026, mais tarde) — a pedido do Enzo, o rodapé sai do slide. Texto removido:
+% "Avaliação: perplexity no WikiText-2 (quanto menor, melhor; modelo base: 25,17) e energia
+% medida pela CodeCarbon, na GPU Tesla T4."
 \end{frame}

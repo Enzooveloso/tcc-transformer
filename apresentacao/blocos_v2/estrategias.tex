@@ -24,7 +24,12 @@
 % -----------------------------------------------------------------------------
 \begin{frame}
 \framesubtitle{Poda por magnitude (não estruturada)}
-\frametitle{A poda por magnitude anula os pesos de menor $|w|$}
+% AJUSTE (07/12/2026): "anula" passa a "zera", verbo do PDF final e do passo 3 deste slide;
+% a mensagem ganha a condição do PDF ("em uma GPU sem suporte a operações esparsas", Seções
+% 7.1 e 7.2). Textos anteriores: título "A poda por magnitude anula os pesos de menor |w|";
+% mensagem "A matriz conserva as dimensões: a GPU multiplica também os zeros, e o custo não
+% diminui."
+\frametitle{A poda por magnitude zera os pesos de menor $|w|$}
 \vspace{3.5mm}
 \begin{tikzpicture}[x=1mm, y=1mm,
   matriz/.style={matrix of nodes, nodes in empty cells, ampersand replacement=\&,
@@ -96,6 +101,9 @@
 \end{columns}}
 \vspace{2mm}
 \vfill
+% AJUSTE (07/12/2026, mais tarde) — a pedido do Enzo, sai da mensagem "sem suporte a operações
+% esparsas,". Texto anterior: "A matriz conserva as dimensões: sem suporte a operações esparsas,
+% a GPU multiplica também os zeros, e o custo não diminui."
 \mensagem{A matriz conserva as dimensões: a GPU multiplica também os zeros, e o custo não
 diminui.}
 \end{frame}
@@ -189,11 +197,8 @@ diminui.}
      \textbf{Norma $L_1$}: soma dos $|w|$ da coluna, da linha e do viés do neurônio.};
 \end{tikzpicture}
 \vspace{1mm}
-
-{\fontsize{8.5}{10.6}\selectfont\raggedright
-\textbf{Cabeças de atenção}: o mesmo, com 192 colunas de entrada e 64 linhas de saída por
-cabeça.\par}
-\vspace{1mm}
+% AJUSTE (07/12/2026) — a pedido do Enzo, sai do slide a frase "Cabeças de atenção: o mesmo,
+% com 192 colunas de entrada e 64 linhas de saída por cabeça."
 \nota{Camada hipotética, a 50\%.}
 \vfill
 \mensagem{As matrizes ficam menores e densas: menos operações e menos memória na GPU.}
@@ -217,12 +222,15 @@ Categoria            & não estruturada               & estruturada \\
 Granularidade        & fina: cada peso               & grossa: cabeça de atenção ou neurônio do MLP \\
 Critério de poda     & $|w|$ de cada peso            & soma dos $|w|$ de cada estrutura \\
 % AJUSTE (05/12/2026): concordância ("estruturas inteira" passa a "estruturas inteiras").
-O que sai            & pesos anulados                & estruturas inteiras removidas \\
+% AJUSTE (07/12/2026): "pesos anulados" passa a "pesos zerados" (PDF final); entra a nota
+% com a condição do custo (Seções 7.1 e 7.2: GPU sem suporte a operações esparsas).
+O que sai            & pesos zerados                 & estruturas inteiras removidas \\
 Matrizes após a poda & mesmo tamanho                 & menores e densas \\
 Custo de inferência  & inalterado                    & menos FLOPs, memória e tempo \\
 \bottomrule
 \end{tabular*}}
-\vspace{4mm}
+\vspace{1mm}
+\vspace{2mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.48\textwidth}
 \numerotexto{10 taxas de poda}{De 0\% a 90\%, para cada estratégia e cada esquema de

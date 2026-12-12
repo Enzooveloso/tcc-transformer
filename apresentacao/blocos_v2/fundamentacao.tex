@@ -104,7 +104,10 @@ e a \textbf{granularidade} define o que sai.\par}
   \node[desc] at (0,-26) {a espessura de cada conexão\\representa o valor absoluto
     $|w|$};
   \node[tit, text=contextoA] at (52,-22) {Poda não estruturada};
-  \node[desc] at (52,-26) {granularidade fina: anula pesos\\individuais; os neurônios
+  % AJUSTE (07/12/2026): "anula" passa a "zera", verbo do PDF final ("Na poda não
+  % estruturada, pesos individuais são zerados", Introdução). Texto anterior: "granularidade
+  % fina: anula pesos individuais; os neurônios ficam".
+  \node[desc] at (52,-26) {granularidade fina: zera pesos\\individuais; os neurônios
     ficam};
   \node[tit, text=destaque] at (102,-22) {Poda estruturada};
   \node[desc] at (102,-26) {granularidade grossa: remove o\\neurônio inteiro, com suas

@@ -5,7 +5,8 @@
 % S1 traz a definição e as duas fases (Figura fig:fluxo_sensibilidade da Metodologia,
 % redesenhada); S2 traz a regra passo a passo, com o exemplo numérico da Metodologia
 % (Tabela tab:exemplo_alocacao), e os parâmetros adotados.
-% O perfil medido e as taxas resultantes ficam nos Resultados (slides 15 e 16).
+% O perfil medido e as taxas resultantes ficam nos Resultados (slides 14 e 15; antes da
+% reordenação de 07/12/2026, 15 e 16).
 % AJUSTE (28/11/2026) — terminologia da monografia revista em 28/11/2026 (orientador e
 % Enzo): "retreinamento" passa a "pós-treinamento", "qualidade" a "desempenho
 % preditivo", "regra explícita" e "tradicionais" saem (a proposta é o esquema de poda
@@ -89,7 +90,11 @@ saem.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4mm}
                  >{\raggedright\arraybackslash}p{88mm}
                  *{4}{>{\centering\arraybackslash}p{8.5mm}}@{}}
- & & \multicolumn{4}{c}{\color{tintaSec}Exemplo a 30\%, por camada} \\
+% AJUSTE (07/12/2026): o exemplo é de um modelo hipotético de quatro camadas, com valores
+% ilustrativos (Tabela 2 da Metodologia); o rótulo anterior, "Exemplo a 30%, por camada",
+% deixava ler as colunas como as camadas 0 a 3 do GPT-2, e o perfil real (camada 0 a mais
+% sensível) contradiz o exemplo (camada 2 a mais sensível).
+ & & \multicolumn{4}{c}{\color{tintaSec}Modelo hipotético, a 30\%} \\
  &  & \excluido{0} & \excluido{1} & \excluido{2} & \excluido{3} \\
 \midrule
 \passoMet{1} & \textbf{Medir a degradação} (fase 1, uma vez por
