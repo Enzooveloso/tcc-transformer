@@ -27,7 +27,7 @@ arquiteturas que processavam a sequência elemento por elemento, um \textit{toke
 todos os \textit{tokens} da sequência em paralelo. Esta seção apresenta, de forma
 progressiva, os conceitos necessários para compreender a arquitetura utilizada neste
 trabalho: as limitações das abordagens anteriores, o mecanismo de atenção, a operação
-de autoatenção e sua versão multi-cabeça, a estrutura de cada bloco da rede, os modelos de
+de autoatenção e sua versão multicabeça, a estrutura de cada bloco da rede, os modelos de
 linguagem e o modelo GPT-2 \cite{Radford2019}, que é o objeto central dos experimentos de poda,
 e, finalmente, a organização desse modelo em camadas, blocos e componentes.
 % AJUSTE (25/11/2026) — comentário do orientador ao 1º parágrafo do 2.3.4, que vale para toda a
@@ -155,7 +155,9 @@ vez, cada uma restrita às anteriores pela máscara causal. Na geração de text
 \textit{tokens} são produzidos um por vez, e cada novo \textit{token} depende dos que foram
 gerados antes \cite{Jurafsky2025}.
 
-\subsection{Autoatenção e Atenção Multi-Cabeça}\label{subsec:autoatencao}
+% AJUSTE (18/12/2026) — sugestão da banca: "multi-cabeça" passa a "multicabeça", sem hífen,
+% pelo Acordo Ortográfico de 1990, em todo o texto (este capítulo e a Metodologia).
+\subsection{Autoatenção e Atenção Multicabeça}\label{subsec:autoatencao}
 % AJUSTE (25/11/2026) — comentário do orientador ao 1º parágrafo: os pesos de atenção não são
 % determinados pela função gramatical das palavras, e nada garante que o sujeito receba o maior
 % peso, porque os valores dependem das representações aprendidas, da camada, da cabeça e do
@@ -201,9 +203,10 @@ contribui para o resultado final, que é obtido pela soma ponderada dos valores.
 Essa operação completa é denominada \textit{Scaled Dot-Product Attention} (atenção por
 produto escalar escalado) e é definida formalmente por \cite{Vaswani2017}:
 
-\[
+% AJUSTE (18/12/2026) — sugestão da banca: a equação passa a ser numerada, como as demais.
+\begin{equation}\label{eq:atencao}
     \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
-\]
+\end{equation}
 
 % AJUSTE (04/12/2026) — revisão final (FUN-N01; D-12): a representação de cada posição é
 % contextualizada pelos tokens que ela pode consultar, e não por "o restante da sequência".
@@ -225,9 +228,9 @@ consultar.
 % referências pronominais, e assim por diante."
 Uma única operação de atenção, porém, captura apenas um tipo de relação entre os
 \textit{tokens} de cada vez. Para superar essa limitação, \citeonline{Vaswani2017} propõem a atenção
-multi-cabeça (\textit{multi-head attention}). A analogia é a seguinte: se a atenção
+multicabeça (\textit{multi-head attention}). A analogia é a seguinte: se a atenção
 simples é como um único leitor relendo a frase em busca de relações entre os \textit{tokens}, a
-atenção multi-cabeça é como $h$ leitores independentes, cada um podendo se concentrar em um tipo
+atenção multicabeça é como $h$ leitores independentes, cada um podendo se concentrar em um tipo
 diferente de relação. No exemplo anterior, um leitor poderia focar na concordância entre
 ``gato'' e ``dormiu'', outro na referência do pronome ``que'' a ``gato'', e assim por
 diante. Assim como no exemplo da autoatenção, essa divisão é apenas ilustrativa: as cabeças
@@ -270,7 +273,7 @@ degradação significativa da qualidade das predições.
 Para entender como o \textit{Transformer} processa informação em profundidade, é útil
 pensar em cada bloco como uma ``estação de trabalho'' em uma linha de montagem. Na
 primeira bancada, os \textit{tokens} trocam informações entre si por meio da atenção
-multi-cabeça. Cada \textit{token} atualiza sua representação consultando os \textit{tokens}
+multicabeça. Cada \textit{token} atualiza sua representação consultando os \textit{tokens}
 anteriores e sua própria posição. Na segunda bancada, cada \textit{token} refina
 individualmente sua própria representação, de forma independente dos outros, por meio de uma
 rede totalmente conectada.
@@ -281,7 +284,7 @@ são empilhados, fazendo com que as representações dos \textit{tokens} se torn
 progressivamente mais ricas e abstratas a cada andar.
 
 O primeiro componente de cada bloco é a
-atenção multi-cabeça, já apresentada na seção anterior, responsável por
+atenção multicabeça, já apresentada na seção anterior, responsável por
 integrar à representação de cada \textit{token} informação contextual dos \textit{tokens}
 anteriores. O segundo é uma rede
 \textit{feedforward} totalmente conectada --- um MLP (\textit{multilayer perceptron})
@@ -512,7 +515,7 @@ Na literatura, o termo camada é empregado em mais de um sentido. Nas redes tota
 conectadas, apresentadas no início deste capítulo, cada camada corresponde a um conjunto de
 nós. Na arquitetura \textit{Transformer}, \citeonline{Vaswani2017} denominam camada cada
 unidade de uma pilha de unidades idênticas, composta por duas subcamadas: a atenção
-multi-cabeça e a rede totalmente conectada. Outros autores denominam essa mesma unidade bloco
+multicabeça e a rede totalmente conectada. Outros autores denominam essa mesma unidade bloco
 \textit{Transformer} e chamam de camada cada subcamada, como em ``camada de atenção''
 \cite{Jurafsky2025}. Para evitar essa ambiguidade, adotam-se neste trabalho os seguintes
 termos:
@@ -528,7 +531,7 @@ termos:
 \begin{itemize}
     \item \textbf{Camada (ou bloco):} unidade que se repete ao longo da arquitetura. Cada
           camada recebe as representações de todos os \textit{tokens}, aplica a elas a atenção
-          multi-cabeça e o MLP, com as respectivas normalizações e conexões residuais, e entrega
+          multicabeça e o MLP, com as respectivas normalizações e conexões residuais, e entrega
           representações de mesma dimensão à camada seguinte. Todas as camadas de um modelo têm
           a mesma estrutura, mas cada uma tem os seus próprios parâmetros. Adota-se o termo
           camada, e bloco, empregado por parte da literatura, é tomado como sinônimo. É nessa
@@ -536,7 +539,7 @@ termos:
           camada. No GPT-2 \textit{small}, as 12 camadas são numeradas de 0 a 11, na ordem em que processam a
           entrada, conforme a indexação adotada na implementação.
     % AJUSTE (04/12/2026) — "parte interna de um bloco" passa a "de uma camada", termo adotado.
-    \item \textbf{Componente:} cada parte interna de uma camada, isto é, a atenção multi-cabeça,
+    \item \textbf{Componente:} cada parte interna de uma camada, isto é, a atenção multicabeça,
           o MLP, as duas normalizações de camada e as conexões residuais. A expressão
           ``normalização de camada'', tradução consagrada de \textit{layer normalization},
           designa uma operação e não se refere às camadas assim definidas.
@@ -556,7 +559,7 @@ aprendida, com uma linha para cada uma das 1.024 posições da janela de context
 ao \textit{token} com a linha correspondente à sua posição \cite{Jurafsky2025}.
 
 Na segunda etapa, esses vetores atravessam os 12 blocos, em sequência. Em cada bloco, a atenção
-multi-cabeça incorpora à representação de cada \textit{token} informação dos \textit{tokens}
+multicabeça incorpora à representação de cada \textit{token} informação dos \textit{tokens}
 anteriores, e o MLP transforma a representação de cada \textit{token} individualmente. No
 GPT-2, a normalização de camada é aplicada na entrada de cada um desses dois componentes, e não
 na saída, como no \textit{Transformer} original \cite{Radford2019}. Como cada componente soma
@@ -575,7 +578,7 @@ compartilhamento de pesos e adotada também no \textit{Transformer} original
 
 A Tabela~\ref{tab:distribuicao_parametros} apresenta a distribuição dos 124.439.808 parâmetros
 do GPT-2 \textit{small} entre esses componentes, calculada a partir das dimensões do modelo. Na
-linha da atenção multi-cabeça, somam-se, nas 12 camadas, a matriz que produz a consulta, a
+linha da atenção multicabeça, somam-se, nas 12 camadas, a matriz que produz a consulta, a
 chave e o valor das 12 cabeças, de 768 por 2.304 valores, e a matriz que projeta a saída das
 cabeças, de 768 por 768, com os respectivos vieses. Na linha do MLP, somam-se as duas
 transformações lineares, de 768 para 3.072 valores e de 3.072 para 768, também com os vieses.
@@ -593,7 +596,7 @@ As normalizações de camada são 25, duas em cada camada e a normalização fin
 \hline
 \textit{Embedding} de \textit{token} & $50.257 \times 768$ & 38.597.376 & 31,02 \\
 \textit{Embedding} posicional & $1.024 \times 768$ & 786.432 & 0,63 \\
-Atenção multi-cabeça (12 camadas) & $768 \times 2.304$ e $768 \times 768$, em cada camada & 28.348.416 & 22,78 \\
+Atenção multicabeça (12 camadas) & $768 \times 2.304$ e $768 \times 768$, em cada camada & 28.348.416 & 22,78 \\
 MLP (12 camadas) & $768 \times 3.072$ e $3.072 \times 768$, em cada camada & 56.669.184 & 45,54 \\
 Normalizações de camada (25) & $2 \times 768$ em cada uma & 38.400 & 0,03 \\
 Cabeça de linguagem & compartilha a matriz do \textit{embedding} de \textit{token} & 0 & 0,00 \\

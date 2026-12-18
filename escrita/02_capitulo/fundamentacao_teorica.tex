@@ -284,7 +284,10 @@ forma matemática, atribuindo a cada peso da rede uma parcela de responsabilidad
 % correlação estatística. Correção na redação dele. Texto anterior: "Para saber como cada peso
 % individual se correlaciona com o erro, o algoritmo calcula [...]".
 \modificado{Para determinar como a função de perda varia em relação a cada peso individual, o algoritmo calcula a derivada parcial da função de perda em relação a esse peso. Com todas as derivadas obtidas, um algoritmo de otimização atualiza cada peso na direção oposta ao gradiente:}
-\adicionadomarcelo{\[ w_{novo} = w_{antigo} - \eta \cdot \frac{\partial L}{\partial w} \]}
+% AJUSTE (18/12/2026) — sugestão da banca: a equação passa a ser numerada, como as demais.
+\begin{equation}\label{eq:atualizacao_pesos}
+w_{novo} = w_{antigo} - \eta \cdot \frac{\partial L}{\partial w}
+\end{equation}
 \modificado{em que $\eta$ é a taxa de aprendizado, hiperparâmetro que controla o tamanho do ajuste aplicado a cada iteração.}
 
 Voltando ao caminhante na neblina, a taxa de aprendizado é o tamanho do passo que ele dá.

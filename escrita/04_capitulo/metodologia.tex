@@ -72,10 +72,13 @@ Este capítulo se limita à descrição metodológica das estratégias adotadas,
 % na Introdução, e a abertura passa a dizer qual etapa atende a qual objetivo, que é o que o
 % orientador confere na leitura dinâmica. Texto anterior: "A metodologia foi definida para
 % responder às perguntas (A) e (B). Responder a essas perguntas exige [...]".
+% AJUSTE (18/12/2026) — sugestão da banca: com a fusão dos objetivos c) e d) da Introdução, e)
+% passa a d), e f), a e), também na seleção das estratégias. Texto anterior: "a Etapa~3, poda com
+% otimização, aos objetivos c) e d); e a Etapa~4, [...], ao objetivo e). O objetivo f) é atendido".
 A metodologia organiza-se em quatro etapas, cada uma voltada a objetivos específicos
 apresentados na Introdução. A Etapa~1, definição do modelo base, atende ao objetivo a); a
-Etapa~2, poda sem otimização, ao objetivo b); a Etapa~3, poda com otimização, aos objetivos c)
-e d); e a Etapa~4, \textit{fine-tuning} de recuperação, ao objetivo e). O objetivo f) é atendido
+Etapa~2, poda sem otimização, ao objetivo b); a Etapa~3, poda com otimização, ao objetivo
+c); e a Etapa~4, \textit{fine-tuning} de recuperação, ao objetivo d). O objetivo e) é atendido
 pelos indicadores definidos na Etapa~1, aplicados aos modelos podados das Etapas~2 a~4.
 Atender a esses objetivos exige que modelos comprimidos por
 estratégias distintas sejam avaliados exatamente pelo mesmo conjunto de métricas, na mesma
@@ -462,6 +465,26 @@ desvio-padrão das execuções do modelo base.
 % ao lado de $\Delta E$, com a comparação pela redução relativa e o papel do desvio-padrão, como
 % nos Resultados (o desvio das 20 execuções do modelo base dentro de cada varredura).
 
+% AJUSTE (18/12/2026) — sugestão da banca (os dois documentos): o limiar de 10% só era definido nos
+% Resultados. Passa a ser definido aqui, com valor, uso, origem a posteriori e a ressalva de que não
+% é um teste estatístico; os Resultados mostram as medições que o originaram. Valor conferido em
+% codigo/resultados/magnitude.csv: a maior redução, entre tempo e energia e entre as quatro
+% varreduras da poda por magnitude, é a de energia do esquema não uniforme a 90% (9,0%).
+\textbf{Limiar de detecção:} redução relativa de tempo de inferência ou de energia acima da qual
+a diferença em relação ao modelo base é atribuída à poda, fixada em 10\%. O limiar é necessário
+porque o tempo e a energia são medidos durante a execução e podem variar mesmo quando a poda não
+altera o número de operações do modelo. Reduções de até 10\% são reportadas, mas não são
+interpretadas como efeito da poda. O mesmo limiar é aplicado às diferenças de tempo e de energia
+entre esquemas de poda à mesma taxa de poda.
+
+O valor de 10\% foi definido \textit{a posteriori}, a partir dos resultados deste trabalho, e não
+antes dos experimentos. Na poda não estruturada, que zera pesos sem remover nenhuma estrutura e
+mantém o número de FLOPs, foram medidas reduções de até 9,0\%, cuja causa não foi determinada. O
+limiar foi fixado logo acima da maior delas. Trata-se, portanto, de um critério declarado, e não
+do resultado de um teste de significância estatística, que exigiria repetir as medições em
+sessões diferentes, o que não foi feito. As medições que originaram o valor são apresentadas nos
+Resultados.
+
 \textbf{Eficiência relativa ($\eta$):} relaciona o desempenho preditivo à energia
 consumida. Como valores menores de \textit{perplexity} indicam melhor desempenho, a razão
 entre as métricas é calculada de forma inversa em relação ao modelo base:
@@ -475,9 +498,12 @@ apenas razões, esse indicador mantém a comparação energética em termos rela
 % AJUSTE (04/12/2026) — revisão final (E-25, E25-MET-06; G-02; RES-08 replicado): "limiar de detecção" e
 % "varredura" eram usados aqui antes de definidos (o limiar, nos Resultados; a varredura, na
 % Etapa 2); cada um ganha uma explicação curta no primeiro uso.
-Entretanto, quando a diferença de consumo energético está abaixo do limiar de detecção do
-protocolo, a menor redução atribuída à poda, definida nos Resultados a partir das medições do
-modelo base, $\eta$ passa a refletir predominantemente a variação
+% AJUSTE (18/12/2026) — sugestão da banca: com o limiar definido acima, sai a explicação curta, que
+% também errava a origem dele (a poda por magnitude, e não o modelo base). Texto anterior: "abaixo do
+% limiar de detecção do protocolo, a menor redução atribuída à poda, definida nos Resultados a partir
+% das medições do modelo base, $\eta$ passa [...]".
+Entretanto, quando a diferença de consumo energético está abaixo do limiar de detecção,
+$\eta$ passa a refletir predominantemente a variação
 da \textit{perplexity} e variações abaixo desse limiar.
 % AJUSTE: 04/11 — a pedido do Enzo, "ruído de medição" passa a "limiar de detecção", com
 % referência à seção que o define. O limiar segue definido nos Resultados, e não aqui, porque
@@ -619,6 +645,7 @@ proporção de elementos de menor pontuação.
 % (iii) vieses + LayerNorm = 82.944 + 38.400 = 121.344 parâmetros (0,098% de 124.439.808),
 % LayerNorm 0,08 GFLOPs; sensibilidade ancorada em Kovaleva2021 (Findings ACL 2021, que
 % inclui GPT-2). "Numericamente baratos e desproporcionalmente sensíveis" sai por ser vago.
+% AJUSTE (18/12/2026) — sugestão da banca: "multi-cabeça" passa a "multicabeça", sem hífen.
 \subsection{Parâmetros Podáveis e Não Podáveis}\label{subsec:metodologia_podaveis}
 
 A taxa de poda não é absoluta: ela é relativa aos \textbf{parâmetros podáveis}, o conjunto
@@ -628,7 +655,7 @@ configurações, qualquer que seja a estratégia ou a taxa de poda.
 
 Em modelos baseados na arquitetura \textit{Transformer}, adotam-se como podáveis, por
 convenção consolidada na literatura de poda de LLMs \cite{Frantar2023,Sun2024}, apenas as
-matrizes de peso das projeções lineares internas às camadas: as da atenção multi-cabeça,
+matrizes de peso das projeções lineares internas às camadas: as da atenção multicabeça,
 que produzem a consulta, a chave e o valor e projetam a saída das cabeças,
 e as das duas transformações lineares do MLP. É sobre essas matrizes que incidem as
 multiplicações de matriz das camadas, responsáveis pela maior parte do custo de inferência
@@ -838,7 +865,7 @@ mesmas condições permite quantificar essa relação de compromisso (\textit{tr
 não poderia ser caracterizada pela análise isolada de cada granularidade. A conversão da
 redução do número de parâmetros em redução do tempo de inferência e do consumo de energia
 corresponde ao objetivo b), e a análise conjunta do desempenho preditivo e do consumo de
-energia, ao objetivo f).
+energia, ao objetivo e).
 % AJUSTE (04/12/2026) — revisão final (E-24; GER-01; G-23): Blalock2020 era citado duas vezes no parágrafo,
 % com Li2017 entre as citações, o que impede a anáfora (ESTILO.md, seção 6: reordenar as frases).
 % As duas afirmações de Blalock2020, ambas sobre o desempenho preditivo, ficam juntas, e as de

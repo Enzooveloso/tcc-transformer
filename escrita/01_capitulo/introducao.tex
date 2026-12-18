@@ -982,9 +982,15 @@ compressão sobre o consumo de energia e sobre o desempenho preditivo.
 % decorrente dessa poda. Para isso, duas estratégias de poda, uma não estruturada e uma
 % estruturada, são implementadas e avaliadas, desenvolve-se esse esquema de poda, e os
 % resultados são comparados aos dos esquemas de poda convencionais."
-O objetivo geral deste trabalho é, portanto, estudar a poda como forma de reduzir o consumo de
-energia na inferência de um modelo de linguagem baseado na arquitetura \textit{Transformer}, com
-a menor perda de desempenho preditivo.
+% AJUSTE (18/12/2026) — sugestão da banca: "estudar" é vago e não indica um ponto a ser
+% alcançado; o verbo passa a "avaliar o efeito da poda na redução do consumo", a forma que a banca
+% propôs. O objetivo continua único, e a menor perda de desempenho preditivo continua como condição
+% (orientador, 03/12/2026). Texto anterior: "O objetivo geral deste trabalho é, portanto, estudar a
+% poda como forma de reduzir o consumo de energia na inferência de um modelo de linguagem baseado na
+% arquitetura \textit{Transformer}, com a menor perda de desempenho preditivo."
+O objetivo geral deste trabalho é, portanto, avaliar o efeito da poda na redução do consumo de
+energia na inferência de um modelo de linguagem baseado na arquitetura \textit{Transformer},
+buscando a menor perda de desempenho preditivo.
 
 % AJUSTE (25/11/2026) — comentários do orientador às alíneas: a) "critérios explícitos" soava
 % estranho: passa a "requisitos definidos antes da seleção", que é o que os critérios C1 a C6 e
@@ -1012,6 +1018,12 @@ a menor perda de desempenho preditivo.
 % estruturada, com os esquemas de poda uniforme e não uniforme, e verificar [...]"; d) "Comparar,
 % para as mesmas taxas de poda, o desempenho preditivo obtido com o esquema de poda definido a
 % partir da análise de sensibilidade e com os esquemas de poda convencionais."
+% AJUSTE (18/12/2026) — sugestão da banca: c) e d) tratavam do mesmo esquema de poda e
+% passam a uma só alínea, com o desenvolvimento e a verificação, como em b); e) passa a d), e f), a
+% e). Textos anteriores: c) "Desenvolver, para cada estratégia de poda, um esquema de poda em que as
+% taxas de poda por camada sejam calculadas a partir da análise de sensibilidade por camada."; d)
+% "Verificar se, para uma mesma estratégia de poda e uma mesma taxa de poda, a poda com análise de
+% sensibilidade reduz a perda de desempenho preditivo em relação à poda clássica."
 Para alcançar o objetivo geral, foram definidos os objetivos específicos listados a seguir.
 
 \begin{itemize}
@@ -1022,10 +1034,9 @@ Para alcançar o objetivo geral, foram definidos os objetivos específicos lista
           uma estratégia de poda estruturada, e verificar em que medida a redução do número de
           parâmetros se converte em redução do tempo de inferência e do consumo de energia.
     \item Desenvolver, para cada estratégia de poda, um esquema de poda em que as taxas de poda
-          por camada sejam calculadas a partir da análise de sensibilidade por camada.
-    \item Verificar se, para uma mesma estratégia de poda e uma mesma taxa de poda, a poda com
-          análise de sensibilidade reduz a perda de desempenho preditivo em relação à poda
-          clássica.
+          por camada sejam calculadas a partir da análise de sensibilidade por camada, e verificar
+          se, para uma mesma estratégia de poda e uma mesma taxa de poda, esse esquema reduz a
+          perda de desempenho preditivo em relação à poda clássica.
     \item Avaliar o efeito do \textit{fine-tuning} de recuperação sobre o desempenho preditivo
           de modelos podados selecionados a partir dos resultados obtidos sem pós-treinamento.
     \item Analisar conjuntamente o desempenho preditivo e o consumo de energia de todos os

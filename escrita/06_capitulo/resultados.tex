@@ -167,6 +167,13 @@
 % (B). A Seção [fine-tuning] apresenta os resultados do \textit{fine-tuning} de recuperação. Em
 % seguida, a Seção [compromisso] combina desempenho preditivo e energia nos indicadores definidos
 % na Metodologia, e a Seção [síntese] sintetiza os resultados."
+% AJUSTE (18/12/2026) — sugestão da banca: com a fusão dos objetivos c) e d) da Introdução, e)
+% passa a d), e f), a e), em todo o capítulo. Em 6.3, a abertura e o fecho tratam o desenvolvimento do
+% esquema de poda e a verificação como as duas partes do objetivo c).
+% AJUSTE (18/12/2026) — sugestão da banca: os objetivos eram retomados no início e no fim de cada
+% seção. Ficam a correspondência entre seções e objetivos nesta abertura, uma única vez, e a resposta
+% no fecho de cada seção; saem as retomadas nas aberturas das seções. A 6.1, que não tinha fecho,
+% ganha um.
 Este capítulo apresenta os resultados dos experimentos,
 organizados segundo as quatro etapas definidas na Metodologia, com uma seção para cada etapa.
 Em cada uma, as métricas são apresentadas na ordem em que a Metodologia define as três
@@ -176,10 +183,10 @@ para os modelos podados, e três aspectos do procedimento de avaliação que con
 interpretação das tabelas. A Seção~\ref{sec:res_poda_sem} apresenta os resultados da poda sem
 otimização, que atendem ao objetivo b) e servem de referência para a etapa seguinte. A
 Seção~\ref{sec:res_poda_com} apresenta os resultados da poda com otimização, baseada na análise
-de sensibilidade por camada, que atendem aos objetivos c) e d). A Seção~\ref{sec:res_finetune}
-apresenta os resultados do \textit{fine-tuning} de recuperação, que atendem ao objetivo e). Em
+de sensibilidade por camada, que atendem ao objetivo c). A Seção~\ref{sec:res_finetune}
+apresenta os resultados do \textit{fine-tuning} de recuperação, que atendem ao objetivo d). Em
 seguida, a Seção~\ref{sec:res_tradeoff} combina desempenho preditivo e energia nos indicadores
-definidos na Metodologia, o que atende ao objetivo f).
+definidos na Metodologia, o que atende ao objetivo e).
 % AJUSTE (04/12/2026) — revisão final (E-19; D-45 (a)): a Síntese dos Resultados sai, e com ela a sua
 % remissão. Texto anterior: "o que atende ao objetivo f), e a Seção [sec:res_sintese] sintetiza os
 % resultados."
@@ -241,8 +248,10 @@ definidos na Metodologia, o que atende ao objetivo f).
 % tirar em 02/12/2026 listava o conteúdo); a frase seguinte passa a começar pelo particípio, para
 % não repetir "o modelo base". Texto anterior: "O modelo base, avaliado sem nenhuma poda, é a
 % referência [...]".
-A medição do modelo base completa o objetivo a), iniciado com a seleção do modelo, da base de
-dados e das métricas, descrita na Metodologia e no Desenvolvimento. Avaliado sem nenhuma poda,
+% AJUSTE (18/12/2026) — sugestão da banca: a retomada do objetivo a) passa para o fim da seção. Texto
+% anterior: "A medição do modelo base completa o objetivo a), iniciado com a seleção do modelo, da
+% base de dados e das métricas, descrita na Metodologia e no Desenvolvimento."
+Avaliado sem nenhuma poda,
 o modelo base é a referência em relação à qual se medem a perda de
 desempenho preditivo e as reduções de custo computacional e de consumo de energia dos modelos
 podados. A exceção são os resultados do \textit{fine-tuning} de recuperação, que adotam como
@@ -456,6 +465,10 @@ computacional e do consumo de energia considera todas elas.
 % últimas frases deixam explícito que o limite vale só para as médias da comparação entre
 % esquemas de poda.
 
+As medições desta seção completam o objetivo a), iniciado com a seleção do modelo, da base de dados
+e das métricas, descrita na Metodologia e no Desenvolvimento. Elas servem de referência para a
+análise dos modelos podados, apresentada nas seções seguintes.
+
 % AJUSTE: 09/11 — citação só na primeira menção (orientador, 07/11): neste capítulo, Han2015 e
 % Li2017, quando só nomeiam o procedimento original dos métodos, dão lugar às seções do
 % Capítulo 3 que os resenham; "alocação" passa a "esquema de poda" em todo o capítulo.
@@ -538,16 +551,20 @@ computacional e do consumo de energia considera todas elas.
 % de energia. O desempenho preditivo dessas varreduras, apresentado primeiro, serve de referência
 % para os esquemas de poda com análise de sensibilidade, na seção seguinte. O custo computacional
 % e o consumo de energia, apresentados em seguida, respondem à pergunta (A)."
-A Etapa~2 atende ao objetivo específico b): aplicar a poda clássica ao modelo base, com uma
-estratégia de poda não estruturada e uma estratégia de poda estruturada, e verificar em que
-medida a redução do número de parâmetros se converte em redução do tempo de inferência e do
-consumo de energia. Nela, cada estratégia de poda foi aplicada com os dois esquemas de poda
+% AJUSTE (18/12/2026) — sugestão da banca: o objetivo b) passa a ser retomado só no fecho da seção.
+% Textos anteriores: "A Etapa~2 atende ao objetivo específico b): aplicar a poda clássica ao modelo
+% base, com uma estratégia de poda não estruturada e uma estratégia de poda estruturada, e verificar
+% em que medida a redução do número de parâmetros se converte em redução do tempo de inferência e do
+% consumo de energia. Nela, cada estratégia [...]"; "[...] respondem à verificação proposta no
+% objetivo b)."; "A conversão a que se refere o objetivo b) é analisada em toda essa faixa"; na
+% subseção de custo, "Para atender ao objetivo b), analisam-se [...]".
+Na Etapa~2, cada estratégia de poda foi aplicada com os dois esquemas de poda
 clássicos, o uniforme e o não uniforme, nas dez taxas de poda, o que resultou em quatro
 varreduras. O desempenho preditivo dessas varreduras, apresentado primeiro, indica a perda que
 acompanha a redução do número de parâmetros. Ele serve também de referência para a comparação
-com a poda com análise de sensibilidade, na seção seguinte, conforme o objetivo d). O custo computacional
-e o consumo de energia, apresentados em seguida, respondem à verificação proposta no objetivo
-b).
+com a poda com análise de sensibilidade, na seção seguinte. O custo computacional
+e o consumo de energia, apresentados em seguida, mostram em que medida essa redução se converte em
+redução do tempo de inferência e do consumo de energia.
 % AJUSTE (02/12/2026, terceira rodada) — reorganização por etapas. Texto anterior, na abertura da
 % antiga Seção de custo: "Na pergunta (A), investiga-se [...] do consumo de energia. Para
 % respondê-la, analisam-se primeiro as grandezas calculadas a partir da arquitetura dos modelos
@@ -556,8 +573,8 @@ b).
 % compõem a Etapa 2 e a ordem das subseções; o plano da análise do custo vai para a abertura da
 % subseção de custo computacional.
 
-As tabelas desta seção apresentam todas as taxas de poda avaliadas, de 0\% a 90\%. A conversão a
-que se refere o objetivo b) é analisada em toda essa faixa, inclusive nas taxas mais altas, em
+As tabelas desta seção apresentam todas as taxas de poda avaliadas, de 0\% a 90\%. Essa
+conversão é analisada em toda essa faixa, inclusive nas taxas mais altas, em
 que a redução do número de parâmetros é maior.
 % AJUSTE (04/12/2026) — revisão final (E-25, E25-RES-06; G-01; RES-03): "acima dele [...] deixa de diferenciar as camadas"
 % exagerava (a 60%, só uma ou duas camadas atingem o teto; ver subsec:com_desempenho), e a frase
@@ -718,7 +735,7 @@ o que motiva a análise de sensibilidade.
 
 % AJUSTE (04/12/2026) — revisão final (mapa da seção 7.2.2): "Para responder à pergunta (A)" passa ao
 % objetivo b).
-Para atender ao objetivo b), analisam-se primeiro as grandezas calculadas a partir da
+Analisam-se primeiro as grandezas calculadas a partir da
 arquitetura dos modelos podados e, em seguida, o tempo de inferência, medido durante a execução.
 A energia, também medida durante a execução, é analisada na subseção seguinte.
 % AJUSTE (02/12/2026, terceira rodada) — frase vinda da abertura da antiga Seção de custo (ver a
@@ -1041,13 +1058,18 @@ cada varredura, as taxas foram executadas em ordem crescente, de modo que qualqu
 ao longo da execução se confunde com o efeito da taxa. Verificar qual das duas ocorreu
 exigiria executar as taxas em outra ordem, o que não foi feito.
 
-Qualquer que seja a causa, essas reduções fornecem uma referência para o restante da análise.
-Como ocorreram sem que nenhuma estrutura fosse removida, adota-se, como critério deste
-trabalho, que reduções de até cerca de 10\% em tempo ou energia não são atribuídas à poda. Esse
-valor, definido a partir desses resultados, é adotado como \textbf{limiar de detecção} do
-protocolo. O limiar corresponde a um critério declarado, e não ao resultado de um teste de
-significância estatística, que exigiria repetir cada varredura em sessões diferentes, o que não
-foi feito. Segundo esse critério, os valores da poda por magnitude nas
+% AJUSTE (18/12/2026) — sugestão da banca: a definição do limiar passa à Metodologia; aqui ficam as
+% medições que o originaram, a ressalva em uma frase e a aplicação. Texto anterior: "Qualquer que
+% seja a causa, essas reduções fornecem uma referência para o restante da análise. Como ocorreram sem
+% que nenhuma estrutura fosse removida, adota-se, como critério deste trabalho, que reduções de até
+% cerca de 10\% em tempo ou energia não são atribuídas à poda. Esse valor, definido a partir desses
+% resultados, é adotado como \textbf{limiar de detecção} do protocolo. O limiar corresponde a um
+% critério declarado, e não ao resultado de um teste de significância estatística, que exigiria
+% repetir cada varredura em sessões diferentes, o que não foi feito. Segundo esse critério, [...]".
+Qualquer que seja a causa, essas reduções ocorreram sem que nenhuma estrutura fosse removida. Foi
+a partir delas que se definiu o limiar de detecção de 10\% apresentado na Metodologia, fixado logo
+acima da maior redução medida, de 9,0\%. O limiar é, portanto, um critério declarado, e não o
+resultado de um teste de significância estatística. Segundo esse critério, os valores da poda por magnitude nas
 Tabelas~\ref{tab:tempo_sem} e~\ref{tab:energia_sem} são reportados, mas não são interpretados como
 redução de consumo decorrente da poda. Assim, na GPU Tesla T4 utilizada, sem suporte de
 \textit{hardware} ou de \textit{kernels} para esparsidade, a tendência observada nos
@@ -1077,7 +1099,9 @@ esquemas.
 % quando apenas anulou pesos. Na poda estruturada, a partir da taxa de 50\%, a redução de energia
 % correspondeu a 83\% a 101\% da redução do número de FLOPs, e a taxa de 90\% reduziu o consumo
 % de energia em 59\% no esquema de poda não uniforme."
-Os resultados das duas estratégias atendem, em conjunto, ao objetivo b). Na GPU Tesla T4
+Os resultados das duas estratégias atendem, em conjunto, ao objetivo b), aplicar a poda clássica ao
+modelo base e verificar em que medida a redução do número de parâmetros se converte em redução do
+tempo de inferência e do consumo de energia. Na GPU Tesla T4
 utilizada, a redução do número de parâmetros converteu-se em redução do tempo de inferência e
 do consumo de energia acima do limiar de detecção apenas quando a poda removeu estruturas
 inteiras da arquitetura, e não quando apenas zerou pesos. A 90\%, as duas estratégias
@@ -1148,15 +1172,17 @@ sensibilidade reduz essa perda em relação à poda clássica.
 % dimensões de avaliação."
 Na poda sem otimização, nenhum dos dois esquemas de poda clássicos foi superior nas duas
 estratégias, e nenhum deles mede o efeito da poda de cada camada sobre o desempenho preditivo do
-modelo. A Etapa~3 atende aos objetivos específicos c) e d). O objetivo c) consiste em
-desenvolver, para cada estratégia de poda, um esquema de poda em que as taxas de poda por camada
-sejam calculadas a partir da análise de sensibilidade por camada. O objetivo d) consiste na
-verificação anunciada ao final da seção anterior. Para atendê-los, o perfil de sensibilidade por camada foi
+modelo.
+% AJUSTE (18/12/2026) — sugestão da banca: o objetivo c) passa a ser retomado só no fecho da seção.
+% Texto anterior: "A Etapa~3 atende aos objetivos específicos c) e d). O objetivo c) consiste em
+% desenvolver, para cada estratégia de poda, um esquema de poda em que as taxas de poda por camada
+% sejam calculadas a partir da análise de sensibilidade por camada. O objetivo d) consiste na
+% verificação anunciada ao final da seção anterior. Para atendê-los, o perfil [...]".
+Na Etapa~3, o perfil de sensibilidade por camada foi
 medido e convertido em um esquema de poda, nas duas fases descritas no Desenvolvimento. O perfil,
-a sua robustez à taxa-sonda, o esquema de poda resultante e as limitações do perfil, que
-correspondem ao objetivo c), são apresentados primeiro. Em seguida, os modelos podados com esse
-esquema são comparados aos da poda clássica, na mesma ordem das três dimensões de avaliação, o
-que corresponde ao objetivo d). Por fim, três análises complementam a comparação de desempenho
+a sua robustez à taxa-sonda, a interação entre as camadas e o esquema de poda resultante
+são apresentados primeiro. Em seguida, os modelos podados com esse
+esquema são comparados aos da poda clássica, na mesma ordem das três dimensões de avaliação. Por fim, três análises complementam a comparação de desempenho
 preditivo: a verificação da implementação com $\beta = 0$, o efeito do parâmetro de intensidade e
 os casos em que a \textit{perplexity} diminuiu com o aumento da taxa de poda.
 % AJUSTE (05/12/2026) — a pedido do Enzo (T2: mostrar os resultados, dizer onde houve ganho e
@@ -1470,14 +1496,19 @@ grandezas, pode obter bons resultados em uma estratégia e não na outra.
 % foi apresentado e o perfil que a fundamenta também. O resultado explicado passa a ser dito, e
 % o dois-pontos que ligava duas ideias vira ponto (ESTILO, seção 1).
 
-\subsection{Robustez do Perfil à Taxa-Sonda}\label{subsec:robustez_sonda}
+% AJUSTE (18/12/2026) — sugestão da banca: com a saída da subseção "Limitações do Perfil de Sensibilidade"
+% (6.3.4), a comparação entre a soma das degradações individuais e a poda simultânea, que é
+% resultado, e não limitação, vem para cá, e o título e a abertura passam a abranger as duas
+% verificações. Textos anteriores: título "Robustez do Perfil à Taxa-Sonda"; "Esta subseção apresenta
+% a verificação prevista no procedimento: se a ordenação das camadas depende da taxa-sonda adotada."
+\subsection{Robustez do Perfil e Interação entre as Camadas}\label{subsec:robustez_sonda}
 % AJUSTE (05/12/2026) — legibilidade, a pedido do Enzo (crítica de densidade do orientador): frases
 % longas divididas sem mudar o conteúdo. Texto anterior: "As camadas 1 a 10
 % apresentam sensibilidades próximas entre si: nas duas taxas-sonda, [...]".
 
-Esta subseção apresenta a verificação prevista no procedimento:
-se a ordenação das camadas depende da taxa-sonda
-adotada. Para isso, o perfil foi medido também à taxa-sonda de 30\%, e a ordenação das camadas
+Esta subseção apresenta duas verificações do perfil. A primeira, prevista no procedimento, é se a
+ordenação das camadas depende da taxa-sonda adotada. A segunda é se as degradações medidas camada
+a camada se somam quando as camadas são podadas em conjunto. Para a primeira, o perfil foi medido também à taxa-sonda de 30\%, e a ordenação das camadas
 foi comparada à do perfil de 50\% (Tabela~\ref{tab:perfil_sensibilidade}). O perfil de 30\% não
 entra no esquema de poda, que deriva apenas do perfil de 50\%.
 % AJUSTE (05/12/2026) — a pedido do Enzo: a linha da taxa-sonda de 30% sai da Tabela
@@ -1572,6 +1603,17 @@ mais sensíveis, mas não a ordenação completa.
 % AJUSTE: 04/11 — a pedido do Enzo: "pequenas variações de medição" sai. A perplexity é
 % determinística (ver subsec:controle_beta_zero); não há ruído de medição nela.
 
+A segunda verificação refere-se à interação entre as camadas, que o perfil não registra, pois mede
+a poda de uma camada por vez. A soma dos $\Delta_{\ell}$ individuais, à taxa-sonda de 50\%, foi
+comparada à degradação logarítmica do modelo com todas as camadas podadas a 50\%, no esquema de
+poda uniforme. Na poda por magnitude, a soma foi de 1,238, e a poda simultânea produziu degradação
+de 2,934, mais que o dobro. A degradação foi, assim, superaditiva, isto é, a de camadas podadas em
+conjunto superou a soma de suas degradações individuais. Na poda estruturada, ocorreu o inverso: a
+soma foi de 6,119, e a poda simultânea produziu 5,202, cerca de 15\% a menos. A degradação foi,
+nesse caso, subaditiva. Em nenhuma das duas estratégias, portanto, a degradação foi aditiva. Por
+essa razão, o perfil deve ser lido como uma ordenação das camadas por sensibilidade, e não como uma
+estimativa da degradação de um modelo com várias camadas podadas.
+
 \subsection{Esquema de Poda Resultante}\label{subsec:alocacao}
 % AJUSTE (05/12/2026) — legibilidade, a pedido do Enzo (crítica de densidade do orientador): frases
 % longas divididas sem mudar o conteúdo. Texto anterior: "[...] multiplicada por
@@ -1617,6 +1659,13 @@ Na poda por magnitude, essas mesmas camadas receberam 8\% e 94\%.
 Na poda estruturada, a camada 1, que recebeu 84\% com o perfil de 50\%, estaria entre as camadas
 de menor taxa com o perfil de 30\%, em que ocupou o 3º posto. Como apenas o perfil de 50\% foi
 convertido em esquema de poda, os resultados de desempenho preditivo referem-se a ele.
+
+Os esquemas de poda uniforme e não uniforme não utilizam a informação do perfil, que o esquema de
+poda com análise de sensibilidade incorpora nessas taxas de poda por camada. A subseção seguinte
+verifica se essa incorporação reduz a perda de desempenho preditivo em relação à poda clássica,
+para uma mesma estratégia de poda e uma mesma taxa de poda.
+% AJUSTE (18/12/2026) — sugestão da banca: o parágrafo de transição vem do fecho da subseção "Limitações do
+% Perfil de Sensibilidade", que saiu.
 % AJUSTE (05/12/2026) — a pedido do Enzo: a linha da taxa-sonda de 30% sai da Tabela
 % tab:perfil_sensibilidade, que fica no padrão da tab:exemplo_alocacao (RES-29); os valores de 30%
 % ficam só no texto, e as menções a eles são suavizadas, exceto na análise do parâmetro de
@@ -1638,73 +1687,77 @@ convertido em esquema de poda, os resultados de desempenho preditivo referem-se 
 % sensibilidade correspondem às taxas efetivamente aplicadas [...]. Nas duas estratégias, o
 % esquema de poda uniforme aplica 50\% a cada uma das 12 camadas."
 
-\subsection{Limitações do Perfil de Sensibilidade}\label{subsec:limitacoes_perfil}
-% AJUSTE (05/12/2026) — legibilidade, a pedido do Enzo (crítica de densidade do orientador): frases
-% longas divididas sem mudar o conteúdo. Textos anteriores: "[...] de 2,934, mais
-% que o dobro: a degradação foi superaditiva, [...]"; "[...] cerca de 15% a menos, de modo que a
-% degradação foi subaditiva."; "[...] em que os modelos podados são avaliados, e que também o
-% parâmetro de intensidade [...]"; "[...] não utilizam essa informação, e o esquema de poda com
-% análise de sensibilidade a incorpora [...]".
-
-Quatro limitações da medição do perfil condicionam a leitura dos resultados do esquema de poda
-com análise de sensibilidade.
-
-A primeira é a faixa restrita de taxas-sonda, registrada entre as limitações do trabalho:
-a verificação de robustez não abrange taxas-sonda muito
-menores ou muito maiores que as duas adotadas.
-% AJUSTE (04/12/2026) — revisão final (D-36): com o esquema resultante entre a robustez e as
-% limitações, "a verificação da subseção anterior" passaria a apontar para o esquema; passa a
-% nomear a verificação. Texto anterior: "a verificação da subseção anterior não abrange [...]".
-% AJUSTE: 04/11 — a pedido do Enzo: "se aproxima do ruído de medição" sai, pelo mesmo motivo
-% da subseção anterior: a perplexity é determinística.
-
-A segunda, e mais relevante para a leitura do perfil, é que o perfil mede o efeito de cada
-camada isoladamente e, portanto, não considera as interações entre elas. Na poda por magnitude,
-a soma dos $\Delta_{\ell}$ individuais foi de 1,238, enquanto a poda simultânea de todas as
-camadas a 50\%, no esquema de poda uniforme, produziu degradação logarítmica de 2,934, mais que
-o dobro. A degradação foi, assim, superaditiva, isto é, a de camadas podadas em conjunto superou a soma
-de suas degradações individuais. Na poda estruturada, ocorreu o inverso: a soma foi de 6,119, e
-a poda simultânea produziu 5,202, cerca de 15\% a menos. A degradação foi, nesse caso,
-subaditiva. Em nenhuma das duas estratégias, portanto, a degradação foi aditiva. Por essa razão, o perfil deve ser lido como uma ordenação
-das camadas por sensibilidade, e não como uma estimativa da degradação de um modelo com várias
-camadas podadas.
-% AJUSTE (04/12/2026) — revisão final (D-34; RES-N13): "A degradação foi, portanto, superaditiva"
-% generalizava o resultado da magnitude; na estruturada, a degradação foi subaditiva
-% (sensibilidade_perfil.csv: soma dos Delta a 50% = 6,119; estruturada.csv, uniforme a 50%:
-% ln(4.573,00/25,17) = 5,202). A conclusão, o perfil lido como ordenação, vale para as duas, e
-% fica. "E mais relevante" passa a "e mais relevante para a leitura do perfil", porque a quarta
-% limitação, nova, pesa sobre a comparação, e não sobre a leitura do perfil. Texto anterior: "A
-% segunda, e mais relevante, é [...] mais que o dobro. A degradação foi, portanto, superaditiva:
-% a degradação de camadas podadas em conjunto supera a soma de suas degradações individuais. Por
-% essa razão, [...]".
-
-A terceira é que todas as medições do perfil foram realizadas em regime \textit{one-shot}.
-Camadas sensíveis nesse regime poderiam ser recuperadas pelo pós-treinamento, o que alteraria o
-esquema de poda mais adequado. A adoção do regime \textit{one-shot} é coerente com o objetivo
-de avaliar o efeito da poda separadamente daquele do pós-treinamento (critério P2),
-mas restringe a generalidade das
-conclusões.
-
-A quarta é que o perfil foi medido na mesma partição de teste em que os modelos podados são
-avaliados. Também o parâmetro de intensidade e as configurações submetidas ao
-\textit{fine-tuning} de recuperação foram escolhidos a partir de resultados medidos nela, como
-registrado entre as limitações do trabalho. Os esquemas de poda uniforme e não uniforme não
-dispõem dessa informação. Parte de uma eventual vantagem do esquema de poda com análise de
-sensibilidade sobre eles pode, por isso, refletir ajuste a essa partição, e este trabalho não
-mediu quanto. Separar os dois efeitos exigiria levantar o perfil em uma partição de validação.
-% AJUSTE (04/12/2026) — revisão final (D-13; TEN-03): entra a quarta limitação, com as palavras do
-% item "Perfil medido na partição de teste" das limitações do Desenvolvimento, a que remete. A
-% regra é do orientador: a avaliação deve ocorrer em dados não usados na seleção de
-% hiperparâmetros (FUN-11). Como as limitações vêm antes do desempenho, a frase fala de "uma
-% eventual vantagem", que ainda não foi apresentada.
-
-Nenhuma dessas limitações altera o principal resultado do perfil de sensibilidade: as camadas do
-GPT-2 \textit{small} diferiram entre si em mais de uma ordem de grandeza quanto à degradação
-causada por sua poda. Os esquemas de poda uniforme e não uniforme, avaliados na poda sem
-otimização, não utilizam essa informação. O esquema de poda com análise de sensibilidade a
-incorpora nas taxas de poda por camada apresentadas antes destas limitações. A subseção seguinte
-verifica se essa incorporação reduz a perda de desempenho preditivo em relação à poda clássica,
-para uma mesma estratégia de poda e uma mesma taxa de poda.
+% AJUSTE (18/12/2026) — sugestão da banca: a subseção "Limitações do Perfil de Sensibilidade" (6.3.4) sai; as
+% limitações ficam só na 7.2, que já trazia as quatro. A comparação da segunda limitação passa à
+% subsec:robustez_sonda, e o parágrafo final, ao fim da subsec:alocacao. Texto anterior:
+%
+% \subsection{Limitações do Perfil de Sensibilidade}\label{subsec:limitacoes_perfil}
+% % AJUSTE (05/12/2026) — legibilidade, a pedido do Enzo (crítica de densidade do orientador): frases
+% % longas divididas sem mudar o conteúdo. Textos anteriores: "[...] de 2,934, mais
+% % que o dobro: a degradação foi superaditiva, [...]"; "[...] cerca de 15% a menos, de modo que a
+% % degradação foi subaditiva."; "[...] em que os modelos podados são avaliados, e que também o
+% % parâmetro de intensidade [...]"; "[...] não utilizam essa informação, e o esquema de poda com
+% % análise de sensibilidade a incorpora [...]".
+%
+% Quatro limitações da medição do perfil condicionam a leitura dos resultados do esquema de poda
+% com análise de sensibilidade.
+%
+% A primeira é a faixa restrita de taxas-sonda, registrada entre as limitações do trabalho:
+% a verificação de robustez não abrange taxas-sonda muito
+% menores ou muito maiores que as duas adotadas.
+% % AJUSTE (04/12/2026) — revisão final (D-36): com o esquema resultante entre a robustez e as
+% % limitações, "a verificação da subseção anterior" passaria a apontar para o esquema; passa a
+% % nomear a verificação. Texto anterior: "a verificação da subseção anterior não abrange [...]".
+% % AJUSTE: 04/11 — a pedido do Enzo: "se aproxima do ruído de medição" sai, pelo mesmo motivo
+% % da subseção anterior: a perplexity é determinística.
+%
+% A segunda, e mais relevante para a leitura do perfil, é que o perfil mede o efeito de cada
+% camada isoladamente e, portanto, não considera as interações entre elas. Na poda por magnitude,
+% a soma dos $\Delta_{\ell}$ individuais foi de 1,238, enquanto a poda simultânea de todas as
+% camadas a 50\%, no esquema de poda uniforme, produziu degradação logarítmica de 2,934, mais que
+% o dobro. A degradação foi, assim, superaditiva, isto é, a de camadas podadas em conjunto superou a soma
+% de suas degradações individuais. Na poda estruturada, ocorreu o inverso: a soma foi de 6,119, e
+% a poda simultânea produziu 5,202, cerca de 15\% a menos. A degradação foi, nesse caso,
+% subaditiva. Em nenhuma das duas estratégias, portanto, a degradação foi aditiva. Por essa razão, o perfil deve ser lido como uma ordenação
+% das camadas por sensibilidade, e não como uma estimativa da degradação de um modelo com várias
+% camadas podadas.
+% % AJUSTE (04/12/2026) — revisão final (D-34; RES-N13): "A degradação foi, portanto, superaditiva"
+% % generalizava o resultado da magnitude; na estruturada, a degradação foi subaditiva
+% % (sensibilidade_perfil.csv: soma dos Delta a 50% = 6,119; estruturada.csv, uniforme a 50%:
+% % ln(4.573,00/25,17) = 5,202). A conclusão, o perfil lido como ordenação, vale para as duas, e
+% % fica. "E mais relevante" passa a "e mais relevante para a leitura do perfil", porque a quarta
+% % limitação, nova, pesa sobre a comparação, e não sobre a leitura do perfil. Texto anterior: "A
+% % segunda, e mais relevante, é [...] mais que o dobro. A degradação foi, portanto, superaditiva:
+% % a degradação de camadas podadas em conjunto supera a soma de suas degradações individuais. Por
+% % essa razão, [...]".
+%
+% A terceira é que todas as medições do perfil foram realizadas em regime \textit{one-shot}.
+% Camadas sensíveis nesse regime poderiam ser recuperadas pelo pós-treinamento, o que alteraria o
+% esquema de poda mais adequado. A adoção do regime \textit{one-shot} é coerente com o objetivo
+% de avaliar o efeito da poda separadamente daquele do pós-treinamento (critério P2),
+% mas restringe a generalidade das
+% conclusões.
+%
+% A quarta é que o perfil foi medido na mesma partição de teste em que os modelos podados são
+% avaliados. Também o parâmetro de intensidade e as configurações submetidas ao
+% \textit{fine-tuning} de recuperação foram escolhidos a partir de resultados medidos nela, como
+% registrado entre as limitações do trabalho. Os esquemas de poda uniforme e não uniforme não
+% dispõem dessa informação. Parte de uma eventual vantagem do esquema de poda com análise de
+% sensibilidade sobre eles pode, por isso, refletir ajuste a essa partição, e este trabalho não
+% mediu quanto. Separar os dois efeitos exigiria levantar o perfil em uma partição de validação.
+% % AJUSTE (04/12/2026) — revisão final (D-13; TEN-03): entra a quarta limitação, com as palavras do
+% % item "Perfil medido na partição de teste" das limitações do Desenvolvimento, a que remete. A
+% % regra é do orientador: a avaliação deve ocorrer em dados não usados na seleção de
+% % hiperparâmetros (FUN-11). Como as limitações vêm antes do desempenho, a frase fala de "uma
+% % eventual vantagem", que ainda não foi apresentada.
+%
+% Nenhuma dessas limitações altera o principal resultado do perfil de sensibilidade: as camadas do
+% GPT-2 \textit{small} diferiram entre si em mais de uma ordem de grandeza quanto à degradação
+% causada por sua poda. Os esquemas de poda uniforme e não uniforme, avaliados na poda sem
+% otimização, não utilizam essa informação. O esquema de poda com análise de sensibilidade a
+% incorpora nas taxas de poda por camada apresentadas antes destas limitações. A subseção seguinte
+% verifica se essa incorporação reduz a perda de desempenho preditivo em relação à poda clássica,
+% para uma mesma estratégia de poda e uma mesma taxa de poda.
 % AJUSTE (04/12/2026) — revisão final (D-36, movimento 4): com o esquema resultante antes das
 % limitações, o fecho deixa de anunciar a conversão, já apresentada, e passa a levar ao
 % desempenho, nas palavras do objetivo d). Texto anterior: "O esquema de poda com análise de
@@ -1952,7 +2005,9 @@ Na poda por magnitude com análise de sensibilidade, com $\beta = 1{,}0$ e $\bet
 valores de tempo e de energia foram da mesma ordem dos obtidos sem essa análise e ficaram abaixo
 do limiar de detecção. O valor de $\Delta E$ ficou entre 3,5\% e 7,1\%, e o de $\Delta T$, entre
 $-$3,4\% e 6,4\%.
-Segundo o critério adotado na poda sem otimização, esses valores são reportados, mas não são
+% AJUSTE (18/12/2026) — sugestão da banca: o critério passa a ser definido na Metodologia. Texto
+% anterior: "Segundo o critério adotado na poda sem otimização".
+Segundo o critério definido na Metodologia, esses valores são reportados, mas não são
 interpretados como redução de consumo decorrente da poda.
 
 Portanto, para uma mesma taxa de poda, as grandezas calculadas dos esquemas de poda com análise
@@ -2165,7 +2220,7 @@ na camada 1, de sensibilidade próxima à das demais camadas intermediárias.
 % mudança. Texto anterior, no fim do parágrafo da estruturada: "[...] demais camadas intermediárias.
 % As duas explicações baseiam-se em camadas podadas isoladamente e em apenas duas taxas-sonda. [...]".
 As explicações apresentadas para as duas estratégias baseiam-se em camadas podadas isoladamente e
-em apenas duas taxas-sonda. Como indicado nas limitações do perfil, a degradação de camadas
+em apenas duas taxas-sonda. Como mostrou a verificação da interação entre as camadas, a degradação de camadas
 podadas em conjunto não foi aditiva em nenhuma das duas estratégias. Portanto, essas explicações
 são compatíveis com os resultados, mas não constituem uma demonstração.
 % AJUSTE (04/12/2026) — revisão final (D-34; RES-N13): "a degradação de camadas podadas em conjunto é
@@ -2356,10 +2411,10 @@ comprometido.
 % como indicado nas subseções anteriores. Essa leitura é coerente com o limite de 50\% adotado no
 % resumo por varredura.
 
-Os resultados desta seção atendem aos objetivos c) e d). O objetivo c) foi atendido nas duas
-estratégias de poda. As taxas de poda por camada do esquema de poda com análise de sensibilidade
+Os resultados desta seção atendem ao objetivo c). O esquema de poda com análise de sensibilidade
+foi desenvolvido para as duas estratégias de poda, e as suas taxas de poda por camada
 foram calculadas a partir do perfil de sensibilidade por camada medido para cada uma delas
-(Tabela~\ref{tab:perfil_sensibilidade}). Quanto ao objetivo d), sem pós-treinamento, a poda com
+(Tabela~\ref{tab:perfil_sensibilidade}). Quanto à verificação, sem pós-treinamento, a poda com
 análise de sensibilidade reduziu a perda de desempenho preditivo em relação à poda clássica,
 para uma mesma estratégia de poda e uma mesma taxa de poda, mas não em todas as taxas de poda.
 Essa redução ocorreu sem diferença de tempo de inferência ou de energia acima do limiar de
@@ -2399,8 +2454,12 @@ magnitude, em que a degradação de cada camada cresceu mais depressa que a taxa
 vantagem decorreu da atenuação do perfil, com $\beta = 0{,}5$. Como os perfis das duas estratégias divergiram ($\rho =
 0{,}50$) e a intensidade adequada também diferiu entre elas, o perfil e a intensidade precisam
 ser determinados separadamente para cada estratégia de poda. Além disso, o perfil foi medido e a
-intensidade foi escolhida na mesma partição de teste em que esta comparação foi feita, como
-registrado nas limitações do perfil. Esses resultados foram obtidos sem pós-treinamento. A seção
+intensidade foi escolhida na mesma partição de teste em que esta comparação foi feita. Parte da
+vantagem observada pode, por isso, refletir ajuste a essa partição, o que este trabalho não mediu.
+% AJUSTE (18/12/2026) — sugestão da banca: com a saída da 6.3.4, a consequência da partição única é
+% dita aqui, junto da afirmação da vantagem. Texto anterior: "[...] em que esta comparação foi feita,
+% como registrado nas limitações do perfil."
+Esses resultados foram obtidos sem pós-treinamento. A seção
 seguinte avalia o efeito do \textit{fine-tuning} de recuperação sobre o desempenho preditivo de
 modelos podados selecionados a partir deles e verifica se a vantagem da poda com
 análise de sensibilidade se mantém após o pós-treinamento.
@@ -2436,7 +2495,9 @@ análise de sensibilidade se mantém após o pós-treinamento.
 % das Seções sec:res_poda_sem e sec:res_poda_com nomeiam os seus; as palavras do objetivo estão na
 % frase que fecha a seção anterior e não se repetem aqui. Texto anterior: "Na Etapa~4, as sete
 % configurações [...]".
-Na Etapa~4, que atende ao objetivo específico e), as sete configurações definidas no
+% AJUSTE (18/12/2026) — sugestão da banca: o objetivo d) passa a ser retomado só no fecho da seção.
+% Texto anterior: "Na Etapa~4, que atende ao objetivo específico e), as sete configurações [...]".
+Na Etapa~4, as sete configurações definidas no
 Desenvolvimento foram submetidas ao
 \textit{fine-tuning} de recuperação, com os parâmetros da Tabela~\ref{tab:finetune_protocolo}. A \textit{perplexity} de cada
 configuração foi medida antes e depois do pós-treinamento (Tabela~\ref{tab:finetune}).
@@ -2601,8 +2662,11 @@ poda, avaliadas com uma única semente, não permitem estabelecer uma tendência
 % da poda" e "em taxas de poda elevadas/baixas" generalizavam duas taxas; sem retreinamento, a
 % vantagem cai depois de 20% (4,0; 3,3; 1,9; 1,03).
 
-Esse resultado não invalida a contribuição, mas delimita o seu alcance. A 30\%, o esquema de
-poda com análise de sensibilidade manteve \textit{perplexity} aproximadamente duas vezes menor
+% AJUSTE (18/12/2026) — sugestão da banca: a vantagem a 30% é afirmada com as condições em que foi
+% medida, uma época e uma semente (também no fecho da seção seguinte). Texto anterior: "A 30\%, o
+% esquema de poda com análise de sensibilidade manteve [...]".
+Esse resultado não invalida a contribuição, mas delimita o seu alcance. A 30\%, após uma única
+época e com uma única semente, o esquema de poda com análise de sensibilidade manteve \textit{perplexity} aproximadamente duas vezes menor
 que a do esquema de poda não uniforme, sem diferença de tempo de inferência nem de energia acima
 do limiar de detecção. O primeiro registrou 40,28~ms por entrada e 1,307~Wh por avaliação
 completa, e o segundo, 40,82~ms e 1,285~Wh, diferenças de 1,3\% e 1,7\%. A 10\%, com
@@ -2669,7 +2733,7 @@ análise de sensibilidade se estabiliza no valor observado a 30\% ou se prossegu
 épocas, até desaparecer também nessa taxa. Essa é a verificação mais imediata que este trabalho
 deixa em aberto.
 
-Os resultados desta seção atendem ao objetivo e). Uma época de \textit{fine-tuning} de
+Os resultados desta seção atendem ao objetivo d). Uma época de \textit{fine-tuning} de
 recuperação reduziu a \textit{perplexity} de todas as configurações podadas, por fatores de 1,8
 a 23,0, sem que nenhuma ficasse dentro de 5\% da do modelo base pós-treinado. Reduziu também a
 vantagem do esquema de poda com análise de sensibilidade sobre o esquema de poda não uniforme,
@@ -2706,8 +2770,10 @@ energia de todos os modelos podados, com e sem \textit{fine-tuning}.
 % dizem o título da seção, a abertura do capítulo e o objetivo f); "custo" é a outra dimensão, o custo
 % computacional, que ela não combina. O erro entrou na troca de 02/12 acima. Texto anterior: "As
 % seções anteriores trataram o custo e o desempenho preditivo separadamente."
-As seções anteriores trataram o consumo de energia e o desempenho preditivo separadamente. Para atender ao
-objetivo f), a Tabela~\ref{tab:tradeoff} combina as duas dimensões por meio dos indicadores
+As seções anteriores trataram o consumo de energia e o desempenho preditivo separadamente.
+% AJUSTE (18/12/2026) — sugestão da banca: o objetivo e) passa a ser retomado só no fecho da seção.
+% Texto anterior: "Para atender ao objetivo f), a Tabela [...]".
+A Tabela~\ref{tab:tradeoff} combina as duas dimensões por meio dos indicadores
 definidos na Metodologia. Nela, PPL corresponde à \textit{perplexity}. Sem pós-treinamento, cada
 linha corresponde ao resumo de uma varredura nas taxas de 10\% a 50\%. Após o
 \textit{fine-tuning}, cada linha corresponde a uma configuração, e a referência é o modelo base
@@ -2786,16 +2852,20 @@ desempenho a análise de sensibilidade preserva em cada taxa.
 % 19,62 = 1,05 x 18,68). Valores impressos por gerar_tabelas.py: S*_E de 10% nas quatro varreduras
 % da magnitude; nenhum na estruturada; nenhuma configuração pós-treinada dentro do limite.
 
-Os resultados desta seção atendem ao objetivo f). Na análise conjunta, nenhuma varredura e
+Os resultados desta seção atendem ao objetivo e). Na análise conjunta, nenhuma varredura e
 nenhuma configuração pós-treinada superou o modelo base em eficiência relativa, porque a
 \textit{perplexity} cresceu mais depressa do que a energia diminuiu. Além disso, nenhuma
-configuração da poda estruturada atingiu o ponto de eficiência, com ou sem pós-treinamento. Em cada estratégia,
+configuração da poda estruturada atingiu o ponto de eficiência, com ou sem pós-treinamento.
+% AJUSTE (18/12/2026) — sugestão da banca: o fecho passa a dizer qual é a única configuração dentro do
+% limite de 5% e que ela não economiza energia além do limiar (magnitude a 10%: Delta E de 1,7% a 3,8%).
+Apenas a poda por magnitude, à taxa de 10\% e sem pós-treinamento, ficou dentro do limite de 5\%,
+mas sem redução de energia acima do limiar de detecção. Em cada estratégia,
 a maior eficiência relativa sem pós-treinamento foi a do esquema de poda com análise de
 sensibilidade, com $\beta = 0{,}5$ na poda por magnitude e $\beta = 1{,}0$ na poda estruturada
 ($\eta$ de 0,049 contra 0,018 do esquema de poda não uniforme). Essa diferença decorreu da
 \textit{perplexity}, e não da energia. Após o \textit{fine-tuning}, a vantagem em $\eta$
 desapareceu
-a 10\%, mas se manteve a 30\%.
+a 10\%, mas se manteve a 30\%, em uma comparação feita com uma única época e uma única semente.
 % AJUSTE (04/12/2026) — revisão final (E-24): "se manteve a 30%" podia ser lido como "manteve-se em 30%". Com
 % a taxa de 10% antes, como na 6.4 e na 7.1, as duas leem-se como taxas de poda. Texto anterior:
 % "Após o fine-tuning, essa vantagem se manteve a 30% e desapareceu a 10%."

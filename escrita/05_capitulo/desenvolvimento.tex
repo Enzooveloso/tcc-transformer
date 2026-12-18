@@ -74,8 +74,10 @@ organiza-se segundo as quatro etapas metodológicas: definição do modelo base
 aplicação da poda com otimização (Seção~\ref{sec:estrategia_otimizada}) e aplicação do
 \textit{fine-tuning} de recuperação (Seção~\ref{sec:finetuning}). As seções finais abordam
 aspectos comuns a todas as etapas, incluindo o \textit{framework} e as bibliotecas
-utilizadas, a arquitetura do \textit{pipeline}, o ambiente computacional, a síntese das
-decisões de implementação e as limitações do estudo.
+utilizadas, a arquitetura do \textit{pipeline}, o ambiente computacional e a síntese das
+decisões de implementação.
+% AJUSTE (18/12/2026) — sugestão da banca: as limitações ficam só nas Considerações Finais. Texto
+% anterior: "a síntese das decisões de implementação e as limitações do estudo."
 % AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-07; G-07; T2): a frase acabou de listar as quatro etapas, e
 % "fase", no capítulo, é a fase 1 ou 2 da análise de sensibilidade. Texto anterior: "aspectos comuns
 % a todas as fases".
@@ -252,9 +254,12 @@ pertinente: as conclusões da literatura de poda foram estabelecidas majoritaria
 redes convolucionais, e não é evidente que se transfiram para modelos com arquitetura
 \textit{Transformer} e com esse perfil de parâmetros.
 
-O GPT-2 \textit{small} é um modelo autorregressivo
-composto exclusivamente pelo componente decodificador da arquitetura \textit{Transformer}.
-Os pesos pré-treinados foram obtidos pela plataforma Hugging Face, que os disponibiliza
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): sai a frase que repetia o critério C1, já verificado na
+% Tabela tab:candidatos_modelo. Texto anterior:
+%   O GPT-2 \textit{small} é um modelo autorregressivo
+%   composto exclusivamente pelo componente decodificador da arquitetura \textit{Transformer}.
+%   Os pesos pré-treinados foram obtidos pela plataforma Hugging Face, que os disponibiliza
+Os pesos pré-treinados do GPT-2 \textit{small} foram obtidos pela plataforma Hugging Face, que os disponibiliza
 publicamente, e carregados por meio da biblioteca PyTorch \cite{Paszke2019}. A
 Tabela~\ref{tab:gpt2_config} resume a configuração da variante utilizada e as métricas do
 modelo base, avaliado sem nenhuma modificação no conjunto de teste do WikiText-2, base de
@@ -366,10 +371,12 @@ preserva a estrutura original dos artigos --- parágrafos completos, pontuação
 capitalização mantidas ---, o que o torna adequado para medir a capacidade de um modelo de
 acompanhar contexto ao longo de textos extensos. Empregou-se a variante
 \texttt{wikitext-2-raw-v1}, na qual o texto não sofre substituição de palavras raras por um
-marcador genérico. Essa escolha decorre de D2: o GPT-2 utiliza tokenização por
-\textit{subwords}, capaz de representar palavras fora do vocabulário decompondo-as em
-fragmentos, e a variante processada anularia essa capacidade e distorceria a
-\textit{perplexity} medida. Na implementação, a base de dados é um argumento de linha de
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): a razão (tokenização por subpalavras) já está em D2. Texto anterior:
+%   marcador genérico. Essa escolha decorre de D2: o GPT-2 utiliza tokenização por
+%   subpalavras, capaz de representar palavras fora do vocabulário decompondo-as em
+%   fragmentos, e a variante processada anularia essa capacidade e distorceria a
+%   \textit{perplexity} medida. Na implementação, a base de dados é um argumento de linha de
+marcador genérico, como exige o critério D2. Na implementação, a base de dados é um argumento de linha de
 comando, o que permite repetir o experimento com o WikiText-103 sem alterar o código.
 
 % AJUSTE (04/12/2026) — revisão final (E-25, E25-DES-04; ESTILO, seção 3; Manual da UFVJM): "perplexity" em itálico
@@ -451,12 +458,16 @@ computação; o passo adotado é o compromisso usual na literatura
 % AJUSTE: 21/10 — "elas coincidem" na poda estruturada podia ser lido como comparação
 % com o modelo de referência; explicita-se que coincidem as duas contagens do modelo
 % podado, ambas abaixo das do modelo de referência.
-O número de parâmetros remanescentes foi reportado em duas contagens: o total, que reflete o
-que existe na arquitetura, e a de não nulos, que reflete o que sobrou após a poda. Na poda não
-estruturada, as duas divergem, pois os pesos zerados continuam na arquitetura; na poda
-estruturada, as duas contagens do modelo podado coincidem e ficam abaixo das do modelo base,
-pois as estruturas removidas deixam de existir. Essa divergência evidencia a diferença entre
-compressão contábil e compressão física. A esparsidade real, derivada dessas contagens, foi
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): o que cada contagem mede está na definição da métrica. Texto anterior:
+%   O número de parâmetros remanescentes foi reportado em duas contagens: o total, que reflete o
+%   que existe na arquitetura, e a de não nulos, que reflete o que sobrou após a poda. Na poda não
+%   estruturada, as duas divergem, pois os pesos zerados continuam na arquitetura; na poda
+%   estruturada, as duas contagens do modelo podado coincidem e ficam abaixo das do modelo base,
+%   pois as estruturas removidas deixam de existir. Essa divergência evidencia a diferença entre
+%   compressão contábil e compressão física. A esparsidade real, derivada dessas contagens, foi
+O número de parâmetros remanescentes foi reportado em duas contagens, a total e a de não nulos,
+que divergem na poda não estruturada e coincidem na estruturada, em que as estruturas removidas
+deixam de existir. A esparsidade real, derivada dessas contagens, foi
 calculada sobre o conjunto podável: na poda por magnitude, é a fração de pesos zerados nas
 48 matrizes podáveis; na poda estruturada, a fração de parâmetros que deixaram de existir
 nas mesmas projeções, vieses incluídos, já que a remoção de uma estrutura elimina também o
@@ -678,8 +689,11 @@ na literatura.
 
 % AJUSTE: 30/10 — reunião com o orientador: transição para as subseções seguintes.
 A seguir, cada uma das estratégias selecionadas é detalhada em uma subseção própria; depois
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): a subseção das taxas foi incorporada à da distribuição. Texto anterior:
+%   delas, são tratados os aspectos comuns às duas: a distribuição da poda entre as camadas e
+%   as taxas de poda avaliadas.
 delas, são tratados os aspectos comuns às duas: a distribuição da poda entre as camadas e
-as taxas de poda avaliadas.
+as varreduras realizadas.
 
 % AJUSTE: 30/10 — reunião com o orientador: (i) o título perde "Método 1" e a categoria,
 % e fica o nome do método; a categoria (não estruturada) passa à primeira frase. (ii) A
@@ -761,18 +775,29 @@ ficam espalhados pelas posições em que estavam os pesos de menor valor absolut
 \fonte{Elaboração própria.}
 \end{figure}
 
-Essa taxa, como toda taxa de poda deste trabalho, é relativa aos parâmetros podáveis, e não
-ao total de parâmetros do modelo: o limiar é
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): sai a lista dos não podáveis, que está na Metodologia e na
+% Figura fig:parametros_podaveis; fica a retomada de que a taxa é relativa aos podáveis (orientador, 30/10). Texto anterior:
+%   Essa taxa, como toda taxa de poda deste trabalho, é relativa aos parâmetros podáveis, e não
+%   ao total de parâmetros do modelo: o limiar é
+%   calculado e aplicado apenas sobre eles. No GPT-2 \textit{small}, os parâmetros podáveis são
+%   as matrizes de peso das quatro projeções lineares de cada camada, duas na atenção ---
+%   \texttt{attn.c\_attn}, que produz consulta, chave e valor, e \texttt{attn.c\_proj}, que
+%   projeta a saída das cabeças --- e duas no MLP, \texttt{mlp.c\_fc} e \texttt{mlp.c\_proj}.
+%   Nas 12 camadas, são 48 matrizes e 84.934.656 pesos, 68,3\% dos 124.439.808 parâmetros do
+%   modelo (Figura~\ref{fig:parametros_podaveis}). Ficam fora da poda, pelas razões expostas
+%   na Metodologia, as matrizes de \textit{embedding} de \textit{token} (\texttt{wte}) e de
+%   posição (\texttt{wpe}); a cabeça de linguagem (\texttt{lm\_head}), que no GPT-2 é o mesmo
+%   tensor de \texttt{wte} e cujo custo, 39,5 dos 126,6 GFLOPs do modelo base, permanece
+%   constante em todas as configurações; e os vieses e parâmetros de normalização de camada.
+A taxa de poda é relativa aos parâmetros podáveis, definidos na Metodologia, e o limiar é
 calculado e aplicado apenas sobre eles. No GPT-2 \textit{small}, os parâmetros podáveis são
 as matrizes de peso das quatro projeções lineares de cada camada, duas na atenção ---
 \texttt{attn.c\_attn}, que produz consulta, chave e valor, e \texttt{attn.c\_proj}, que
 projeta a saída das cabeças --- e duas no MLP, \texttt{mlp.c\_fc} e \texttt{mlp.c\_proj}.
 Nas 12 camadas, são 48 matrizes e 84.934.656 pesos, 68,3\% dos 124.439.808 parâmetros do
-modelo (Figura~\ref{fig:parametros_podaveis}). Ficam fora da poda, pelas razões expostas
-na Metodologia, as matrizes de \textit{embedding} de \textit{token} (\texttt{wte}) e de
-posição (\texttt{wpe}); a cabeça de linguagem (\texttt{lm\_head}), que no GPT-2 é o mesmo
-tensor de \texttt{wte} e cujo custo, 39,5 dos 126,6 GFLOPs do modelo base, permanece
-constante em todas as configurações; e os vieses e parâmetros de normalização de camada.
+modelo (Figura~\ref{fig:parametros_podaveis}). Entre os componentes fora da poda, a cabeça de
+linguagem responde por 39,5 dos 126,6 GFLOPs do modelo base, custo que permanece constante em
+todas as configurações.
 
 % AJUSTE: 09/11 — revisão do orientador (07/11): "Deixar na tabela apenas um título, a
 % explicação deve ficar no corpo do texto, fazer isso em todas as tabelas", aplicado também às
@@ -872,11 +897,14 @@ consome. A poda estruturada remove a fatia inteira, nas duas matrizes. No modelo
 \fonte{Elaboração própria.}
 \end{figure}
 
-A implementação preserva a característica essencial do método: os pesos são
-\textbf{zerados}, não removidos. As matrizes conservam suas dimensões originais e a
-arquitetura permanece intacta --- o que é
-precisamente a razão pela qual esse método não reduz o custo de inferência em
-\textit{hardware} convencional.
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): que os pesos são zerados e a
+% matriz conserva as dimensões já está na explicação da Figura fig:metodo_magnitude, e a consequência
+% para o custo, na Metodologia. Texto anterior:
+%   A implementação preserva a característica essencial do método: os pesos são
+%   \textbf{zerados}, não removidos. As matrizes conservam suas dimensões originais e a
+%   arquitetura permanece intacta --- o que é
+%   precisamente a razão pela qual esse método não reduz o custo de inferência em
+%   \textit{hardware} convencional.
 
 % AJUSTE: 30/10 — reunião com o orientador: o título perde "Método 2" e a categoria; a
 % categoria (estruturada) passa à primeira frase, e o primeiro parágrafo retoma que também
@@ -1080,16 +1108,23 @@ neurônios.
 % as varreduras executadas e o resultado da verificação a 0%. Conferido nos CSVs: as 14
 % varreduras (Etapas 2 e 3, alvos isolados incluídos) reproduzem a 0% a perplexity
 % 25,170412063598633, idêntica à do modelo base.
-\subsection{Taxas de Poda Avaliadas}\label{subsec:taxas}
-
-As dez taxas de poda definidas na Metodologia, de
-0\% a 90\%, foram aplicadas às duas estratégias selecionadas, cada uma com os dois
-esquemas de poda, o que resultou em quatro varreduras: a uniforme e a não uniforme da poda por
-magnitude e a uniforme e a não uniforme da poda estruturada. Nesta última, a taxa conta
-cabeças de atenção e neurônios do MLP, e não pesos. A verificação prevista
-para a taxa de 0\% foi satisfeita em todas as varreduras, inclusive nas da Etapa~3: o
-modelo base reproduziu, com todos os dígitos registrados, a \textit{perplexity} de 25,17
-medida na Etapa~1.
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): a subseção das taxas (5.2.5) deixa de existir, e o que é
+% próprio da execução passa ao fim da subseção da distribuição. Que a taxa conta estruturas na poda
+% estruturada já é dito na subseção dessa poda. Texto anterior:
+%   \subsection{Taxas de Poda Avaliadas}\label{subsec:taxas}
+%
+%   As dez taxas de poda definidas na Metodologia, de
+%   0\% a 90\%, foram aplicadas às duas estratégias selecionadas, cada uma com os dois
+%   esquemas de poda, o que resultou em quatro varreduras: a uniforme e a não uniforme da poda por
+%   magnitude e a uniforme e a não uniforme da poda estruturada. Nesta última, a taxa conta
+%   cabeças de atenção e neurônios do MLP, e não pesos. A verificação prevista
+%   para a taxa de 0\% foi satisfeita em todas as varreduras, inclusive nas da Etapa~3: o
+%   modelo base reproduziu, com todos os dígitos registrados, a \textit{perplexity} de 25,17
+%   medida na Etapa~1.
+Cada método foi avaliado com cada um dos dois esquemas nas dez taxas definidas na Metodologia,
+o que resultou em quatro varreduras. A verificação prevista para a taxa de 0\% foi satisfeita em
+todas elas e também nas da Etapa~3: o modelo base reproduziu, com todos os dígitos registrados, a
+\textit{perplexity} de 25,17 medida na Etapa~1.
 % AJUSTE (03/12/2026) — decisão do Enzo: sem a comparação entre cabeças e neurônios nos
 % Resultados, sai a menção às varreduras dos alvos isolados. Texto anterior: "[...] e não
 % pesos, e as mesmas taxas foram aplicadas também aos alvos isolados, apenas cabeças ou apenas
@@ -1131,8 +1166,12 @@ escala logarítmica:
 $\ell$ podada. O logaritmo é necessário porque a \textit{perplexity} de modelos podados sem
 recuperação varia por ordens de grandeza; em escala linear, uma única camada catastrófica
 tornaria todas as demais indistinguíveis entre si. As medições do perfil foram feitas na
-partição de teste, a mesma em que os modelos podados são avaliados,
-ponto tratado entre as limitações.
+partição de teste, a mesma em que os modelos podados são avaliados. A vantagem medida para o
+esquema de poda com análise de sensibilidade pode, por isso, refletir em parte um ajuste a essa
+partição, ponto retomado entre as limitações do trabalho, nas Considerações Finais.
+% AJUSTE (18/12/2026) — sugestão da banca: a consequência de usar a mesma partição passa a ser dita
+% aqui, e a remissão aponta para as Considerações Finais. Texto anterior: "a mesma em que os modelos
+% podados são avaliados, ponto tratado entre as limitações."
 
 % AJUSTE: 24/10 (3) — pedido do Enzo: "removem coisas diferentes" e "não são
 % intercambiáveis" ganham a explicação. Sonda da magnitude: limiar único sobre as quatro
@@ -1156,10 +1195,14 @@ Resultados mostram que os dois perfis de fato divergem.
 % formuladas na revisão de 24/10 para a de 30% e, em 09/11, generalizadas na Metodologia
 % (passo 1), a pedido do Enzo, sem recorrer a resultados.
 Para verificar a estabilidade do perfil, como prevê o passo 1 do procedimento, o perfil
-completo foi medido novamente, nas duas estratégias, à taxa-sonda de 30\%. O valor fica 20
-pontos percentuais abaixo de 50\%, distância suficiente para que a coincidência das
-ordenações seja informativa, e acima das taxas baixas, como 10\%, em que as degradações
-ficariam pequenas e próximas entre si. A segunda medição não entra no esquema de poda: todas as
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): a razão para evitar taxas-sonda baixas está no passo 1. Texto anterior:
+%   completo foi medido novamente, nas duas estratégias, à taxa-sonda de 30\%. O valor fica 20
+%   pontos percentuais abaixo de 50\%, distância suficiente para que a coincidência das
+%   ordenações seja informativa, e acima das taxas baixas, como 10\%, em que as degradações
+%   ficariam pequenas e próximas entre si. A segunda medição não entra no esquema de poda: todas as
+completo foi medido novamente, nas duas estratégias, à taxa-sonda de 30\%. O valor atende aos
+mesmos limites e fica 20 pontos percentuais abaixo de 50\%, distância suficiente para que a
+coincidência das ordenações seja informativa. A segunda medição não entra no esquema de poda: todas as
 taxas de poda por camada reportadas derivam do perfil de 50\%. O resultado da comparação é
 apresentado nos Resultados.
 % AJUSTE (05/12/2026) — a pedido do Enzo, junto com a saída da linha de 30% da Tabela
@@ -1225,15 +1268,22 @@ r_{\ell} = \min\!\left(\alpha \cdot \Delta_{\ell}^{-\beta},\ r_{\max}\right),
 
 \noindent em que $r_{\ell}$ é a taxa de poda da camada $\ell$; $\Delta_{\ell}$ é a sua
 degradação (Equação~\ref{eq:delta_perfil}), cujo inverso é a tolerância; $\alpha$ é o fator;
-$\beta$, o parâmetro de intensidade; $r_{\max} = 0{,}95$, o teto; e $s$, a taxa de poda. A
-segunda parte da equação exige que a média das taxas das 12 camadas seja igual à taxa de
-poda. Na implementação, essa média é ponderada pelo número de parâmetros podáveis de cada
-camada, o que permite aplicar a regra a modelos com camadas de tamanhos diferentes; no
-GPT-2, cujas camadas têm o mesmo tamanho, ela coincide com a média simples. O teto de 95\%
-impede que uma camada perca todos os seus elementos. O fator foi sempre obtido por
-tentativas sucessivas, ajustado até que a média das taxas coincidisse com a taxa de poda;
-quando nenhuma camada atinge o teto, o procedimento chega ao mesmo valor da divisão descrita
-no passo 3.
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): função do teto, condição da média e tentativas sucessivas
+% estão no passo 3 do procedimento. Texto anterior:
+%   $\beta$, o parâmetro de intensidade; $r_{\max} = 0{,}95$, o teto; e $s$, a taxa de poda. A
+%   segunda parte da equação exige que a média das taxas das 12 camadas seja igual à taxa de
+%   poda. Na implementação, essa média é ponderada pelo número de parâmetros podáveis de cada
+%   camada, o que permite aplicar a regra a modelos com camadas de tamanhos diferentes; no
+%   GPT-2, cujas camadas têm o mesmo tamanho, ela coincide com a média simples. O teto de 95\%
+%   impede que uma camada perca todos os seus elementos. O fator foi sempre obtido por
+%   tentativas sucessivas, ajustado até que a média das taxas coincidisse com a taxa de poda;
+%   quando nenhuma camada atinge o teto, o procedimento chega ao mesmo valor da divisão descrita
+%   no passo 3.
+$\beta$, o parâmetro de intensidade; $r_{\max} = 0{,}95$, o teto; e $s$, a taxa de poda. Na
+implementação, a média é ponderada pelo número de parâmetros podáveis de cada camada; no
+GPT-2, cujas camadas têm o mesmo tamanho, ela coincide com a média simples da equação. O fator
+foi sempre obtido por tentativas sucessivas, inclusive quando nenhuma camada atinge o teto, caso
+em que o resultado é o mesmo da divisão descrita no passo 3.
 
 O parâmetro de intensidade foi implementado como o expoente $\beta$, aplicado a cada
 tolerância antes da multiplicação pelo fator. Enquanto nenhuma camada atinge o teto, a razão
@@ -1326,14 +1376,19 @@ acionada: a menor degradação foi de 0,0346, mais de 300 vezes esse valor míni
 % nos Capítulos 2 e 3, dão lugar às seções que resenham os dois métodos. "Escopo" e
 % "alocação" passam a "esquema de poda" nesta seção, como no restante do texto.
 
-As Etapas 2 e 3 operaram em regime \textit{one-shot}, isto é, podaram e avaliaram sem
-pós-treinamento, de modo a isolar o efeito da poda. Esse regime, porém, não
-corresponde ao procedimento da literatura: tanto o método de \citeonline{Han2015}
-quanto o de \citeonline{Li2017} submetem o modelo a um pós-treinamento após podá-lo. Na quarta
-etapa, esse pós-treinamento
-foi incorporado ao experimento: sete configurações foram submetidas ao \textit{fine-tuning}
-de recuperação, e a \textit{perplexity} de cada uma foi medida antes e depois do
-pós-treinamento, o que indica quanto da degradação é recuperável. As subseções a seguir
+% AJUSTE (18/12/2026) — sugestão da banca (não repetir a Metodologia): o regime one-shot, o procedimento de Han e Li e a medida
+% da recuperação estão na Metodologia. Texto anterior:
+%   As Etapas 2 e 3 operaram em regime \textit{one-shot}, isto é, podaram e avaliaram sem
+%   pós-treinamento, de modo a isolar o efeito da poda. Esse regime, porém, não
+%   corresponde ao procedimento da literatura: tanto o método de \citeonline{Han2015}
+%   quanto o de \citeonline{Li2017} submetem o modelo a um pós-treinamento após podá-lo. Na quarta
+%   etapa, esse pós-treinamento
+%   foi incorporado ao experimento: sete configurações foram submetidas ao \textit{fine-tuning}
+%   de recuperação, e a \textit{perplexity} de cada uma foi medida antes e depois do
+%   pós-treinamento, o que indica quanto da degradação é recuperável. As subseções a seguir
+Na quarta etapa, sete configurações foram submetidas ao \textit{fine-tuning} de recuperação
+descrito na Metodologia, e a \textit{perplexity} de cada uma foi medida antes e depois do
+pós-treinamento. As subseções a seguir
 apresentam as configurações pós-treinadas, o procedimento aplicado a cada uma, os cuidados
 que condicionam a validade da medição e os parâmetros do pós-treinamento.
 
@@ -1652,7 +1707,8 @@ aleatória efetivamente altera o resultado. Cada configuração foi pós-treinad
 com a semente 42, reiniciada antes de cada configuração. A ordem dos lotes, sorteada por um
 gerador próprio iniciado com essa semente, foi a mesma nas sete configurações, de modo que
 as diferenças entre elas não decorrem da ordem em que os dados foram apresentados. A
-ausência de repetições com sementes distintas é discutida entre as limitações.
+ausência de repetições com sementes distintas é discutida entre as limitações do trabalho, nas
+Considerações Finais.
 
 \section{\textit{Framework} de Implementação}\label{sec:framework}
 
@@ -2018,114 +2074,118 @@ Ambiente
 % float (quase uma página) caía no meio da seção seguinte.
 \clearpage
 
-\section{Limitações Metodológicas}\label{sec:limitacoes}
-
-Reconhecem-se, desde o desenho experimental, limitações que condicionam o escopo dos
-resultados:
-
-\begin{itemize}
-    \item \textbf{Um único modelo e uma única base de dados.} Os experimentos empregaram
-          exclusivamente o GPT-2 \textit{small} sobre o WikiText-2. Os resultados podem
-          não se transferir diretamente para modelos de escala substancialmente maior ou
-          para bases de dados de natureza distinta. A implementação foi mantida parametrizável
-          justamente para viabilizar essa verificação em trabalhos futuros.
-
-    % AJUSTE: 26/10 — revisão 5.6-5.9: o item das estratégias atribuía a escolha à
-    % "restrição de tempo experimental", em contradição com a Seção selecao_estrategias,
-    % que a atribui aos critérios P1 a P3 (e não a desempenho ou custo); passa a seguir
-    % aquela seção. Os itens seguintes ganham os valores (taxas-sonda de 50% e 30%;
-    % superaditividade 1,238 contra 2,934, Seção limitacoes_perfil) e o termo do perfil
-    % deixa de ser "importância", reservado ao critério de cada estratégia; "intrinsecamente"
-    % sai, e "mesmo ambiente" vira "mesma sessão", como na Seção sec:ambiente.
-    \item \textbf{Duas estratégias de poda.} As estratégias foram escolhidas pelos
-          critérios P1 a P3, que excluem as que
-          estimam a importância com dados ou ao longo de um pós-treinamento, como o SparseGPT e o
-          Wanda, referências recentes da poda de LLMs. As conclusões referem-se, portanto,
-          a critérios de poda calculados apenas a partir dos pesos, e não se avaliou
-          o esquema de poda com análise de sensibilidade aplicado a essas estratégias.
-
-    \item \textbf{Faixa restrita de taxas-sonda no perfil de sensibilidade.} O perfil que
-          alimenta o esquema de poda foi levantado a uma única taxa-sonda, de 50\%, e sua
-          estabilidade foi verificada por uma réplica a 30\%.
-          As duas taxas pertencem, porém, ao mesmo
-          regime intermediário de poda: nada garante que a ordenação das camadas por
-          sensibilidade se mantenha em taxas muito menores ou muito maiores.
-
-    % AJUSTE: 04/11 — "superaditiva" aparecia aqui sem definição (ela só vem na Seção
-    % limitacoes_perfil, no capítulo seguinte), e "modelo capaz de prever" dava a "modelo"
-    % sentido diferente do usado no texto (o GPT-2). A frase passa a dizer o que o termo
-    % significa, sem nomeá-lo; "em escala logarítmica" explicita a unidade de 1,238 e 2,934.
-    \item \textbf{Sensibilidade medida em isolamento.} A taxa-sonda é aplicada a uma camada
-          por vez, o que ignora as interações entre camadas. A degradação de camadas
-          podadas em conjunto difere da soma de suas degradações individuais. Em escala
-          logarítmica, na poda por magnitude, a soma das degradações das camadas podadas
-          uma a uma é 1,238, enquanto a poda simultânea de todas elas a 50\% produz
-          degradação de 2,934, mais que o dobro; na poda estruturada, a soma é 6,119, e a
-          poda simultânea produz 5,202, cerca de 15\% a menos.
-% AJUSTE (04/12/2026) — revisão final (D-34): a degradação conjunta é superaditiva só na poda
-% por magnitude; na estruturada, é subaditiva (sensibilidade_perfil.csv, soma dos Delta a 50%:
-% 6,119; estruturada.csv, uniforme a 50%: PPL 4.573,00, ln(4.573,00/25,17) = 5,202). O mesmo na
-% frase do beta (Subseção da fase 2). A conclusão prática, o perfil lido como ordenação, fica.
-% Texto anterior: "A degradação de camadas podadas em conjunto supera a soma de suas degradações
-% individuais: na poda por magnitude [...] mais que o dobro."
-          O perfil deve, por isso, ser lido como uma ordenação das camadas por
-          sensibilidade, e não como uma estimativa da \textit{perplexity} do modelo com
-          várias camadas podadas.
-
-    % AJUSTE: 11/11 — item novo, por decisão do Enzo (ver o AJUSTE de 11/11 em
-    % subsec:divisao_dados). Fatos conferidos: 12 valores de delta_log_ppl por estratégia
-    % (sensibilidade_perfil.csv); beta = 1 escolhido para o fine-tuning por ser o de melhor
-    % desempenho na poda estruturada, e configurações retreinadas escolhidas pelos resultados
-    % das Etapas 2 e 3 (subsec:ft_configuracoes). Nenhum perfil foi levantado na validação.
-    \item \textbf{Perfil medido na partição de teste.} As degradações que compõem o perfil de
-          sensibilidade foram medidas na mesma partição de teste em que os modelos podados
-          são avaliados. O esquema de poda com análise de
-          sensibilidade utiliza, assim, doze valores por estratégia obtidos dessa partição,
-          informação de que os esquemas de poda uniforme e não uniforme não dispõem; também
-          o parâmetro de intensidade e as configurações pós-treinadas foram escolhidos a
-          partir de resultados medidos nela.
-          Parte da vantagem observada pode, por isso,
-          refletir ajuste a essa partição, e este trabalho não mediu quanto: levantar o
-          perfil na partição de validação é a verificação que separaria os dois efeitos.
-
-    \item \textbf{Dependência do \textit{hardware}.} Tempo e energia dependem da máquina em
-          que são medidos. Os valores absolutos não devem ser comparados entre ambientes
-          distintos, nem mesmo entre sessões da mesma plataforma; a análise apoia-se em
-          comparações relativas ao modelo base medido na mesma sessão.
-
-    % AJUSTE: 05/10 — "e de experimentos preliminares" sai: o código e o histórico não
-    % registram nenhum; os valores padrão de finetune.py nunca mudaram desde o commit
-    % f95cf76, e a única execução anterior foi o teste de fumaça (2 passos, descartado).
-    % AJUSTE: 26/10 — revisão 5.6-5.9: a uma época, já registrada na Seção ft_protocolo,
-    % entra como limitação; o empate da semente única ganha a taxa e os valores
-    % (finetune.csv: 25,33 global e 25,96 com sensibilidade, a 10%).
-    % AJUSTE: 04/11 — item removido a pedido do Enzo. A uma época, abaixo das duas a quatro
-    % recomendadas por Devlin2019, segue registrada na Seção ft_protocolo.
-    % \item \textbf{Hiperparâmetros não otimizados.} Os hiperparâmetros do
-    %       \textit{fine-tuning} foram tomados de valores recomendados na literatura
-    %       (Seção~\ref{subsec:ft_protocolo}), sem busca sistemática, e valores melhores
-    %       podem existir. A quantidade de retreinamento, uma época, fica abaixo das duas a
-    %       quatro épocas recomendadas por \citeonline{Devlin2019}.
-
-    \item \textbf{Semente única no \textit{fine-tuning}.} Esta é a única etapa estocástica
-          do experimento, e todas as configurações foram executadas com uma única semente.
-          As \textit{perplexities} obtidas após o pós-treinamento não vêm, portanto, acompanhadas de
-          estimativa de variância, e diferenças pequenas entre configurações pós-treinadas
-          devem ser lidas com a cautela correspondente. A comparação principal da etapa
-          --- esquema de poda com análise de sensibilidade contra esquema de poda não uniforme --- é afetada
-          por essa limitação justamente na taxa de poda de 10\%, em que os dois praticamente
-          empatam após o pós-treinamento: \textit{perplexity} de 25,96 com análise de
-          sensibilidade e de 25,33 no esquema de poda não uniforme.
-
-    % AJUSTE: 04/11 — item removido a pedido do Enzo: nenhum resultado usa as emissões
-    % (subsec:metrica_energia), de modo que a incerteza delas não limita nenhuma conclusão.
-    % \item \textbf{Estimativa de emissões.} A conversão de energia em emissões depende de
-    %       tabelas regionais de intensidade de carbono, que carregam incerteza e variaram
-    %       entre as sessões de execução. As emissões devem ser lidas como aproximações de
-    %       ordem de grandeza.
-\end{itemize}
-
-Apesar dessas limitações, o desenho descrito é suficiente para atender aos objetivos
-específicos, cujos resultados são apresentados no capítulo seguinte.
+% AJUSTE (18/12/2026) — sugestão da banca: a seção "Limitações Metodológicas" (5.9) sai, porque as
+% limitações apareciam aqui, na 6.3.4 e na 7.2; ficam só na 7.2, que já trazia todas, exceto a
+% dependência do hardware, que passou para lá. Texto anterior:
+%
+% \section{Limitações Metodológicas}\label{sec:limitacoes}
+%
+% Reconhecem-se, desde o desenho experimental, limitações que condicionam o escopo dos
+% resultados:
+%
+% \begin{itemize}
+%     \item \textbf{Um único modelo e uma única base de dados.} Os experimentos empregaram
+%           exclusivamente o GPT-2 \textit{small} sobre o WikiText-2. Os resultados podem
+%           não se transferir diretamente para modelos de escala substancialmente maior ou
+%           para bases de dados de natureza distinta. A implementação foi mantida parametrizável
+%           justamente para viabilizar essa verificação em trabalhos futuros.
+%
+%     % AJUSTE: 26/10 — revisão 5.6-5.9: o item das estratégias atribuía a escolha à
+%     % "restrição de tempo experimental", em contradição com a Seção selecao_estrategias,
+%     % que a atribui aos critérios P1 a P3 (e não a desempenho ou custo); passa a seguir
+%     % aquela seção. Os itens seguintes ganham os valores (taxas-sonda de 50% e 30%;
+%     % superaditividade 1,238 contra 2,934, Seção limitacoes_perfil) e o termo do perfil
+%     % deixa de ser "importância", reservado ao critério de cada estratégia; "intrinsecamente"
+%     % sai, e "mesmo ambiente" vira "mesma sessão", como na Seção sec:ambiente.
+%     \item \textbf{Duas estratégias de poda.} As estratégias foram escolhidas pelos
+%           critérios P1 a P3, que excluem as que
+%           estimam a importância com dados ou ao longo de um pós-treinamento, como o SparseGPT e o
+%           Wanda, referências recentes da poda de LLMs. As conclusões referem-se, portanto,
+%           a critérios de poda calculados apenas a partir dos pesos, e não se avaliou
+%           o esquema de poda com análise de sensibilidade aplicado a essas estratégias.
+%
+%     \item \textbf{Faixa restrita de taxas-sonda no perfil de sensibilidade.} O perfil que
+%           alimenta o esquema de poda foi levantado a uma única taxa-sonda, de 50\%, e sua
+%           estabilidade foi verificada por uma réplica a 30\%.
+%           As duas taxas pertencem, porém, ao mesmo
+%           regime intermediário de poda: nada garante que a ordenação das camadas por
+%           sensibilidade se mantenha em taxas muito menores ou muito maiores.
+%
+%     % AJUSTE: 04/11 — "superaditiva" aparecia aqui sem definição (ela só vem na Seção
+%     % limitacoes_perfil, no capítulo seguinte), e "modelo capaz de prever" dava a "modelo"
+%     % sentido diferente do usado no texto (o GPT-2). A frase passa a dizer o que o termo
+%     % significa, sem nomeá-lo; "em escala logarítmica" explicita a unidade de 1,238 e 2,934.
+%     \item \textbf{Sensibilidade medida em isolamento.} A taxa-sonda é aplicada a uma camada
+%           por vez, o que ignora as interações entre camadas. A degradação de camadas
+%           podadas em conjunto difere da soma de suas degradações individuais. Em escala
+%           logarítmica, na poda por magnitude, a soma das degradações das camadas podadas
+%           uma a uma é 1,238, enquanto a poda simultânea de todas elas a 50\% produz
+%           degradação de 2,934, mais que o dobro; na poda estruturada, a soma é 6,119, e a
+%           poda simultânea produz 5,202, cerca de 15\% a menos.
+% % AJUSTE (04/12/2026) — revisão final (D-34): a degradação conjunta é superaditiva só na poda
+% % por magnitude; na estruturada, é subaditiva (sensibilidade_perfil.csv, soma dos Delta a 50%:
+% % 6,119; estruturada.csv, uniforme a 50%: PPL 4.573,00, ln(4.573,00/25,17) = 5,202). O mesmo na
+% % frase do beta (Subseção da fase 2). A conclusão prática, o perfil lido como ordenação, fica.
+% % Texto anterior: "A degradação de camadas podadas em conjunto supera a soma de suas degradações
+% % individuais: na poda por magnitude [...] mais que o dobro."
+%           O perfil deve, por isso, ser lido como uma ordenação das camadas por
+%           sensibilidade, e não como uma estimativa da \textit{perplexity} do modelo com
+%           várias camadas podadas.
+%
+%     % AJUSTE: 11/11 — item novo, por decisão do Enzo (ver o AJUSTE de 11/11 em
+%     % subsec:divisao_dados). Fatos conferidos: 12 valores de delta_log_ppl por estratégia
+%     % (sensibilidade_perfil.csv); beta = 1 escolhido para o fine-tuning por ser o de melhor
+%     % desempenho na poda estruturada, e configurações retreinadas escolhidas pelos resultados
+%     % das Etapas 2 e 3 (subsec:ft_configuracoes). Nenhum perfil foi levantado na validação.
+%     \item \textbf{Perfil medido na partição de teste.} As degradações que compõem o perfil de
+%           sensibilidade foram medidas na mesma partição de teste em que os modelos podados
+%           são avaliados. O esquema de poda com análise de
+%           sensibilidade utiliza, assim, doze valores por estratégia obtidos dessa partição,
+%           informação de que os esquemas de poda uniforme e não uniforme não dispõem; também
+%           o parâmetro de intensidade e as configurações pós-treinadas foram escolhidos a
+%           partir de resultados medidos nela.
+%           Parte da vantagem observada pode, por isso,
+%           refletir ajuste a essa partição, e este trabalho não mediu quanto: levantar o
+%           perfil na partição de validação é a verificação que separaria os dois efeitos.
+%
+%     \item \textbf{Dependência do \textit{hardware}.} Tempo e energia dependem da máquina em
+%           que são medidos. Os valores absolutos não devem ser comparados entre ambientes
+%           distintos, nem mesmo entre sessões da mesma plataforma; a análise apoia-se em
+%           comparações relativas ao modelo base medido na mesma sessão.
+%
+%     % AJUSTE: 05/10 — "e de experimentos preliminares" sai: o código e o histórico não
+%     % registram nenhum; os valores padrão de finetune.py nunca mudaram desde o commit
+%     % f95cf76, e a única execução anterior foi o teste de fumaça (2 passos, descartado).
+%     % AJUSTE: 26/10 — revisão 5.6-5.9: a uma época, já registrada na Seção ft_protocolo,
+%     % entra como limitação; o empate da semente única ganha a taxa e os valores
+%     % (finetune.csv: 25,33 global e 25,96 com sensibilidade, a 10%).
+%     % AJUSTE: 04/11 — item removido a pedido do Enzo. A uma época, abaixo das duas a quatro
+%     % recomendadas por Devlin2019, segue registrada na Seção ft_protocolo.
+%     % \item \textbf{Hiperparâmetros não otimizados.} Os hiperparâmetros do
+%     %       \textit{fine-tuning} foram tomados de valores recomendados na literatura
+%     %       (Seção~\ref{subsec:ft_protocolo}), sem busca sistemática, e valores melhores
+%     %       podem existir. A quantidade de retreinamento, uma época, fica abaixo das duas a
+%     %       quatro épocas recomendadas por \citeonline{Devlin2019}.
+%
+%     \item \textbf{Semente única no \textit{fine-tuning}.} Esta é a única etapa estocástica
+%           do experimento, e todas as configurações foram executadas com uma única semente.
+%           As \textit{perplexities} obtidas após o pós-treinamento não vêm, portanto, acompanhadas de
+%           estimativa de variância, e diferenças pequenas entre configurações pós-treinadas
+%           devem ser lidas com a cautela correspondente. A comparação principal da etapa
+%           --- esquema de poda com análise de sensibilidade contra esquema de poda não uniforme --- é afetada
+%           por essa limitação justamente na taxa de poda de 10\%, em que os dois praticamente
+%           empatam após o pós-treinamento: \textit{perplexity} de 25,96 com análise de
+%           sensibilidade e de 25,33 no esquema de poda não uniforme.
+%
+%     % AJUSTE: 04/11 — item removido a pedido do Enzo: nenhum resultado usa as emissões
+%     % (subsec:metrica_energia), de modo que a incerteza delas não limita nenhuma conclusão.
+%     % \item \textbf{Estimativa de emissões.} A conversão de energia em emissões depende de
+%     %       tabelas regionais de intensidade de carbono, que carregam incerteza e variaram
+%     %       entre as sessões de execução. As emissões devem ser lidas como aproximações de
+%     %       ordem de grandeza.
+% \end{itemize}
+%
+% Apesar dessas limitações, o desenho descrito é suficiente para atender aos objetivos
+% específicos, cujos resultados são apresentados no capítulo seguinte.
 % AJUSTE (04/12/2026) — revisão final (D-39): "responder às duas perguntas de pesquisa" passa aos
 % objetivos específicos.

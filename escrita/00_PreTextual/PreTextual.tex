@@ -316,9 +316,9 @@ Zootecnia, Universidade de São Paulo, São Paulo, 2011.
 Nos modelos de linguagem de grande escala, a inferência consome energia a cada requisição
 atendida. A poda neural reduz o número de parâmetros. Entretanto, essa redução não implica,
 necessariamente, redução do consumo, e a distribuição da poda entre as camadas afeta o
-desempenho preditivo. O objetivo deste trabalho é estudar a poda como forma de reduzir o
+desempenho preditivo. O objetivo deste trabalho é avaliar o efeito da poda na redução do
 consumo de energia na inferência de um modelo de linguagem baseado na arquitetura
-\textit{Transformer}, com a menor perda de desempenho preditivo. A poda por magnitude e a poda
+\textit{Transformer}, buscando a menor perda de desempenho preditivo. A poda por magnitude e a poda
 estruturada de cabeças de atenção e de neurônios do perceptron multicamadas foram aplicadas ao
 \mbox{GPT-2} \textit{small} em taxas de poda de 10\% a 90\%, com dois esquemas de poda clássicos
 e com um esquema de poda com análise de sensibilidade por camada, proposto neste trabalho. Os
@@ -384,8 +384,8 @@ sensibilidade reduziu, sobretudo sem pós-treinamento, mas não eliminou.
 In large language models, inference consumes energy at every request served. Neural network
 pruning reduces the number of parameters. However, this reduction does not necessarily imply a
 reduction in consumption, and the distribution of pruning across the layers affects predictive
-performance. The objective of this work is to study pruning as a means of reducing the energy
-consumption of inference in a language model based on the Transformer architecture, with the
+performance. The objective of this work is to evaluate the effect of pruning on reducing the energy
+consumption of inference in a language model based on the Transformer architecture, seeking the
 smallest loss of predictive performance. Magnitude pruning and structured pruning of attention
 heads and multilayer perceptron neurons were applied to \mbox{GPT-2} small at pruning rates from
 10\% to 90\%, with two classical pruning schemes and with a pruning scheme with layer-wise
@@ -466,7 +466,9 @@ analysis reduced, especially without post-training, but did not eliminate.
     \item[LSTM] \textit{Long Short-Term Memory}
     \item[MAC] Multiplicação e acumulação (\textit{multiply-accumulate})
     \item[MLP] Perceptron multicamadas (\textit{multilayer perceptron})
-    \item[PPL] Perplexidade (\textit{perplexity})
+    % AJUSTE (18/12/2026) — sugestão da banca: o texto usa sempre "perplexity", e a lista
+    % passa a trazer o mesmo termo. Texto anterior: "Perplexidade (\textit{perplexity})".
+    \item[PPL] \textit{Perplexity}
     \item[ReLU] Unidade linear retificada (\textit{Rectified Linear Unit})
     \item[RNN] Rede neural recorrente (\textit{Recurrent Neural Network})
     \item[TFLOPS] Trilhões de operações de ponto flutuante por segundo (\textit{tera floating-point operations per second})
